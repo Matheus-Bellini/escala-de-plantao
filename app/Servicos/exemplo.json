@@ -1,0 +1,316 @@
+{
+  "membros": [
+    {
+      "id": 1,
+      "name": "Paulo Alexandre",
+      "role": "Analista de TI",
+      "level": "N2",
+      "hue": 265,
+      "email": "paulo.alexandre@empresa.com.br",
+      "phone": "(11) 98765-4321"
+    },
+    {
+      "id": 2,
+      "name": "Rafael Oliveira",
+      "role": "Analista de TI",
+      "level": "N2",
+      "hue": 175,
+      "email": "rafael.oliveira@empresa.com.br",
+      "phone": "(11) 99812-3344"
+    },
+    {
+      "id": 3,
+      "name": "Cristivan",
+      "role": "Analista de TI",
+      "level": "N2",
+      "hue": 75,
+      "email": "cristivan@empresa.com.br",
+      "phone": "(11) 97455-1020"
+    },
+    {
+      "id": 4,
+      "name": "Matheus Bellini",
+      "role": "Analista de TI",
+      "level": "N2",
+      "hue": 230,
+      "email": "matheus.bellini@empresa.com.br",
+      "phone": "(11) 98100-7788"
+    },
+    {
+      "id": 5,
+      "name": "Lucas Moreira",
+      "role": "Analista de TI",
+      "level": "N2",
+      "hue": 25,
+      "email": "lucas.moreira@empresa.com.br",
+      "phone": "(11) 99230-5566"
+    }
+  ],
+  "rodizio": {
+    "anchor": 46,
+    "order": [
+      5,
+      2,
+      3,
+      4,
+      1
+    ]
+  },
+  "registros_recentes": [
+    {
+      "id": "CH-2481",
+      "type": "Chamado",
+      "title": "Servidor de arquivos FS-02 sem resposta",
+      "prio": "Crítica",
+      "status": "Em andamento",
+      "time": "há 12 min",
+      "desc": "Usuários do financeiro sem acesso aos compartilhamentos. Serviço SMB reiniciado sem sucesso; verificando consumo de memória e logs do volume de dados."
+    },
+    {
+      "id": "OC-0193",
+      "type": "Ocorrência",
+      "title": "Queda de link MPLS na filial Campinas",
+      "prio": "Alta",
+      "status": "Resolvido",
+      "time": "há 48 min",
+      "desc": "Link principal caiu às 10:42. Failover para link 4G ativado automaticamente. Operadora normalizou o circuito às 11:20 (protocolo 88213-4)."
+    },
+    {
+      "id": "CH-2479",
+      "type": "Chamado",
+      "title": "Reset de senha da VPN para a diretoria financeira",
+      "prio": "Média",
+      "status": "Resolvido",
+      "time": "há 1 h",
+      "desc": "Senha redefinida e MFA reconfigurado no aplicativo autenticador do usuário."
+    },
+    {
+      "id": "AN-0412",
+      "type": "Anotação",
+      "title": "Backup noturno concluído com 2 avisos no volume D:",
+      "prio": "Baixa",
+      "status": "Registrado",
+      "time": "há 2 h",
+      "desc": "Arquivos temporários bloqueados durante a cópia. Sem impacto na restauração; acompanhar na próxima execução."
+    },
+    {
+      "id": "CH-2477",
+      "type": "Chamado",
+      "title": "Impressora do 3º andar com fila travada",
+      "prio": "Baixa",
+      "status": "Aberto",
+      "time": "há 3 h",
+      "desc": "Spooler travado no servidor de impressão. Aguardando janela para reinício do serviço."
+    },
+    {
+      "id": "OC-0192",
+      "type": "Ocorrência",
+      "title": "Pico de CPU no cluster de banco PRD-DB01",
+      "prio": "Alta",
+      "status": "Monitorando",
+      "time": "há 4 h",
+      "desc": "Consulta de relatório executada fora do horário previsto. DBA acionado; consumo estabilizado em 62%."
+    },
+    {
+      "id": "CH-2474",
+      "type": "Chamado",
+      "title": "Acesso ao ERP negado para novo colaborador",
+      "prio": "Média",
+      "status": "Em andamento",
+      "time": "há 5 h",
+      "desc": "Perfil criado sem grupo de permissões do módulo de compras. Solicitada aprovação do gestor."
+    },
+    {
+      "id": "AN-0411",
+      "type": "Anotação",
+      "title": "Janela de manutenção do firewall agendada para sábado às 02:00",
+      "prio": "Média",
+      "status": "Registrado",
+      "time": "ontem",
+      "desc": "Atualização de firmware do cluster de firewall. O plantonista da semana deve acompanhar e validar VPNs após o reboot."
+    },
+    {
+      "id": "CH-2470",
+      "type": "Chamado",
+      "title": "Certificado SSL do portal interno expira em 5 dias",
+      "prio": "Alta",
+      "status": "Aberto",
+      "time": "ontem",
+      "desc": "Renovação solicitada à autoridade certificadora. Instalar e validar nos dois nós do balanceador."
+    }
+  ],
+  "registros_antigos": [
+    {
+      "title": "Troca de toner da impressora da recepção",
+      "type": "Chamado",
+      "prio": "Baixa",
+      "horas": 31,
+      "status": "Resolvido",
+      "desc": "Toner substituído e página de teste impressa.",
+      "extra": {
+        "requester": "Recepção"
+      }
+    },
+    {
+      "title": "Lentidão no ERP durante o fechamento",
+      "type": "Ocorrência",
+      "prio": "Alta",
+      "horas": 40,
+      "status": "Resolvido",
+      "desc": "Fila de relatórios travando o banco. Jobs reprogramados para depois das 22h.",
+      "extra": {
+        "system": "ERP"
+      }
+    },
+    {
+      "title": "Usuário bloqueado no AD após troca de senha",
+      "type": "Chamado",
+      "prio": "Média",
+      "horas": 52,
+      "status": "Resolvido",
+      "desc": "Conta desbloqueada e sessões antigas encerradas.",
+      "extra": {
+        "requester": "Faturamento"
+      }
+    },
+    {
+      "title": "Celular do plantão com bateria fraca",
+      "type": "Anotação",
+      "prio": "Baixa",
+      "horas": 60,
+      "status": "Registrado",
+      "desc": "Levar o carregador junto na entrega de sexta.",
+      "extra": {}
+    },
+    {
+      "title": "Notebook da diretoria sem acesso ao Wi-Fi",
+      "type": "Chamado",
+      "prio": "Média",
+      "horas": 75,
+      "status": "Resolvido",
+      "desc": "Perfil de rede recriado; certificado reinstalado.",
+      "extra": {
+        "requester": "Diretoria"
+      }
+    },
+    {
+      "title": "Queda de energia no CPD, nobreak assumiu",
+      "type": "Ocorrência",
+      "prio": "Crítica",
+      "horas": 98,
+      "status": "Resolvido",
+      "desc": "Energia voltou após 18 min. Nobreak segurou toda a carga; nenhum servidor desligou.",
+      "extra": {
+        "system": "CPD / Nobreak"
+      }
+    },
+    {
+      "title": "Liberação de acesso remoto para médico plantonista",
+      "type": "Chamado",
+      "prio": "Alta",
+      "horas": 120,
+      "status": "Resolvido",
+      "desc": "VPN liberada com MFA. Testado com o usuário.",
+      "extra": {
+        "requester": "Pronto atendimento"
+      }
+    },
+    {
+      "title": "Falha no backup do servidor de prontuários",
+      "type": "Ocorrência",
+      "prio": "Alta",
+      "horas": 150,
+      "status": "Resolvido",
+      "desc": "Job falhou por falta de espaço. Limpeza feita e backup refeito manualmente.",
+      "extra": {
+        "system": "Backup PRONT-01"
+      }
+    },
+    {
+      "title": "Reset de senha do sistema de agendamento",
+      "type": "Chamado",
+      "prio": "Baixa",
+      "horas": 170,
+      "status": "Resolvido",
+      "desc": "Senha redefinida.",
+      "extra": {
+        "requester": "Central de agendamento"
+      }
+    },
+    {
+      "title": "Operadora fará manutenção no link dia 10",
+      "type": "Anotação",
+      "prio": "Baixa",
+      "horas": 190,
+      "status": "Registrado",
+      "desc": "Janela das 00h às 04h. Acompanhar o failover.",
+      "extra": {}
+    },
+    {
+      "title": "Ramal da recepção mudo",
+      "type": "Chamado",
+      "prio": "Média",
+      "horas": 220,
+      "status": "Resolvido",
+      "desc": "Cabo do telefone com mau contato; trocado.",
+      "extra": {
+        "requester": "Recepção"
+      }
+    },
+    {
+      "title": "Certificado do Wi-Fi corporativo expirado",
+      "type": "Ocorrência",
+      "prio": "Alta",
+      "horas": 260,
+      "status": "Resolvido",
+      "desc": "Novo certificado publicado no RADIUS; dispositivos reconectaram.",
+      "extra": {
+        "system": "Wi-Fi corporativo"
+      }
+    },
+    {
+      "title": "Instalação de leitor biométrico na portaria",
+      "type": "Chamado",
+      "prio": "Baixa",
+      "horas": 300,
+      "status": "Resolvido",
+      "desc": "Driver instalado e integração testada.",
+      "extra": {
+        "requester": "Portaria"
+      }
+    },
+    {
+      "title": "E-mail indisponível por 20 minutos",
+      "type": "Ocorrência",
+      "prio": "Crítica",
+      "horas": 340,
+      "status": "Resolvido",
+      "desc": "Serviço de transporte travado no Exchange. Reiniciado; fila normalizada.",
+      "extra": {
+        "system": "E-mail"
+      }
+    },
+    {
+      "title": "Computador da farmácia não liga",
+      "type": "Chamado",
+      "prio": "Média",
+      "horas": 380,
+      "status": "Resolvido",
+      "desc": "Fonte queimada; equipamento reserva instalado.",
+      "extra": {
+        "requester": "Farmácia"
+      }
+    },
+    {
+      "title": "Lentidão no ERP pela manhã",
+      "type": "Ocorrência",
+      "prio": "Média",
+      "horas": 410,
+      "status": "Resolvido",
+      "desc": "Índice reconstruído pelo DBA.",
+      "extra": {
+        "system": "ERP"
+      }
+    }
+  ]
+}

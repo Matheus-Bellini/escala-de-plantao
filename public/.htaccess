@@ -1,0 +1,11 @@
+Options -MultiViews -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Arquivos que existem (js, imagens...) são entregues direto
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    # Todo o resto vai para o front controller (URLs amigáveis)
+    RewriteRule ^ index.php [QSA,L]
+</IfModule>

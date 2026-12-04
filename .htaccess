@@ -1,0 +1,11 @@
+# Usado quando o servidor aponta para a raiz do projeto (comum em hospedagem
+# compartilhada). Tudo é desviado para a pasta public/, então app/, config/ e
+# storage/ nunca ficam acessíveis pelo navegador.
+# Se você conseguir apontar o domínio direto para public/, este arquivo é ignorado.
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

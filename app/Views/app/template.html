@@ -1,0 +1,1423 @@
+<x-dc>
+<helmet>
+<style>
+:root,[data-theme="dark"]{--bg:#060B0A;--ga:1;--vig:rgba(3,7,6,0.75);--noise:0.06;--pc:120,235,170;--loginL:linear-gradient(155deg, oklch(0.4 0.11 158 / 0.7), oklch(0.24 0.06 168 / 0.62) 60%, oklch(0.2 0.05 150 / 0.66));--formBg:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.025));--fg:255,255,255;--t1:#ECEEF4;--t2a:#C3CCC8;--t2:#A0ABA6;--t3:#87928D;--t4:#6A7571;--tl:0.84;--sh:0,0,0;--shk:1;--grad2:oklch(0.82 0.1 130);--card:linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.02));--side:linear-gradient(180deg, rgba(13,22,20,0.84), rgba(8,14,13,0.92));--head:linear-gradient(180deg, rgba(6,11,10,0.86), rgba(6,11,10,0.55));--pop:rgba(16,26,24,0.95);--modal:linear-gradient(180deg, rgba(22,34,31,0.97), rgba(13,22,20,0.97));--mini:linear-gradient(150deg, oklch(0.32 0.08 158 / 0.55), oklch(0.26 0.05 130 / 0.4));--mini2:linear-gradient(160deg, oklch(0.28 0.07 158 / 0.6), rgba(255,255,255,0.02));--hero:linear-gradient(140deg, oklch(0.3 0.09 158 / 0.7), oklch(0.22 0.04 130 / 0.6) 55%, oklch(0.26 0.06 130 / 0.55));color-scheme:dark}
+[data-theme="light"]{--bg:#F1F5F3;--ga:0.5;--vig:rgba(241,245,243,0.6);--noise:0.04;--pc:20,130,80;--loginL:linear-gradient(155deg, oklch(0.9 0.08 150), oklch(0.95 0.04 160) 60%, oklch(0.93 0.06 130));--formBg:rgba(255,255,255,0.85);--fg:22,26,42;--t1:#141722;--t2a:#363B4C;--t2:#4B5162;--t3:#5D6374;--t4:#7A8090;--tl:0.5;--sh:40,46,80;--shk:0.22;--grad2:oklch(0.5 0.16 255);--card:linear-gradient(180deg, #FFFFFF, rgba(255,255,255,0.82));--side:linear-gradient(180deg, rgba(255,255,255,0.86), rgba(249,250,252,0.92));--head:linear-gradient(180deg, rgba(243,244,248,0.9), rgba(243,244,248,0.62));--pop:rgba(255,255,255,0.96);--modal:linear-gradient(180deg, #FFFFFF, #F7F8FB);--mini:linear-gradient(150deg, oklch(0.97 0.02 160), #FFFFFF);--mini2:linear-gradient(160deg, oklch(0.975 0.015 160), #FFFFFF);--hero:linear-gradient(140deg, #FFFFFF, oklch(0.975 0.015 160) 60%, oklch(0.965 0.02 175));color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--t1);font-family:'Geist',system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background .4s ease, color .4s ease}
+a{color:oklch(0.62 0.16 158);text-decoration:none}
+a:hover{color:oklch(0.72 0.14 158)}
+button{font-family:inherit}
+select option{background:var(--bg);color:var(--t1)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:rgba(var(--fg),0.1);border-radius:10px;border:3px solid transparent;background-clip:padding-box}
+@keyframes epUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes epFade{from{opacity:0}to{opacity:1}}
+@keyframes epPulse{0%{box-shadow:0 0 0 0 oklch(0.78 0.15 160 / 0.55)}70%{box-shadow:0 0 0 9px oklch(0.78 0.15 160 / 0)}100%{box-shadow:0 0 0 0 oklch(0.78 0.15 160 / 0)}}
+@keyframes epDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes epFloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.08)}}
+@keyframes epPop{from{opacity:0;transform:translateY(10px) scale(0.97)}to{opacity:1;transform:none}}
+@keyframes epSpin{to{transform:rotate(360deg)}}
+@keyframes epDrift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(-80px,-60px) scale(1.15)}66%{transform:translate(60px,-30px) scale(0.92)}}
+@media print{
+  [data-noprint]{display:none!important}
+  html,body{background:#fff!important}
+  [data-main]{margin:0!important;padding:0!important}
+  [data-print-area] *{color:#111!important;background:transparent!important;box-shadow:none!important;border-color:#d4d4d8!important;backdrop-filter:none!important;animation:none!important}
+  [data-print-area] [data-bar]{background:#555!important}
+}
+</style>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0F6B4F"/><rect x="30" y="32" width="40" height="38" rx="6" fill="none" stroke="#fff" stroke-width="5"/><line x1="30" y1="44" x2="70" y2="44" stroke="#fff" stroke-width="5"/><line x1="40" y1="26" x2="40" y2="36" stroke="#fff" stroke-width="5" stroke-linecap="round"/><line x1="60" y1="26" x2="60" y2="36" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></template>
+</helmet>
+<div style="min-height:100vh;position:relative;overflow-x:clip">
+<sc-if value="{{ ambientGlow }}" hint-placeholder-val="{{ true }}">
+<div data-noprint="" style="position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden">
+<div style="position:absolute;width:1100px;height:700px;left:50%;top:-420px;margin-left:-550px;border-radius:50%;background:radial-gradient(ellipse, oklch(0.6 0.15 158 / calc(0.3 * var(--ga))), transparent 65%);filter:blur(40px);animation:epFloat 22s ease-in-out infinite"></div>
+<div style="position:absolute;width:700px;height:700px;right:-260px;bottom:-300px;border-radius:50%;background:radial-gradient(circle, oklch(0.7 0.14 130 / calc(0.14 * var(--ga))), transparent 65%);filter:blur(40px);animation:epDrift 30s ease-in-out infinite"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showLanding }}" hint-placeholder-val="{{ false }}">
+<div style="position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;padding:{{ landPad }};gap:28px">
+<header style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+<div style="display:flex;align-items:center;gap:12px">
+<div style="width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg, oklch(0.6 0.15 158), oklch(0.52 0.12 172));box-shadow:0 8px 24px -8px oklch(0.6 0.17 158 / 0.7)"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#0C0E14;font-variation-settings:'FILL' 1">shield_with_heart</span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><div style="font-weight:600;font-size:15px">Escala de Plantão</div><div style="font-size:11px;color:var(--t3);font-family:'Geist Mono',monospace;letter-spacing:0.04em">TI · OPERAÇÕES</div></div>
+</div>
+<div style="display:flex;align-items:center;gap:10px">
+<button onClick="{{ toggleTheme }}" title="Alternar tema" style="width:42px;height:42px;border-radius:12px;border:1px solid rgba(var(--fg),0.09);background:rgba(var(--fg),0.04);color:var(--t1);display:grid;place-items:center;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:20px">{{ themeIcon }}</span></button>
+<button onClick="{{ goLogin }}" style="height:42px;padding:0 18px;border-radius:12px;border:none;background:linear-gradient(135deg, oklch(0.6 0.15 158), oklch(0.52 0.12 172));color:#fff;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 10px 26px -12px oklch(0.55 0.17 158 / 0.9)" style-hover="transform:translateY(-1px)"><span style="font-family:'Material Symbols Rounded';font-size:19px">login</span>Entrar</button>
+</div>
+</header>
+
+<main style="flex:1;display:flex;align-items:center;justify-content:center">
+<div style="width:100%;max-width:980px;display:flex;flex-direction:column;gap:26px;animation:epUp .6s cubic-bezier(.2,.8,.2,1) both">
+<sc-if value="{{ duty0.has }}" hint-placeholder-val="{{ true }}">
+<div style="border-radius:28px;padding:{{ landCardPad }};background:linear-gradient(160deg, rgba(var(--fg),0.055), rgba(var(--fg),0.015));border:1px solid rgba(var(--fg),0.08);box-shadow:0 40px 90px -40px rgba(var(--sh),calc(0.8 * var(--shk)));display:flex;flex-direction:column;gap:26px">
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+<span style="display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:500;background:oklch(0.74 0.13 160 / 0.13);color:oklch(var(--tl) 0.12 160);border:1px solid oklch(0.74 0.13 160 / 0.28)"><span style="width:7px;height:7px;border-radius:50%;background:oklch(0.78 0.15 160);animation:epPulse 2s infinite"></span>Em plantão agora</span>
+<sc-if value="{{ duty0.isSub }}" hint-placeholder-val="{{ false }}"><span style="padding:6px 12px;border-radius:20px;font-size:13px;background:oklch(0.74 0.13 55 / 0.12);color:oklch(var(--tl) 0.12 55)">{{ duty0.subText }}</span></sc-if>
+</div>
+<div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap">
+<div style="width:{{ duty0.avSize }};height:{{ duty0.avSize }};flex:none;border-radius:24px;display:grid;place-items:center;font-size:{{ duty0.iniSize }};font-weight:700;color:#0C0E14;background:linear-gradient(135deg, {{ duty0.color }}, {{ duty0.color2 }});position:relative;overflow:hidden">{{ duty0.ini }}<sc-if value="{{ duty0.foto }}" hint-placeholder-val="{{ false }}"><img src="{{ duty0.foto }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if></div>
+<div style="display:flex;flex-direction:column;gap:6px;min-width:0"><div style="font-size:{{ duty0.nameSize }};font-weight:700;letter-spacing:-0.035em;line-height:1.05">{{ duty0.name }}</div><div style="font-size:16px;color:var(--t2)">{{ duty0.role }}</div></div>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
+<div style="display:flex;flex-direction:column;gap:4px"><div style="font-size:12px;color:var(--t3);font-family:'Geist Mono',monospace;letter-spacing:0.06em">SUPORTE DE TI · LIGAÇÃO OU WHATSAPP</div><div style="font-family:'Geist Mono',monospace;font-size:{{ duty0.phoneSize }};font-weight:500;letter-spacing:0.01em">{{ duty0.phone }}</div></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap">
+<button onClick="{{ duty0.onCall }}" style="height:50px;padding:0 26px;border-radius:14px;border:none;background:var(--t1);color:var(--bg);font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:9px"><span style="font-family:'Material Symbols Rounded';font-size:20px;font-variation-settings:'FILL' 1">call</span>Ligar</button>
+<button onClick="{{ duty0.onWa }}" style="height:50px;padding:0 22px;border-radius:14px;border:1px solid rgba(var(--fg),0.14);background:rgba(var(--fg),0.05);color:var(--t1);font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:9px"><span style="font-family:'Material Symbols Rounded';font-size:20px">chat</span>WhatsApp</button>
+</div>
+</div>
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:20px;border-top:1px solid rgba(var(--fg),0.08);font-size:14px;color:var(--t3)">
+<span>Troca <b style="color:var(--t1);font-weight:500">{{ duty0.ate }}</b></span>
+<span>Próximo: <b style="color:var(--t1);font-weight:500">{{ duty0.proximo }}</b></span>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ duty0.none }}" hint-placeholder-val="{{ false }}">
+<div style="border-radius:28px;padding:48px;text-align:center;background:rgba(var(--fg),0.03);border:1px dashed rgba(var(--fg),0.14);color:var(--t2);font-size:16px">Ainda não há escala cadastrada. A coordenação monta a escala depois de entrar.</div>
+</sc-if>
+
+<sc-if value="{{ duty0.has }}" hint-placeholder-val="{{ true }}">
+<section style="display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+<div style="font-size:16px;font-weight:600">Próximas semanas</div>
+<button onClick="{{ publicView }}" style="height:38px;padding:0 16px;border-radius:11px;border:1px solid oklch(0.72 0.15 158 / 0.45);background:oklch(0.72 0.15 158 / 0.1);color:oklch(var(--tl) 0.13 158);font-size:13.5px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:7px;white-space:nowrap" style-hover="background:oklch(0.72 0.15 158 / 0.18)"><span style="font-family:'Material Symbols Rounded';font-size:18px">calendar_month</span>Escala completa<span style="font-family:'Material Symbols Rounded';font-size:18px">arrow_forward</span></button>
+</div>
+<div style="display:grid;grid-template-columns:{{ duty0.semCols }};gap:12px">
+<sc-for list="{{ duty0.semanas }}" as="sw" hint-placeholder-count="4">
+<div style="border-radius:18px;padding:16px;background:rgba(var(--fg),0.03);border:1px solid {{ sw.bd }};display:flex;flex-direction:column;gap:12px;min-width:0">
+<div style="display:flex;align-items:center;gap:11px;min-width:0">
+<div style="width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;font-size:14px;font-weight:700;color:#0C0E14;background:linear-gradient(135deg, {{ sw.color }}, {{ sw.color2 }});position:relative;overflow:hidden">{{ sw.ini }}<sc-if value="{{ sw.foto }}" hint-placeholder-val="{{ false }}"><img src="{{ sw.foto }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if></div>
+<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><div style="font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ sw.name }}</div><div style="font-size:12.5px;color:var(--t3)">{{ sw.range }}</div></div>
+</div>
+<span style="align-self:flex-start;font-size:11.5px;padding:4px 9px;border-radius:20px;background:{{ sw.tagBg }};color:{{ sw.tagC }}">{{ sw.tag }}</span>
+</div>
+</sc-for>
+</div>
+</section>
+</sc-if>
+<div style="display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--t3);text-align:center;padding-top:4px"><span style="font-family:'Material Symbols Rounded';font-size:17px">info</span>Acione o plantão em caso de <b style="color:var(--t2a);font-weight:500">sistemas fora do ar</b> · <b style="color:var(--t2a);font-weight:500">falha de rede ou internet</b> · <b style="color:var(--t2a);font-weight:500">incidente de segurança</b></div>
+<sc-if value="{{ duty0.none }}" hint-placeholder-val="{{ false }}"><button onClick="{{ publicView }}" style="align-self:center;border:none;background:none;color:oklch(var(--tl) 0.12 158);font-size:14px;font-weight:500;cursor:pointer">Ver a escala completa</button></sc-if>
+</div>
+</main>
+</div>
+</sc-if>
+
+<sc-if value="{{ showLogin }}" hint-placeholder-val="{{ false }}">
+<div style="position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;padding:{{ loginOuterPad }}">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+<button onClick="{{ goLanding }}" style="height:42px;padding:0 6px;border:none;background:none;color:var(--t2);font-size:14px;cursor:pointer;display:flex;align-items:center;gap:6px" style-hover="color:var(--t1)"><span style="font-family:'Material Symbols Rounded';font-size:19px">arrow_back</span>Voltar para o plantão</button>
+<button onClick="{{ toggleTheme }}" title="Alternar tema" style="width:42px;height:42px;border-radius:12px;border:1px solid rgba(var(--fg),0.09);background:rgba(var(--fg),0.04);color:var(--t1);display:grid;place-items:center;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:20px">{{ themeIcon }}</span></button>
+</div>
+<div style="flex:1;display:flex;align-items:center;justify-content:center;padding:{{ loginCardPad }}">
+<div style="width:100%;max-width:1120px;display:grid;grid-template-columns:{{ loginGrid }};border-radius:30px;overflow:hidden;border:1px solid rgba(var(--fg),0.09);box-shadow:0 60px 120px -50px rgba(var(--sh),calc(0.9 * var(--shk)));animation:epUp .6s cubic-bezier(.2,.8,.2,1) both">
+<div data-theme="dark" style="color:var(--t1);padding:clamp(28px, 3.4vw, 48px);background:radial-gradient(520px 380px at 0% 0%, oklch(0.5 0.13 158 / 0.55), transparent 70%), linear-gradient(160deg, oklch(0.28 0.06 160), oklch(0.17 0.02 165));display:flex;flex-direction:column;gap:28px;min-width:0">
+<button onClick="{{ goLanding }}" title="Voltar para o início" style="align-self:flex-start;display:flex;align-items:center;gap:11px;border:none;background:none;padding:0;color:var(--t1);cursor:pointer;text-align:left">
+<div style="width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg, oklch(0.6 0.15 158), oklch(0.52 0.12 172));box-shadow:0 8px 24px -8px oklch(0.6 0.17 158 / 0.7)"><span style="font-family:'Material Symbols Rounded';font-size:19px;color:#0C0E14;font-variation-settings:'FILL' 1">shield_with_heart</span></div>
+<div style="display:flex;flex-direction:column;gap:2px"><div style="font-weight:600;font-size:15px">Escala de Plantão</div><div style="font-size:11px;color:var(--t3);font-family:'Geist Mono',monospace;letter-spacing:0.04em">TI · OPERAÇÕES</div></div>
+</button>
+<div style="display:flex;flex-direction:column;gap:12px;margin-top:clamp(0px, 2vh, 24px)">
+<div style="font-size:12px;font-family:'Geist Mono',monospace;letter-spacing:0.08em;color:oklch(0.85 0.12 158)">ÁREA DA EQUIPE</div>
+<h2 style="margin:0;font-size:clamp(34px, 3.4vw, 50px);line-height:1.04;font-weight:700;letter-spacing:-0.04em">Escala de<br>Plantão da TI</h2>
+<p style="margin:0;font-size:clamp(14px, 1.05vw, 16px);line-height:1.55;color:var(--t2a);max-width:420px">Registre o plantão, passe o turno e organize a escala da equipe.</p>
+</div>
+<sc-if value="{{ duty0.has }}" hint-placeholder-val="{{ true }}">
+<div style="margin-top:auto;padding:18px;border-radius:18px;background:rgba(0,0,0,0.25);border:1px solid rgba(255,255,255,0.08);display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;align-items:center;gap:14px;min-width:0">
+<div style="width:56px;height:56px;flex:none;border-radius:16px;display:grid;place-items:center;font-size:19px;font-weight:700;color:#0C0E14;background:linear-gradient(135deg, {{ duty0.color }}, {{ duty0.color2 }});position:relative;overflow:hidden">{{ duty0.ini }}<sc-if value="{{ duty0.foto }}" hint-placeholder-val="{{ false }}"><img src="{{ duty0.foto }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if></div>
+<div style="display:flex;flex-direction:column;gap:3px;min-width:0">
+<div style="font-size:10.5px;font-family:'Geist Mono',monospace;letter-spacing:0.08em;color:oklch(0.82 0.13 160);display:flex;align-items:center;gap:6px"><span style="width:6px;height:6px;border-radius:50%;background:oklch(0.78 0.15 160);animation:epPulse 2s infinite"></span>EM PLANTÃO AGORA</div>
+<div style="font-size:19px;font-weight:700;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ duty0.name }}</div>
+<div style="font-size:12.5px;color:var(--t3)">Troca {{ duty0.ate }} · Próximo: {{ duty0.proximo }}</div>
+</div>
+</div>
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;border-top:1px solid rgba(255,255,255,0.07)">
+<div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:10px;font-family:'Geist Mono',monospace;letter-spacing:0.08em;color:var(--t3)">SUPORTE DE TI</div><div style="font-family:'Geist Mono',monospace;font-size:20px;font-weight:500;white-space:nowrap">{{ duty0.phone }}</div></div>
+<div style="display:flex;gap:8px">
+<button onClick="{{ duty0.onCall }}" style="height:38px;padding:0 14px;border-radius:11px;border:none;background:var(--t1);color:#0C1210;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:7px"><span style="font-family:'Material Symbols Rounded';font-size:17px;font-variation-settings:'FILL' 1">call</span>Ligar</button>
+<button onClick="{{ duty0.onWa }}" style="height:38px;padding:0 14px;border-radius:11px;border:1px solid rgba(255,255,255,0.14);background:rgba(255,255,255,0.05);color:var(--t1);font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:7px"><span style="font-family:'Material Symbols Rounded';font-size:17px">chat</span>WhatsApp</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+<div style="padding:clamp(28px, 4vw, 60px);background:rgba(var(--fg),0.02);display:flex;align-items:center;justify-content:center;min-width:0">
+<form onSubmit="{{ doLogin }}" style="width:100%;max-width:420px;display:flex;flex-direction:column;gap:22px;animation:epUp .6s cubic-bezier(.2,.8,.2,1) both">
+<div style="display:flex;flex-direction:column;gap:6px"><h1 style="margin:0;font-size:clamp(26px, 2.2vw, 32px);font-weight:700;letter-spacing:-0.02em;color:var(--t1)">Entrar</h1><div style="font-size:14.5px;color:var(--t3)">Use seu usuário da empresa (nome.sobrenome) ou o e-mail.</div></div>
+<div style="display:flex;flex-direction:column;gap:14px">
+<label style="display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--t2)">Usuário ou e-mail
+<div style="display:flex;align-items:center;gap:10px;padding:0 14px;border-radius:12px;border:1px solid {{ login.bd }};background:rgba(var(--fg),0.04);transition:border-color .2s, box-shadow .2s"><span style="font-family:'Material Symbols Rounded';font-size:19px;color:var(--t3)">person</span><input type="text" autoCapitalize="none" spellCheck="false" value="{{ login.email }}" onChange="{{ onLoginEmail }}" placeholder="nome.sobrenome" autoComplete="username" style="flex:1;min-width:0;padding:13px 0;border:none;background:transparent;color:var(--t1);font:inherit;font-size:15px;outline:none"></div>
+</label>
+<label style="display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--t2)">Senha
+<div style="display:flex;align-items:center;gap:10px;padding:0 6px 0 14px;border-radius:12px;border:1px solid {{ login.bd }};background:rgba(var(--fg),0.04)"><span style="font-family:'Material Symbols Rounded';font-size:19px;color:var(--t3)">lock</span><input type="{{ login.pwdType }}" value="{{ login.pwd }}" onChange="{{ onLoginPwd }}" placeholder="Sua senha" autoComplete="current-password" style="flex:1;min-width:0;padding:13px 0;border:none;background:transparent;color:var(--t1);font:inherit;font-size:15px;outline:none"><button type="button" onClick="{{ togglePwd }}" style="width:36px;height:36px;border:none;border-radius:9px;background:transparent;color:var(--t3);cursor:pointer;display:grid;place-items:center" style-hover="background:rgba(var(--fg),0.06)"><span style="font-family:'Material Symbols Rounded';font-size:19px">{{ login.eye }}</span></button></div>
+</label>
+<sc-if value="{{ login.error }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;gap:8px;font-size:13px;color:oklch(var(--tl) 0.13 25);animation:epFade .2s"><span style="font-family:'Material Symbols Rounded';font-size:17px">error</span>{{ login.error }}</div>
+</sc-if>
+<button type="button" onClick="{{ toggleRemember }}" style="align-self:flex-start;display:flex;align-items:center;gap:9px;border:none;background:none;padding:0;color:var(--t2);font-size:13px;cursor:pointer"><span style="width:18px;height:18px;border-radius:5px;display:grid;place-items:center;border:1px solid {{ login.ckBd }};background:{{ login.ckBg }};transition:all .2s"><span style="font-family:'Material Symbols Rounded';font-size:14px;color:#fff;opacity:{{ login.ckOp }}">check</span></span>Manter conectado</button>
+</div>
+<button type="submit" style="display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;border-radius:13px;border:none;background:linear-gradient(135deg, oklch(0.6 0.15 158), oklch(0.52 0.12 172));color:#fff;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 14px 30px -12px oklch(0.55 0.17 158 / 0.8), inset 0 1px 0 rgba(255,255,255,0.25);transition:transform .2s, box-shadow .2s" style-hover="transform:translateY(-2px)">
+<sc-if value="{{ login.loading }}" hint-placeholder-val="{{ false }}"><span style="width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,0.35);border-top-color:#fff;animation:epSpin .7s linear infinite"></span></sc-if>{{ login.btn }}</button>
+<div style="font-size:13px;text-align:center;color:var(--t3)">Esqueceu a senha? Fale com a coordenação.</div>
+</form>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ showApp }}" hint-placeholder-val="{{ true }}">
+<sc-if value="{{ overlayOpen }}" hint-placeholder-val="{{ false }}">
+<div data-noprint="" onClick="{{ closeMenu }}" style="position:fixed;inset:0;background:rgba(5,6,10,0.6);backdrop-filter:blur(4px);z-index:40;animation:epFade .25s ease"></div>
+</sc-if>
+
+<aside data-noprint="" style="position:fixed;top:0;left:0;bottom:0;width:{{ sideW }};z-index:50;display:flex;flex-direction:column;padding:{{ sidePad }};background:var(--side);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-right:1px solid rgba(var(--fg),0.06);overflow-x:hidden;overflow-y:auto;transition:transform .45s cubic-bezier(.2,.8,.2,1), width .35s cubic-bezier(.2,.8,.2,1), padding .35s cubic-bezier(.2,.8,.2,1);transform:{{ sidebarTransform }}">
+<div style="display:flex;align-items:center;gap:12px;padding:{{ logoPad }};transition:padding .35s">
+<div style="width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg, oklch(0.6 0.15 158), oklch(0.52 0.12 172));box-shadow:0 8px 24px -6px oklch(0.6 0.17 158 / 0.7), inset 0 1px 0 rgba(255,255,255,0.35)">
+<span style="font-family:'Material Symbols Rounded';font-size:21px;color:#0C0E14;font-variation-settings:'FILL' 1,'wght' 500">shield_with_heart</span>
+</div>
+<sc-if value="{{ sideOpen }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:2px;white-space:nowrap;animation:epFade .3s ease">
+<div style="font-weight:600;font-size:15px;letter-spacing:-0.01em">Escala de Plantão</div>
+<div style="font-size:11px;color:var(--t3);font-family:'Geist Mono',monospace;letter-spacing:0.04em">TI · OPERAÇÕES</div>
+</div>
+</sc-if>
+</div>
+<sc-if value="{{ sideOpen }}" hint-placeholder-val="{{ true }}">
+<div style="font-size:11px;letter-spacing:0.08em;color:var(--t4);padding:0 10px 8px;font-family:'Geist Mono',monospace">MENU</div>
+</sc-if>
+<nav style="display:flex;flex-direction:column;gap:4px">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="6">
+<button onClick="{{ n.onClick }}" title="{{ n.label }}" style="position:relative;display:flex;align-items:center;justify-content:{{ navJustify }};gap:12px;width:100%;height:44px;padding:0 12px;border:1px solid {{ n.bd }};border-radius:11px;background:{{ n.bg }};color:{{ n.color }};font-size:14px;font-weight:500;cursor:pointer;text-align:left;white-space:nowrap;transition:all .25s ease" style-hover="background:rgba(var(--fg),0.05);color:var(--t1)">
+<span style="position:absolute;left:{{ indLeft }};top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:linear-gradient(180deg, oklch(0.75 0.15 158), oklch(0.76 0.13 130));opacity:{{ n.ind }};transition:opacity .3s"></span>
+<span style="position:relative;font-family:'Material Symbols Rounded';font-size:20px;color:{{ n.iconColor }};font-variation-settings:'FILL' {{ n.fill }},'wght' 400">{{ n.icon }}<sc-if value="{{ n.dot }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-2px;right:-4px;width:8px;height:8px;border-radius:50%;background:oklch(0.7 0.16 158);border:2px solid var(--bg)"></span></sc-if></span>
+<sc-if value="{{ sideOpen }}" hint-placeholder-val="{{ true }}">
+<span style="flex:1;animation:epFade .3s ease">{{ n.label }}</span>
+<sc-if value="{{ n.badge }}" hint-placeholder-val="{{ false }}">
+<span style="font-size:11px;font-family:'Geist Mono',monospace;padding:2px 7px;border-radius:20px;background:oklch(0.74 0.13 158 / 0.16);color:oklch(var(--tl) 0.1 158)">{{ n.badge }}</span>
+</sc-if>
+</sc-if>
+</button>
+</sc-for>
+</nav>
+<div style="flex:1;min-height:16px"></div>
+<sc-if value="{{ sideOpen }}" hint-placeholder-val="{{ true }}">
+<div style="position:relative;overflow:hidden;flex:none;border-radius:16px;padding:16px;background:var(--mini);border:1px solid rgba(var(--fg),0.08);margin-bottom:14px;animation:epFade .3s ease">
+<div style="display:flex;align-items:center;gap:8px;font-size:11px;font-family:'Geist Mono',monospace;letter-spacing:0.06em;color:var(--t2)">
+<span style="width:7px;height:7px;border-radius:50%;background:oklch(0.8 0.15 160);animation:epPulse 2s infinite"></span>EM PLANTÃO AGORA</div>
+<div style="display:flex;align-items:center;gap:10px;margin-top:12px">
+<div style="width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:600;color:#0C0E14;background:linear-gradient(135deg, {{ cur.m.color }}, {{ cur.m.color2 }});position:relative;overflow:hidden">{{ cur.m.ini }}<sc-if value="{{ cur.m.foto }}" hint-placeholder-val="{{ false }}"><img src="{{ cur.m.foto }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if></div>
+<div style="display:flex;flex-direction:column;gap:2px;min-width:0">
+<div style="font-size:13px;font-weight:600">{{ cur.m.name }}</div>
+<div style="font-size:12px;color:var(--t2)">até {{ cur.endStr }}</div>
+</div>
+</div>
+<div style="height:4px;border-radius:4px;background:rgba(var(--fg),0.08);margin-top:12px;overflow:hidden">
+<div style="height:100%;width:{{ cur.pct }};border-radius:4px;background:linear-gradient(90deg, oklch(0.75 0.15 158), oklch(0.8 0.13 130))"></div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ sideClosed }}" hint-placeholder-val="{{ false }}">
+<div title="Em plantão: {{ cur.m.name }}" style="position:relative;align-self:center;width:38px;height:38px;flex:none;margin-bottom:14px;border-radius:11px;display:grid;place-items:center;font-size:12px;font-weight:600;color:#0C0E14;background:linear-gradient(135deg, {{ cur.m.color }}, {{ cur.m.color2 }});animation:epFade .3s ease"><span style="position:absolute;top:-3px;right:-3px;width:10px;height:10px;border-radius:50%;background:oklch(0.8 0.15 160);border:2px solid var(--bg);animation:epPulse 2s infinite"></span>{{ cur.m.ini }}</div>
+</sc-if>
+<div style="flex:none;height:1px;background:rgba(var(--fg),0.07);margin-bottom:12px"></div>
+<button onClick="{{ goPerfil }}" title="{{ me.name }}" style="flex:none;display:flex;align-items:center;justify-content:{{ navJustify }};gap:10px;padding:{{ userPad }};border-radius:12px;border:1px solid {{ userBd }};background:{{ userBg }};color:var(--t1);cursor:pointer;text-align:left;transition:all .3s" style-hover="background:rgba(var(--fg),0.05)">
+<div style="width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:600;color:#0C0E14;background:linear-gradient(135deg, {{ me.color }}, {{ me.color2 }});position:relative;overflow:hidden">{{ me.ini }}<sc-if value="{{ me.foto }}" hint-placeholder-val="{{ false }}"><img src="{{ me.foto }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if></div>
+<sc-if value="{{ sideOpen }}" hint-placeholder-val="{{ true }}">
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;animation:epFade .3s ease">
+<div style="font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ me.name }}</div>
+<div style="font-size:11px;color:var(--t3);white-space:nowrap">{{ me.label }}</div>
+</div>
+<span style="font-family:'Material Symbols Rounded';font-size:18px;color:var(--t4)">settings</span>
+</sc-if>
+</button>
+</aside>
+<sc-if value="{{ canCollapse }}" hint-placeholder-val="{{ true }}">
+<button data-noprint="" onClick="{{ toggleSide }}" title="{{ sideToggleTitle }}" style="position:fixed;top:50%;left:{{ toggleLeft }};z-index:55;width:28px;height:28px;margin-top:-14px;border-radius:50%;border:1px solid rgba(var(--fg),0.14);background:var(--bg);color:var(--t2);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 16px -6px rgba(var(--sh),calc(0.7 * var(--shk)));transition:left .35s cubic-bezier(.2,.8,.2,1), transform .2s, color .2s, border-color .2s" style-hover="transform:scale(1.12);color:var(--t1);border-color:oklch(0.72 0.14 158 / 0.6)"><span style="font-family:'Material Symbols Rounded';font-size:18px">{{ sideToggleIcon }}</span></button>
+</sc-if>
+
+<main data-main="" style="position:relative;z-index:1;margin-left:{{ mainLeft }};min-height:100vh;transition:margin .4s ease">
+<header data-noprint="" style="position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:{{ headerPad }};background:var(--head);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(var(--fg),0.05)">
+<sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ openMenu }}" style="width:42px;height:42px;flex:none;border-radius:12px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);display:grid;place-items:center;cursor:pointer">
+<span style="font-family:'Material Symbols Rounded';font-size:22px">menu</span>
+</button>
+</sc-if>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+<div style="font-size:12px;color:var(--t3);font-family:'Geist Mono',monospace;letter-spacing:0.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ crumb }}</div>
+<h1 style="margin:0;font-size:22px;font-weight:600;letter-spacing:-0.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ pageTitle }}</h1>
+</div>
+<sc-if value="{{ isDesktop }}" hint-placeholder-val="{{ true }}">
+<div style="position:relative;width:280px">
+<div style="display:flex;align-items:center;gap:10px;padding:0 10px 0 12px;border-radius:12px;border:1px solid {{ gs.bd }};background:rgba(var(--fg),0.03);color:var(--t3);transition:border-color .2s, box-shadow .2s;box-shadow:{{ gs.ring }}">
+<span style="font-family:'Material Symbols Rounded';font-size:18px">search</span>
+<input ref="{{ gsRef }}" value="{{ gs.q }}" onChange="{{ gs.onChange }}" onFocus="{{ gs.onFocus }}" onBlur="{{ gs.onBlur }}" onKeyDown="{{ gs.onKey }}" placeholder="Buscar registros, pessoas, páginas…" style="flex:1;min-width:0;padding:10px 0;border:none;background:transparent;color:var(--t1);font:inherit;font-size:13px;outline:none">
+<sc-if value="{{ gs.hasQ }}" hint-placeholder-val="{{ false }}"><button onMouseDown="{{ gs.clear }}" style="width:22px;height:22px;border:none;border-radius:6px;background:rgba(var(--fg),0.08);color:var(--t2);cursor:pointer;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:14px">close</span></button></sc-if>
+<sc-if value="{{ gs.noQ }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Geist Mono',monospace;font-size:11px;padding:2px 6px;border-radius:6px;border:1px solid rgba(var(--fg),0.1)">Ctrl K</span></sc-if>
+</div>
+<sc-if value="{{ gs.open }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;left:0;right:0;top:48px;min-width:min(340px, calc(100vw - 32px));max-height:420px;overflow-y:auto;padding:8px;border-radius:16px;background:var(--pop);backdrop-filter:blur(20px);border:1px solid rgba(var(--fg),0.1);box-shadow:0 30px 60px -20px rgba(var(--sh),calc(0.7 * var(--shk)));animation:epPop .2s ease;z-index:60">
+<sc-for list="{{ gs.groups }}" as="gg" hint-placeholder-count="2">
+<div style="padding:8px 10px 4px;font-size:11px;font-family:'Geist Mono',monospace;letter-spacing:0.06em;color:var(--t3)">{{ gg.label }}</div>
+<sc-for list="{{ gg.items }}" as="gi" hint-placeholder-count="3">
+<button onMouseDown="{{ gi.onPick }}" style="width:100%;display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;border:none;background:{{ gi.bg }};color:var(--t1);cursor:pointer;text-align:left" style-hover="background:rgba(var(--fg),0.06)">
+<span style="width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:600;background:{{ gi.ibg }};color:{{ gi.ic }}"><span style="font-family:'Material Symbols Rounded';font-size:17px">{{ gi.icon }}</span>{{ gi.ini }}</span>
+<span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><span style="font-size:13px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ gi.title }}</span><span style="font-size:11px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ gi.sub }}</span></span>
+</button>
+</sc-for>
+</sc-for>
+<sc-if value="{{ gs.empty }}" hint-placeholder-val="{{ false }}"><div style="padding:22px 10px;text-align:center;font-size:13px;color:var(--t3)">Nada encontrado para "{{ gs.q }}"</div></sc-if>
+</div>
+</sc-if>
+</div>
+<div style="display:flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;border:1px solid rgba(var(--fg),0.07);background:rgba(var(--fg),0.03);font-family:'Geist Mono',monospace;font-size:12px;color:var(--t2);white-space:nowrap">
+<span style="font-family:'Material Symbols Rounded';font-size:16px">schedule</span>{{ clock }}</div>
+</sc-if>
+<button onClick="{{ toggleTheme }}" title="Alternar tema" style="width:42px;height:42px;flex:none;border-radius:12px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);display:grid;place-items:center;cursor:pointer;transition:transform .3s" style-hover="transform:translateY(-1px) rotate(-12deg);background:rgba(var(--fg),0.07)"><span style="font-family:'Material Symbols Rounded';font-size:20px">{{ themeIcon }}</span></button>
+<div style="position:relative">
+<button onClick="{{ toggleNotif }}" style="position:relative;width:42px;height:42px;border-radius:12px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);display:grid;place-items:center;cursor:pointer;transition:transform .2s" style-hover="transform:translateY(-1px);background:rgba(var(--fg),0.07)">
+<span style="font-family:'Material Symbols Rounded';font-size:20px">notifications</span>
+<sc-if value="{{ hasUnread }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:9px;right:10px;width:8px;height:8px;border-radius:50%;background:oklch(0.72 0.17 25);border:2px solid var(--bg)"></span></sc-if>
+</button>
+<sc-if value="{{ notifOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position:absolute;right:0;top:52px;width:320px;max-width:calc(100vw - 32px);padding:8px;border-radius:16px;background:var(--pop);backdrop-filter:blur(20px);border:1px solid rgba(var(--fg),0.09);box-shadow:0 30px 60px -20px rgba(var(--sh),calc(0.7 * var(--shk)));animation:epPop .25s ease">
+<div style="padding:10px 10px 8px;font-size:13px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px">Notificações<span style="display:flex;align-items:center;gap:10px;font-weight:400;color:var(--t3);font-size:12px">{{ notifHead }}<sc-if value="{{ hasUnread }}" hint-placeholder-val="{{ false }}"><button onClick="{{ markAllRead }}" style="border:none;background:none;padding:0;color:oklch(var(--tl) 0.12 158);font-size:12px;cursor:pointer;font-family:inherit">Marcar como lidas</button></sc-if></span></div>
+<div style="max-height:380px;overflow-y:auto;display:flex;flex-direction:column;gap:2px">
+<sc-if value="{{ noNotifs }}" hint-placeholder-val="{{ false }}"><div style="padding:24px 10px;text-align:center;font-size:13px;color:var(--t3)">Nenhuma notificação.</div></sc-if>
+<sc-for list="{{ notifs }}" as="nt" hint-placeholder-count="3">
+<div onClick="{{ nt.onClick }}" style="position:relative;display:flex;gap:10px;padding:10px;border-radius:10px;cursor:pointer;background:{{ nt.bg }}" style-hover="background:rgba(var(--fg),0.06)">
+<span style="font-family:'Material Symbols Rounded';font-size:18px;color:{{ nt.color }};margin-top:1px">{{ nt.icon }}</span>
+<div style="display:flex;flex-direction:column;gap:3px">
+<div style="font-size:13px;line-height:1.4">{{ nt.text }}</div>
+<div style="font-size:11px;color:var(--t3)">{{ nt.time }}</div>
+</div>
+<sc-if value="{{ nt.dot }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:14px;right:10px;width:7px;height:7px;border-radius:50%;background:oklch(0.7 0.15 158)"></span></sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+</header>
+
+<div style="padding:{{ pagePad }};max-width:1480px">
+
+<sc-if value="{{ isDashboard }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="display:grid;grid-template-columns:{{ heroCols }};gap:20px">
+<div onMouseMove="{{ tilt }}" onMouseLeave="{{ untilt }}" style="position:relative;overflow:hidden;border-radius:22px;padding:26px;background:var(--hero);border:1px solid rgba(var(--fg),0.1);box-shadow:inset 0 1px 0 rgba(var(--fg),0.12), 0 40px 80px -30px oklch(0.4 0.15 158 / 0.6);transition:transform .25s ease-out;transform-style:preserve-3d;animation:epUp .6s cubic-bezier(.2,.8,.2,1) both">
+<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,70%) var(--my,0%), rgba(var(--fg),0.1), transparent 45%)"></div>
+<div style="position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;border:1px solid rgba(var(--fg),0.08);pointer-events:none"></div>
+<div style="position:absolute;right:-20px;top:-20px;width:160px;height:160px;border-radius:50%;border:1px solid rgba(var(--fg),0.06);pointer-events:none"></div>
+<div style="position:relative;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+<div style="font-size:12px;font-family:'Geist Mono',monospace;letter-spacing:0.08em;color:var(--t2a)">PLANTONISTA ATUAL</div>
+<div style="display:flex;align-items:center;gap:8px;padding:5px 11px;border-radius:20px;background:oklch(0.78 0.15 160 / 0.14);border:1px solid oklch(0.78 0.15 160 / 0.3);font-size:12px;color:oklch(var(--tl) 0.12 160)">
+<span style="width:7px;height:7px;border-radius:50%;background:oklch(0.8 0.15 160);animation:epPulse 2s infinite"></span>Ao vivo · {{ cur.kind }}</div>
+</div>
+<div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;transform:translateZ(30px)">
+<div style="position:relative;width:76px;height:76px;flex:none;border-radius:24px;padding:2px;background:linear-gradient(135deg, rgba(var(--fg),0.6), rgba(var(--fg),0.05))">
+<div style="width:100%;height:100%;border-radius:22px;display:grid;place-items:center;font-size:24px;font-weight:600;color:#0C0E14;background:linear-gradient(135deg, {{ cur.m.color }}, {{ cur.m.color2 }});position:relative;overflow:hidden">{{ cur.m.ini }}<sc-if value="{{ cur.m.foto }}" hint-placeholder-val="{{ false }}"><img src="{{ cur.m.foto }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if></div>
+</div>
+<div style="display:flex;flex-direction:column;gap:5px;min-width:0">
+<div style="font-size:30px;font-weight:600;letter-spacing:-0.03em;line-height:1.1">{{ cur.m.name }}</div>
+<div style="font-size:14px;color:var(--t2a)">{{ cur.m.role }} · Plantão semanal</div>
+<sc-if value="{{ cur.isSub }}" hint-placeholder-val="{{ false }}">
+<div style="display:inline-flex;align-self:flex-start;align-items:center;gap:6px;margin-top:4px;padding:4px 10px;border-radius:20px;background:oklch(0.74 0.13 55 / 0.14);border:1px solid oklch(0.74 0.13 55 / 0.3);font-size:12px;color:oklch(var(--tl) 0.12 55)"><span style="font-family:'Material Symbols Rounded';font-size:15px">{{ cur.subIcon }}</span>{{ cur.subText }}</div>
+</sc-if>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;font-size:12px;font-family:'Geist Mono',monospace;color:var(--t2a)">
+<span>INÍCIO {{ cur.startStr }}</span><span>{{ cur.leftStr }}</span><span>TÉRMINO {{ cur.endStr }}</span>
+</div>
+<div style="height:8px;border-radius:8px;background:rgba(var(--fg),0.1);overflow:hidden">
+<div style="height:100%;width:{{ cur.pctAnim }};border-radius:8px;background:linear-gradient(90deg, oklch(0.78 0.14 158), oklch(0.84 0.12 130));box-shadow:0 0 18px oklch(0.8 0.14 130 / 0.6)"></div>
+</div>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button onClick="{{ callOn }}" style="display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:12px;border:none;background:var(--t1);color:var(--bg);font-size:14px;font-weight:600;cursor:pointer;transition:transform .2s, box-shadow .2s" style-hover="transform:translateY(-2px);box-shadow:0 10px 24px -8px rgba(var(--fg),0.4)">
+<span style="font-family:'Material Symbols Rounded';font-size:18px;font-variation-settings:'FILL' 1">call</span>Ligar</button>
+<button onClick="{{ msgOn }}" style="display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:12px;border:1px solid rgba(var(--fg),0.16);background:rgba(var(--fg),0.06);color:var(--t1);font-size:14px;font-weight:500;cursor:pointer;transition:all .2s" style-hover="background:rgba(var(--fg),0.12)">
+<span style="font-family:'Material Symbols Rounded';font-size:18px">chat</span>Mensagem</button>
+<div style="display:flex;align-items:center;padding:0 6px;font-family:'Geist Mono',monospace;font-size:13px;color:var(--t2a)">Celular do plantão · {{ dutyPhone }}</div>
+</div>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="flex:1;border-radius:20px;padding:22px;background:var(--card);border:1px solid rgba(var(--fg),0.07);box-shadow:inset 0 1px 0 rgba(var(--fg),0.05), 0 24px 48px -24px rgba(var(--sh),calc(0.6 * var(--shk)));display:flex;flex-direction:column;gap:16px;animation:epUp .6s .08s cubic-bezier(.2,.8,.2,1) both">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div style="font-size:12px;font-family:'Geist Mono',monospace;letter-spacing:0.08em;color:var(--t3)">PRÓXIMA ESCALA</div>
+<span style="font-size:12px;padding:4px 10px;border-radius:20px;background:oklch(0.74 0.13 158 / 0.14);color:oklch(var(--tl) 0.09 158)">{{ nxt.kind }} · {{ nxt.time }}</span>
+</div>
+<div style="display:flex;align-items:center;gap:12px">
+<div style="width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:15px;font-weight:600;color:#0C0E14;background:linear-gradient(135deg, {{ nxt.m.color }}, {{ nxt.m.color2 }});position:relative;overflow:hidden">{{ nxt.m.ini }}<sc-if value="{{ nxt.m.foto }}" hint-placeholder-val="{{ false }}"><img src="{{ nxt.m.foto }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if></div>
+<div style="display:flex;flex-direction:column;gap:2px">
+<div style="font-size:17px;font-weight:600">{{ nxt.m.name }}</div>
+<div style="font-size:13px;color:var(--t3)">{{ nxt.m.role }}</div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<div style="font-size:12px;color:var(--t3)">Assume o plantão em</div>
+<div style="font-family:'Geist Mono',monospace;font-size:34px;font-weight:500;letter-spacing:-0.02em;background:linear-gradient(90deg, var(--t1), var(--grad2));-webkit-background-clip:text;background-clip:text;color:transparent">{{ nxt.countdown }}</div>
+</div>
+</div>
+<div style="border-radius:20px;padding:18px 22px;background:var(--card);border:1px solid rgba(var(--fg),0.07);display:flex;align-items:center;gap:14px;animation:epUp .6s .14s cubic-bezier(.2,.8,.2,1) both">
+<div style="width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:oklch(0.8 0.13 70 / 0.14);color:oklch(var(--tl) 0.12 75)">
+<span style="font-family:'Material Symbols Rounded';font-size:20px">phone_in_talk</span>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px;min-width:0">
+<div style="font-size:12px;color:var(--t3)">Reserva da semana</div>
+<div style="font-size:15px;font-weight:600">{{ sob.name }}</div>
+</div>
+<div style="font-family:'Geist Mono',monospace;font-size:12px;color:var(--t2)">{{ sob.phone }}</div>
+</div>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 210px), 1fr));gap:16px">
+<sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+<div onClick="{{ k.onClick }}" style="cursor:pointer;position:relative;overflow:hidden;border-radius:18px;padding:20px;background:var(--card);border:1px solid rgba(var(--fg),0.07);box-shadow:inset 0 1px 0 rgba(var(--fg),0.05);transition:transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .3s;animation:epUp .6s {{ k.delay }} cubic-bezier(.2,.8,.2,1) both;display:flex;flex-direction:column;gap:14px" style-hover="transform:translateY(-4px);border-color:rgba(var(--fg),0.14);box-shadow:0 24px 40px -20px rgba(var(--sh),calc(0.7 * var(--shk)))">
+<div style="position:absolute;right:-30px;top:-30px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle, {{ k.glow }}, transparent 70%)"></div>
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div style="font-size:13px;color:var(--t2)">{{ k.label }}</div>
+<div style="width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:{{ k.bg }};color:{{ k.c }}">
+<span style="font-family:'Material Symbols Rounded';font-size:18px">{{ k.icon }}</span>
+</div>
+</div>
+<div style="font-size:34px;font-weight:600;letter-spacing:-0.03em;font-variant-numeric:tabular-nums">{{ k.display }}</div>
+<div style="font-size:12px;color:{{ k.c }}">{{ k.delta }}</div>
+</div>
+</sc-for>
+</div>
+
+<div style="display:grid;grid-template-columns:{{ twoCols }};gap:20px">
+<div style="border-radius:20px;padding:22px;background:var(--card);border:1px solid rgba(var(--fg),0.07);display:flex;flex-direction:column;gap:18px;animation:epUp .6s .2s both">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap">
+<div style="display:flex;flex-direction:column;gap:4px">
+<div style="font-size:16px;font-weight:600">Registros nos últimos 14 dias</div>
+<div style="font-size:13px;color:var(--t3)">Chamados e ocorrências por dia</div>
+</div>
+<div style="display:flex;gap:16px;font-size:12px;color:var(--t2)">
+<span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:3px;border-radius:2px;background:oklch(0.75 0.15 158)"></span>Chamados</span>
+<span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:3px;border-radius:2px;background:oklch(0.82 0.12 175)"></span>Ocorrências</span>
+</div>
+</div>
+<svg viewBox="0 0 600 230" style="width:100%;height:auto;overflow:visible">
+<defs>
+<linearGradient id="epArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="oklch(0.7 0.16 158)" stop-opacity="0.35"></stop><stop offset="1" stop-color="oklch(0.7 0.16 158)" stop-opacity="0"></stop></linearGradient>
+</defs>
+<sc-for list="{{ chart.grid }}" as="g" hint-placeholder-count="5">
+<line x1="0" x2="600" y1="{{ g.y }}" y2="{{ g.y }}" style="stroke:rgba(var(--fg),0.06)" stroke-dasharray="3 5"></line>
+<text x="-8" y="{{ g.ty }}" fill="#6E7487" font-size="11" text-anchor="end" font-family="Geist Mono">{{ g.v }}</text>
+</sc-for>
+<path d="{{ chart.area }}" fill="url(#epArea)" style="animation:epFade 1.2s .4s both"></path>
+<path d="{{ chart.line2 }}" fill="none" stroke="oklch(0.82 0.12 175)" stroke-width="2" stroke-dasharray="1" pathLength="1" stroke-linecap="round" style="animation:epDraw 1.6s .2s cubic-bezier(.4,0,.2,1) both"></path>
+<path d="{{ chart.line }}" fill="none" stroke="oklch(0.75 0.15 158)" stroke-width="2.5" stroke-dasharray="1" pathLength="1" stroke-linecap="round" style="animation:epDraw 1.6s cubic-bezier(.4,0,.2,1) both"></path>
+<circle cx="{{ chart.lx }}" cy="{{ chart.ly }}" r="9" fill="oklch(0.75 0.15 158 / 0.25)" style="animation:epFade 1s 1.4s both"></circle>
+<circle cx="{{ chart.lx }}" cy="{{ chart.ly }}" r="4" fill="#ECEEF4" stroke="oklch(0.75 0.15 158)" stroke-width="2" style="animation:epFade 1s 1.4s both"></circle>
+<sc-for list="{{ chart.labels }}" as="lb" hint-placeholder-count="7">
+<text x="{{ lb.x }}" y="226" fill="#6E7487" font-size="11" text-anchor="middle" font-family="Geist Mono">{{ lb.t }}</text>
+</sc-for>
+</svg>
+</div>
+<div style="border-radius:20px;padding:22px;background:var(--card);border:1px solid rgba(var(--fg),0.07);display:flex;flex-direction:column;gap:18px;animation:epUp .6s .26s both">
+<div style="display:flex;flex-direction:column;gap:4px">
+<div style="font-size:16px;font-weight:600">Registros por tipo</div>
+<div style="font-size:13px;color:var(--t3)">Últimos 30 dias</div>
+</div>
+<div style="display:flex;align-items:center;gap:24px;flex-wrap:wrap">
+<div style="position:relative;width:150px;height:150px;flex:none">
+<svg viewBox="0 0 140 140" style="width:150px;height:150px">
+<circle cx="70" cy="70" r="54" fill="none" style="stroke:rgba(var(--fg),0.06)" stroke-width="14"></circle>
+<sc-for list="{{ donut }}" as="s" hint-placeholder-count="4">
+<circle cx="70" cy="70" r="54" fill="none" stroke="{{ s.color }}" stroke-width="14" stroke-linecap="round" stroke-dasharray="{{ s.dash }}" stroke-dashoffset="{{ s.off }}" transform="rotate(-90 70 70)"></circle>
+</sc-for>
+</svg>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px">
+<div style="font-size:30px;font-weight:600;letter-spacing:-0.03em">{{ donutTotal }}</div>
+<div style="font-size:11px;color:var(--t3);font-family:'Geist Mono',monospace">REGISTROS</div>
+</div>
+</div>
+<div style="flex:1;min-width:150px;display:flex;flex-direction:column;gap:12px">
+<sc-for list="{{ donut }}" as="s" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:10px;font-size:13px">
+<span style="width:10px;height:10px;border-radius:3px;background:{{ s.color }}"></span>
+<span style="flex:1;color:var(--t2a)">{{ s.label }}</span>
+<span style="font-family:'Geist Mono',monospace;color:var(--t1)">{{ s.v }}</span>
+<span style="font-family:'Geist Mono',monospace;color:var(--t3);width:38px;text-align:right">{{ s.pct }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:{{ twoCols }};gap:20px">
+<div style="border-radius:20px;padding:22px;background:var(--card);border:1px solid rgba(var(--fg),0.07);display:flex;flex-direction:column;gap:6px;animation:epUp .6s .3s both">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+<div style="font-size:16px;font-weight:600">Atividades recentes</div>
+<button onClick="{{ goRegistros }}" style="border:none;background:none;color:oklch(var(--tl) 0.11 158);font-size:13px;cursor:pointer;display:flex;align-items:center;gap:4px">Ver registros<span style="font-family:'Material Symbols Rounded';font-size:16px">arrow_forward</span></button>
+</div>
+<sc-for list="{{ activities }}" as="a" hint-placeholder-count="5">
+<div style="display:flex;gap:14px;padding:10px;margin:0 -10px;border-radius:12px;transition:background .2s" style-hover="background:rgba(var(--fg),0.03)">
+<div style="display:flex;flex-direction:column;align-items:center">
+<div style="width:34px;height:34px;flex:none;border-radius:10px;display:grid;place-items:center;background:{{ a.bg }};color:{{ a.c }}">
+<span style="font-family:'Material Symbols Rounded';font-size:17px">{{ a.icon }}</span>
+</div>
+</div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+<div style="font-size:14px;line-height:1.45;color:var(--t2a);text-wrap:pretty"><strong style="color:var(--t1);font-weight:600">{{ a.who }}</strong> {{ a.text }}</div>
+<div style="font-size:12px;color:var(--t3)">{{ a.time }}</div>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="border-radius:20px;padding:22px;background:var(--card);border:1px solid rgba(var(--fg),0.07);display:flex;flex-direction:column;gap:10px;animation:epUp .6s .36s both">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+<div style="font-size:16px;font-weight:600">Próximas semanas</div>
+<button onClick="{{ goEscala }}" style="border:none;background:none;color:oklch(var(--tl) 0.11 158);font-size:13px;cursor:pointer;display:flex;align-items:center;gap:4px">Escala<span style="font-family:'Material Symbols Rounded';font-size:16px">arrow_forward</span></button>
+</div>
+<sc-for list="{{ upcoming }}" as="u" hint-placeholder-count="5">
+<div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;border:1px solid rgba(var(--fg),0.05);background:rgba(var(--fg),0.02);transition:transform .25s, background .25s" style-hover="transform:translateX(4px);background:rgba(var(--fg),0.045)">
+<div style="width:36px;height:36px;flex:none;border-radius:11px;display:grid;place-items:center;font-size:12px;font-weight:600;color:#0C0E14;background:linear-gradient(135deg, {{ u.m.color }}, {{ u.m.color2 }});position:relative;overflow:hidden">{{ u.m.ini }}<sc-if value="{{ u.m.foto }}" hint-placeholder-val="{{ false }}"><img src="{{ u.m.foto }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px">
+<div style="font-size:14px;font-weight:500">{{ u.m.name }}</div>
+<div style="font-size:12px;color:var(--t3)">{{ u.when }}</div>
+</div>
+<span style="display:flex;align-items:center;gap:5px;font-size:12px;color:{{ u.c }}"><span style="font-family:'Material Symbols Rounded';font-size:16px">{{ u.icon }}</span>{{ u.kind }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isConsulta }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:20px;max-width:1100px">
+<div onMouseMove="{{ tilt }}" onMouseLeave="{{ untilt }}" style="position:relative;overflow:hidden;border-radius:24px;padding:{{ consultaPad }};background:var(--hero);border:1px solid rgba(var(--fg),0.1);box-shadow:inset 0 1px 0 rgba(var(--fg),0.12), 0 40px 80px -30px oklch(0.4 0.15 158 / 0.6);transition:transform .25s ease-out;animation:epUp .6s cubic-bezier(.2,.8,.2,1) both">
+<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(500px circle at var(--mx,70%) var(--my,0%), rgba(var(--fg),0.1), transparent 45%)"></div>
+<div style="position:absolute;right:-80px;top:-80px;width:320px;height:320px;border-radius:50%;border:1px solid rgba(var(--fg),0.08);pointer-events:none"></div>
+<div style="position:absolute;right:-30px;top:-30px;width:220px;height:220px;border-radius:50%;border:1px solid rgba(var(--fg),0.06);pointer-events:none"></div>
+<div style="position:relative;display:flex;flex-direction:column;gap:26px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+<div style="font-size:12px;font-family:'Geist Mono',monospace;letter-spacing:0.08em;color:var(--t2a)">PLANTÃO DE TI AGORA</div>
+<div style="display:flex;align-items:center;gap:8px;padding:5px 11px;border-radius:20px;background:oklch(0.78 0.15 160 / 0.14);border:1px solid oklch(0.78 0.15 160 / 0.3);font-size:12px;color:oklch(var(--tl) 0.12 160)"><span style="width:7px;height:7px;border-radius:50%;background:oklch(0.8 0.15 160);animation:epPulse 2s infinite"></span>Disponível até {{ cur.endStr }}</div>
+</div>
+<div style="display:flex;align-items:center;gap:22px;flex-wrap:wrap">
+<div style="width:96px;height:96px;flex:none;border-radius:30px;padding:2px;background:linear-gradient(135deg, rgba(var(--fg),0.6), rgba(var(--fg),0.05))"><div style="width:100%;height:100%;border-radius:28px;display:grid;place-items:center;font-size:30px;font-weight:600;color:#0C0E14;background:linear-gradient(135deg, {{ cur.m.color }}, {{ cur.m.color2 }});position:relative;overflow:hidden">{{ cur.m.ini }}<sc-if value="{{ cur.m.foto }}" hint-placeholder-val="{{ false }}"><img src="{{ cur.m.foto }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if></div></div>
+<div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+<div style="font-size:36px;font-weight:600;letter-spacing:-0.03em;line-height:1.1">{{ cur.m.name }}</div>
+<div style="font-size:15px;color:var(--t2a)">Plantão da semana · {{ cur.startStr }} até {{ cur.endStr }}</div>
+<sc-if value="{{ cur.isSub }}" hint-placeholder-val="{{ false }}">
+<div style="display:inline-flex;align-self:flex-start;align-items:center;gap:6px;margin-top:4px;padding:4px 10px;border-radius:20px;background:oklch(0.74 0.13 55 / 0.14);border:1px solid oklch(0.74 0.13 55 / 0.3);font-size:12px;color:oklch(var(--tl) 0.12 55)"><span style="font-family:'Material Symbols Rounded';font-size:15px">{{ cur.subIcon }}</span>{{ cur.subText }}</div>
+</sc-if>
+</div>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+<button onClick="{{ callOn }}" style="display:flex;align-items:center;gap:8px;padding:13px 20px;border-radius:14px;border:none;background:var(--t1);color:var(--bg);font-size:15px;font-weight:600;cursor:pointer;transition:transform .2s, box-shadow .2s" style-hover="transform:translateY(-2px);box-shadow:0 10px 24px -8px rgba(var(--fg),0.4)"><span style="font-family:'Material Symbols Rounded';font-size:19px;font-variation-settings:'FILL' 1">call</span>Ligar · {{ dutyPhone }}</button>
+<button onClick="{{ msgOn }}" style="display:flex;align-items:center;gap:8px;padding:13px 18px;border-radius:14px;border:1px solid rgba(var(--fg),0.16);background:rgba(var(--fg),0.06);color:var(--t1);font-size:15px;font-weight:500;cursor:pointer" style-hover="background:rgba(var(--fg),0.12)"><span style="font-family:'Material Symbols Rounded';font-size:19px">chat</span>Mensagem</button>
+<button onClick="{{ openTicket }}" style="display:flex;align-items:center;gap:8px;padding:13px 18px;border-radius:14px;border:1px solid rgba(var(--fg),0.16);background:rgba(var(--fg),0.06);color:var(--t1);font-size:15px;font-weight:500;cursor:pointer" style-hover="background:rgba(var(--fg),0.12)"><span style="font-family:'Material Symbols Rounded';font-size:19px">confirmation_number</span>Abrir chamado</button>
+</div>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 300px), 1fr));gap:20px">
+<div style="border-radius:20px;padding:22px;background:var(--card);border:1px solid rgba(var(--fg),0.07);display:flex;flex-direction:column;gap:16px;animation:epUp .6s .08s both">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><div style="font-size:12px;font-family:'Geist Mono',monospace;letter-spacing:0.08em;color:var(--t3)">PRÓXIMO PLANTÃO</div><span style="font-size:12px;padding:4px 10px;border-radius:20px;background:oklch(0.74 0.13 158 / 0.14);color:oklch(var(--tl) 0.09 158)">{{ nxt.kind }} · {{ nxt.time }}</span></div>
+<div style="display:flex;align-items:center;gap:12px"><div style="width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:15px;font-weight:600;color:#0C0E14;background:linear-gradient(135deg, {{ nxt.m.color }}, {{ nxt.m.color2 }});position:relative;overflow:hidden">{{ nxt.m.ini }}<sc-if value="{{ nxt.m.foto }}" hint-placeholder-val="{{ false }}"><img src="{{ nxt.m.foto }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if></div><div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:17px;font-weight:600">{{ nxt.m.name }}</div><div style="font-size:13px;color:var(--t3)">assume em <span style="font-family:'Geist Mono',monospace;color:var(--t1)">{{ nxt.countdown }}</span></div></div></div>
+</div>
+<div style="border-radius:20px;padding:22px;background:var(--card);border:1px solid rgba(var(--fg),0.07);display:flex;flex-direction:column;gap:16px;animation:epUp .6s .14s both">
+<div style="font-size:12px;font-family:'Geist Mono',monospace;letter-spacing:0.08em;color:var(--t3)">RESERVA DA SEMANA</div>
+<div style="display:flex;align-items:center;gap:12px"><div style="width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:15px;font-weight:600;color:#0C0E14;background:linear-gradient(135deg, {{ sob.color }}, {{ sob.color2 }});position:relative;overflow:hidden">{{ sob.ini }}<sc-if value="{{ sob.foto }}" hint-placeholder-val="{{ false }}"><img src="{{ sob.foto }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if></div><div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:17px;font-weight:600">{{ sob.name }}</div><div style="font-size:13px;color:var(--t3)">Acionar se o celular do plantão não atender</div></div></div>
+</div>
+</div>
+<div style="border-radius:20px;padding:22px;background:var(--card);border:1px solid rgba(var(--fg),0.07);display:flex;flex-direction:column;gap:16px;animation:epUp .6s .2s both">
+<div style="display:flex;flex-direction:column;gap:4px"><div style="font-size:16px;font-weight:600">Quando acionar o plantão</div><div style="font-size:13px;color:var(--t3)">Para as demais solicitações, abra um chamado.</div></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr));gap:12px">
+<sc-for list="{{ whenCall }}" as="wc" hint-placeholder-count="3">
+<div style="display:flex;gap:12px;padding:14px;border-radius:14px;background:rgba(var(--fg),0.03);border:1px solid rgba(var(--fg),0.06)"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:{{ wc.c }}">{{ wc.icon }}</span><div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:14px;font-weight:500">{{ wc.l }}</div><div style="font-size:12px;color:var(--t3);line-height:1.4">{{ wc.d }}</div></div></div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isInicio }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:20px">
+<sc-if value="{{ friReminder.show }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:16px;background:oklch(0.78 0.14 70 / 0.12);border:1px solid oklch(0.78 0.14 70 / 0.35);animation:epPop .3s ease"><span style="font-family:'Material Symbols Rounded';font-size:22px">alarm</span><div style="flex:1;font-size:14px;line-height:1.45;color:var(--t1)">{{ friReminder.text }}</div></div>
+</sc-if>
+<div style="display:grid;grid-template-columns:{{ heroCols }};gap:20px">
+<div onMouseMove="{{ tilt }}" onMouseLeave="{{ untilt }}" style="position:relative;overflow:hidden;border-radius:22px;padding:26px;background:var(--hero);border:1px solid rgba(var(--fg),0.1);box-shadow:inset 0 1px 0 rgba(var(--fg),0.12), 0 40px 80px -30px oklch(0.4 0.15 158 / 0.6);transition:transform .25s ease-out;animation:epUp .6s cubic-bezier(.2,.8,.2,1) both">
+<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,70%) var(--my,0%), rgba(var(--fg),0.1), transparent 45%)"></div>
+<div style="position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;border:1px solid rgba(var(--fg),0.08);pointer-events:none"></div>
+<div style="position:relative;display:flex;flex-direction:column;gap:22px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap">
+<div style="font-size:12px;font-family:'Geist Mono',monospace;letter-spacing:0.08em;color:var(--t2a)">SEU TURNO</div>
+<div style="display:flex;align-items:center;gap:8px;padding:5px 11px;border-radius:20px;background:{{ duty.pill.bg }};border:1px solid {{ duty.pill.bd }};font-size:12px;color:{{ duty.pill.c }}"><span style="width:7px;height:7px;border-radius:50%;background:{{ duty.pill.c }}"></span>{{ duty.pill.label }}</div>
+</div>
+<div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<div style="width:64px;height:64px;flex:none;border-radius:20px;display:grid;place-items:center;font-size:21px;font-weight:600;color:#0C0E14;background:linear-gradient(135deg, {{ me.color }}, {{ me.color2 }});box-shadow:0 0 0 2px rgba(var(--fg),0.25);position:relative;overflow:hidden">{{ me.ini }}<sc-if value="{{ me.foto }}" hint-placeholder-val="{{ false }}"><img src="{{ me.foto }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if></div>
+<div style="display:flex;flex-direction:column;gap:5px;min-width:0">
+<div style="font-size:28px;font-weight:600;letter-spacing:-0.03em;line-height:1.1">{{ duty.title }}</div>
+<div style="font-size:14px;color:var(--t2a)">{{ duty.sub }}</div>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:4px">
+<div style="font-size:13px;color:var(--t2a)">{{ duty.bigLabel }}</div>
+<div style="font-family:'Geist Mono',monospace;font-size:40px;font-weight:500;letter-spacing:-0.02em;background:linear-gradient(90deg, var(--t1), var(--grad2));-webkit-background-clip:text;background-clip:text;color:transparent">{{ duty.big }}</div>
+</div>
+<sc-if value="{{ duty.showBar }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;font-size:12px;font-family:'Geist Mono',monospace;color:var(--t2a)"><span>INÍCIO {{ cur.startStr }}</span><span>TÉRMINO {{ cur.endStr }}</span></div>
+<div style="height:8px;border-radius:8px;background:rgba(var(--fg),0.1);overflow:hidden"><div style="height:100%;width:{{ cur.pctAnim }};border-radius:8px;background:linear-gradient(90deg, oklch(0.78 0.14 158), oklch(0.84 0.12 130));box-shadow:0 0 18px oklch(0.8 0.14 130 / 0.6)"></div></div>
+</div>
+</sc-if>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<sc-if value="{{ duty.hasBtn }}" hint-placeholder-val="{{ false }}"><button onClick="{{ duty.onBtn }}" style="display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:12px;border:none;background:var(--t1);color:var(--bg);font-size:14px;font-weight:600;cursor:pointer;transition:transform .2s, box-shadow .2s" style-hover="transform:translateY(-2px);box-shadow:0 10px 24px -8px rgba(var(--fg),0.4)"><span style="font-family:'Material Symbols Rounded';font-size:18px">{{ duty.btnIcon }}</span>{{ duty.btnLabel }}</button></sc-if>
+<button onClick="{{ openRecModal }}" style="display:flex;align-items:center;gap:8px;padding:12px 16px;border-radius:12px;border:1px solid rgba(var(--fg),0.16);background:rgba(var(--fg),0.06);color:var(--t1);font-size:14px;font-weight:500;cursor:pointer" style-hover="background:rgba(var(--fg),0.12)"><span style="font-family:'Material Symbols Rounded';font-size:18px">add</span>Novo registro</button>
+</div>
+</div>
+</div>
+<div style="border-radius:20px;padding:22px;background:var(--card);border:1px solid rgba(var(--fg),0.07);display:flex;flex-direction:column;gap:14px;animation:epUp .6s .08s cubic-bezier(.2,.8,.2,1) both">
+<div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-size:16px;font-weight:600">Checklist do turno</div><div style="font-family:'Geist Mono',monospace;font-size:13px;color:var(--t2)">{{ ck.done }}/{{ ck.total }}</div></div>
+<div style="height:6px;border-radius:6px;background:rgba(var(--fg),0.06);overflow:hidden"><div style="height:100%;width:{{ ck.w }};border-radius:6px;background:linear-gradient(90deg, oklch(0.74 0.14 175), oklch(0.82 0.14 150));transition:width .5s cubic-bezier(.2,.8,.2,1)"></div></div>
+<div style="display:flex;flex-direction:column;gap:2px">
+<sc-for list="{{ checklist }}" as="ci" hint-placeholder-count="5">
+<div onClick="{{ ci.onClick }}" style="display:flex;align-items:center;gap:12px;padding:10px;margin:0 -10px;border-radius:11px;cursor:pointer;transition:background .2s" style-hover="background:rgba(var(--fg),0.04)">
+<span style="font-family:'Material Symbols Rounded';font-size:21px;color:{{ ci.c }};font-variation-settings:'FILL' {{ ci.fill }};transition:color .2s">{{ ci.icon }}</span>
+<span style="font-size:14px;color:{{ ci.txt }};text-decoration:{{ ci.deco }};transition:color .2s">{{ ci.l }}</span>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr));gap:16px">
+<sc-for list="{{ quick }}" as="qa" hint-placeholder-count="3">
+<button onClick="{{ qa.onClick }}" style="position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:18px;border-radius:18px;border:1px solid rgba(var(--fg),0.07);background:var(--card);color:var(--t1);cursor:pointer;text-align:left;transition:transform .3s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .3s;animation:epUp .6s {{ qa.delay }} both" style-hover="transform:translateY(-4px);border-color:rgba(var(--fg),0.15);box-shadow:0 24px 40px -20px rgba(var(--sh),calc(0.7 * var(--shk)))">
+<div style="width:44px;height:44px;flex:none;border-radius:13px;display:grid;place-items:center;background:{{ qa.bg }};color:{{ qa.c }}"><span style="font-family:'Material Symbols Rounded';font-size:22px">{{ qa.icon }}</span></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:3px"><div style="font-size:15px;font-weight:600">{{ qa.l }}</div><div style="font-size:12px;color:var(--t3)">{{ qa.d }}</div></div>
+<span style="font-family:'Material Symbols Rounded';font-size:18px;color:var(--t4)">arrow_forward</span>
+</button>
+</sc-for>
+</div>
+<div style="display:grid;grid-template-columns:{{ twoCols }};gap:20px;align-items:start">
+<div style="border-radius:20px;padding:22px;background:var(--card);border:1px solid rgba(var(--fg),0.07);display:flex;flex-direction:column;gap:18px;animation:epUp .6s .2s both">
+<div style="display:flex;flex-direction:column;gap:4px"><div style="font-size:16px;font-weight:600">Passagem de plantão</div><div style="font-size:13px;color:var(--t3)">O que você recebeu e o que vai repassar</div></div>
+<div style="display:flex;flex-direction:column;gap:12px;padding:16px;border-radius:14px;background:rgba(var(--fg),0.03);border:1px solid rgba(var(--fg),0.06)">
+<div style="display:flex;align-items:center;gap:10px">
+<div style="width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:600;color:#0C0E14;background:linear-gradient(135deg, {{ handover.prev.color }}, {{ handover.prev.color2 }});position:relative;overflow:hidden">{{ handover.prev.ini }}<sc-if value="{{ handover.prev.foto }}" hint-placeholder-val="{{ false }}"><img src="{{ handover.prev.foto }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:1px"><div style="font-size:13px;font-weight:600">{{ handover.prev.name }}</div><div style="font-size:12px;color:var(--t3)">{{ handover.prevTime }}</div></div>
+<span style="font-family:'Material Symbols Rounded';font-size:18px;color:var(--t4)">format_quote</span>
+</div>
+<div style="font-size:14px;line-height:1.6;color:var(--t2a);text-wrap:pretty">{{ handover.prevText }}</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="font-size:12px;color:var(--t3)">Pendências em aberto</div>
+<sc-for list="{{ handover.pending }}" as="pd" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:10px;font-size:13px;min-width:0"><span style="width:7px;height:7px;flex:none;border-radius:50%;background:{{ pd.c }}"></span><span style="font-family:'Geist Mono',monospace;color:var(--t2);flex:none">{{ pd.id }}</span><span style="color:var(--t1);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ pd.title }}</span></div>
+</sc-for>
+</div>
+<sc-if value="{{ handover.notSent }}" hint-placeholder-val="{{ true }}">
+<label style="display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--t3)">Sua passagem para {{ handover.to }}
+<textarea value="{{ handover.text }}" onChange="{{ handover.onText }}" rows="4" placeholder="Resumo do turno, pendências e pontos de atenção" style="padding:12px;border-radius:12px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;line-height:1.5;outline:none;resize:vertical" style-focus="border-color:oklch(0.72 0.15 158);box-shadow:0 0 0 3px oklch(0.72 0.15 158 / 0.2)"></textarea>
+</label>
+<div style="display:flex;justify-content:flex-end">
+<button onClick="{{ handover.onSend }}" style="display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:12px;border:none;background:linear-gradient(135deg, oklch(0.6 0.15 158), oklch(0.52 0.12 172));color:#fff;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 10px 24px -10px oklch(0.6 0.17 158 / 0.8);transition:transform .2s" style-hover="transform:translateY(-2px)"><span style="font-family:'Material Symbols Rounded';font-size:18px">send</span>Enviar passagem</button>
+</div>
+</sc-if>
+<sc-if value="{{ handover.sent }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;background:oklch(0.78 0.14 160 / 0.1);border:1px solid oklch(0.78 0.14 160 / 0.3);animation:epPop .3s ease">
+<span style="font-family:'Material Symbols Rounded';font-size:22px;color:oklch(var(--tl) 0.13 160);font-variation-settings:'FILL' 1">task_alt</span>
+<div style="flex:1;font-size:14px;color:var(--t1)">Passagem enviada para {{ handover.to }} às {{ handover.sentStr }}</div>
+<button onClick="{{ handover.onEdit }}" style="border:none;background:none;color:oklch(var(--tl) 0.1 158);font-size:13px;cursor:pointer">Editar</button>
+</div>
+</sc-if>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="border-radius:20px;padding:22px;background:var(--card);border:1px solid rgba(var(--fg),0.07);display:flex;flex-direction:column;gap:10px;animation:epUp .6s .26s both">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><div style="font-size:16px;font-weight:600">Minhas próximas semanas</div><button onClick="{{ goEscala }}" style="border:none;background:none;color:oklch(var(--tl) 0.11 158);font-size:13px;cursor:pointer;display:flex;align-items:center;gap:4px">Escala<span style="font-family:'Material Symbols Rounded';font-size:16px">arrow_forward</span></button></div>
+<sc-for list="{{ myUpcoming }}" as="mu" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;border:1px solid rgba(var(--fg),0.05);background:rgba(var(--fg),0.02);transition:transform .25s, background .25s" style-hover="transform:translateX(4px);background:rgba(var(--fg),0.045)">
+<div style="width:36px;height:36px;flex:none;border-radius:11px;display:grid;place-items:center;background:rgba(var(--fg),0.05);color:{{ mu.c }}"><span style="font-family:'Material Symbols Rounded';font-size:19px">{{ mu.icon }}</span></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:2px"><div style="font-size:14px;font-weight:500">{{ mu.when }}</div><div style="font-size:12px;color:var(--t3)">{{ mu.kind }} · {{ mu.time }}</div></div>
+</div>
+</sc-for>
+</div>
+<div style="border-radius:20px;padding:22px;background:var(--card);border:1px solid rgba(var(--fg),0.07);display:flex;flex-direction:column;gap:12px;animation:epUp .6s .32s both">
+<div style="font-size:16px;font-weight:600;margin-bottom:4px">Contatos de apoio</div>
+<sc-for list="{{ support }}" as="sp" hint-placeholder-count="2">
+<div style="display:flex;align-items:center;gap:12px">
+<div style="width:36px;height:36px;flex:none;border-radius:11px;display:grid;place-items:center;font-size:12px;font-weight:600;color:#0C0E14;background:linear-gradient(135deg, {{ sp.color }}, {{ sp.color2 }});position:relative;overflow:hidden">{{ sp.ini }}<sc-if value="{{ sp.foto }}" hint-placeholder-val="{{ false }}"><img src="{{ sp.foto }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><div style="font-size:14px;font-weight:500">{{ sp.name }}</div><div style="font-size:12px;color:var(--t3)">{{ sp.tag }}</div></div>
+<button onClick="{{ sp.onCall }}" style="width:36px;height:36px;flex:none;border-radius:11px;border:1px solid rgba(var(--fg),0.1);background:rgba(var(--fg),0.04);color:var(--t1);cursor:pointer;display:grid;place-items:center" style-hover="background:rgba(var(--fg),0.1)"><span style="font-family:'Material Symbols Rounded';font-size:17px">call</span></button>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isEscala }}" hint-placeholder-val="{{ false }}">
+<div data-print-area="" style="display:flex;flex-direction:column;gap:20px;animation:epUp .5s cubic-bezier(.2,.8,.2,1) both">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap">
+<div style="display:flex;align-items:center;gap:10px">
+<button onClick="{{ prevMonth }}" style="width:40px;height:40px;border-radius:12px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);cursor:pointer;display:grid;place-items:center" style-hover="background:rgba(var(--fg),0.08)"><span style="font-family:'Material Symbols Rounded';font-size:20px">chevron_left</span></button>
+<div style="display:flex;flex-direction:column;gap:2px;min-width:170px;text-align:center"><div style="font-size:17px;font-weight:600">{{ cal.title }}</div><div style="font-size:12px;color:var(--t3)">Troca toda sexta às 17:30</div></div>
+<button onClick="{{ nextMonth }}" style="width:40px;height:40px;border-radius:12px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);cursor:pointer;display:grid;place-items:center" style-hover="background:rgba(var(--fg),0.08)"><span style="font-family:'Material Symbols Rounded';font-size:20px">chevron_right</span></button>
+<button onClick="{{ thisMonth }}" style="padding:10px 14px;border-radius:12px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font-size:13px;cursor:pointer" style-hover="background:rgba(var(--fg),0.08)">Hoje</button>
+</div>
+<div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--t2)">
+<sc-for list="{{ cal.legend }}" as="lg" hint-placeholder-count="4">
+<span style="display:flex;align-items:center;gap:6px"><span style="width:10px;height:10px;border-radius:4px;background:linear-gradient(135deg, {{ lg.color }}, {{ lg.color2 }})"></span>{{ lg.first }}</span>
+</sc-for>
+<span style="display:flex;align-items:center;gap:5px;color:oklch(var(--tl) 0.12 55)"><span style="font-family:'Material Symbols Rounded';font-size:15px">beach_access</span>Férias</span>
+<span style="display:flex;align-items:center;gap:5px;color:oklch(var(--tl) 0.12 25)"><span style="font-family:'Material Symbols Rounded';font-size:15px">flag</span>Feriado</span>
+<button data-noprint="" onClick="{{ printEscala }}" style="display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;border:1px solid rgba(var(--fg),0.1);background:rgba(var(--fg),0.04);color:var(--t1);font-size:13px;cursor:pointer" style-hover="background:rgba(var(--fg),0.08)"><span style="font-family:'Material Symbols Rounded';font-size:17px">print</span>Imprimir escala</button>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:{{ escalaCols }};gap:20px;align-items:start">
+<div style="border-radius:20px;background:var(--card);border:1px solid rgba(var(--fg),0.07);padding:14px;display:flex;flex-direction:column;gap:10px">
+<sc-if value="{{ canEdit }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;gap:8px;padding:4px 10px 6px;font-size:12px;color:var(--t3)"><span style="font-family:'Material Symbols Rounded';font-size:16px">drag_indicator</span>Arraste uma semana sobre outra para trocar os plantonistas, ou clique numa semana para alterar.</div>
+</sc-if>
+<div style="display:grid;grid-template-columns:repeat(8, minmax(0,1fr));gap:{{ calGap }};padding:{{ calHeadPad }}">
+<sc-for list="{{ cal.wd }}" as="wd" hint-placeholder-count="8">
+<div style="font-size:{{ calWdSize }};font-weight:600;color:var(--t2);font-family:'Geist Mono',monospace;letter-spacing:0.04em;padding:2px 0;text-align:center;overflow:hidden">{{ wd }}</div>
+</sc-for>
+</div>
+<sc-for list="{{ cal.weeks }}" as="wk" hint-placeholder-count="5">
+<div onClick="{{ wk.onClick }}" draggable="{{ canEdit }}" onDragStart="{{ wk.onDragStart }}" onDragOver="{{ wk.onDragOver }}" onDragLeave="{{ wk.onDragLeave }}" onDrop="{{ wk.onDrop }}" style="opacity:{{ wk.op }};display:flex;flex-direction:column;gap:10px;padding:{{ calWkPad }};border-radius:16px;border:1px solid {{ wk.border }};background:{{ wk.bg }};box-shadow:{{ wk.shadow }};cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .25s;animation:epUp .45s {{ wk.delay }} cubic-bezier(.2,.8,.2,1) both" style-hover="transform:translateY(-2px)">
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:0 2px">
+<div style="width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:600;color:#0C0E14;background:linear-gradient(135deg, {{ wk.m.color }}, {{ wk.m.color2 }});position:relative;overflow:hidden">{{ wk.m.ini }}<sc-if value="{{ wk.m.foto }}" hint-placeholder-val="{{ false }}"><img src="{{ wk.m.foto }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if></div>
+<div style="font-size:14px;font-weight:600">{{ wk.m.name }}</div>
+<div style="font-size:12px;color:var(--t3);font-family:'Geist Mono',monospace">SEM {{ wk.num }} · {{ wk.range }}</div>
+<div style="flex:1"></div>
+<sc-if value="{{ wk.isSub }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;gap:5px;font-size:11px;padding:3px 9px;border-radius:20px;background:oklch(0.74 0.13 55 / 0.14);color:oklch(var(--tl) 0.12 55)"><span style="font-family:'Material Symbols Rounded';font-size:14px">{{ wk.subIcon }}</span>{{ wk.subShort }}</span></sc-if>
+<sc-if value="{{ wk.isCurrent }}" hint-placeholder-val="{{ false }}"><span style="display:flex;align-items:center;gap:6px;font-size:11px;padding:3px 9px;border-radius:20px;background:oklch(0.78 0.15 160 / 0.14);color:oklch(var(--tl) 0.13 160)"><span style="width:6px;height:6px;border-radius:50%;background:oklch(0.78 0.15 160);animation:epPulse 2s infinite"></span>Agora</span></sc-if>
+</div>
+<div style="display:grid;grid-template-columns:repeat(8, minmax(0,1fr));gap:{{ calGap }}">
+<sc-for list="{{ wk.days }}" as="dy" hint-placeholder-count="8">
+<div style="position:relative;opacity:{{ dy.op }};min-height:{{ calCellH }};min-width:0;border-radius:{{ calCellR }};padding:{{ calCellPad }};background:{{ dy.cellBg }};border:{{ dy.cellBd }};box-shadow:{{ dy.cellShadow }};display:flex;flex-direction:column;gap:4px;transition:all .3s">
+<sc-if value="{{ dy.isToday }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:700;letter-spacing:0.06em;padding:2px 6px;border-radius:6px;background:oklch(0.62 0.15 158);color:#fff;white-space:nowrap;box-shadow:0 4px 10px -4px oklch(0.5 0.15 158 / 0.8)">HOJE</span></sc-if>
+<div style="display:flex;align-items:center;justify-content:{{ calNumJust }};gap:2px;flex-wrap:wrap;min-width:0"><div style="min-width:20px;min-height:22px;padding:0 3px;border-radius:7px;display:grid;place-items:center;white-space:nowrap;font-size:{{ calNumSize }};font-weight:500;background:{{ dy.numBg }};color:{{ dy.numColor }};text-decoration:{{ dy.numDeco }}">{{ dy.num }}</div><sc-if value="{{ dy.past }}" hint-placeholder-val="{{ false }}"><span title="Dia concluído" style="width:{{ calChk }};height:{{ calChk }};flex:none;border-radius:50%;display:grid;place-items:center;background:oklch(0.7 0.14 158 / 0.18);color:oklch(var(--tl) 0.14 158)"><span style="font-family:'Material Symbols Rounded';font-size:13px;font-variation-settings:'wght' 700">check</span></span></sc-if><sc-if value="{{ dy.swapIcon }}" hint-placeholder-val="{{ false }}"><span title="Troca às 17:30" style="font-family:'Material Symbols Rounded';font-size:15px;color:var(--t3)">sync_alt</span></sc-if></div>
+<sc-if value="{{ dy.showEdge }}" hint-placeholder-val="{{ false }}"><div style="font-size:10px;line-height:1.2;color:var(--t3)">{{ dy.edge }}</div></sc-if>
+<sc-if value="{{ dy.isHol }}" hint-placeholder-val="{{ false }}"><div title="{{ dy.hol }}" style="display:flex;align-items:center;justify-content:{{ calNumJust }};gap:3px;min-width:0;font-size:{{ calLblSize }};padding:2px 4px;border-radius:6px;background:oklch(0.7 0.15 25 / 0.14);color:oklch(var(--tl) 0.13 25)"><span style="font-family:'Material Symbols Rounded';font-size:12px;flex:none">flag</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ dy.hol }}</span></div></sc-if>
+<sc-for list="{{ dy.vac }}" as="v" hint-placeholder-count="0">
+<div title="Férias: {{ v.first }}" style="display:flex;align-items:center;justify-content:{{ calNumJust }};gap:3px;min-width:0;font-size:{{ calLblSize }};padding:2px 4px;border-radius:6px;background:oklch(0.74 0.13 55 / 0.16);color:oklch(var(--tl) 0.12 55)"><span style="font-family:'Material Symbols Rounded';font-size:12px;flex:none">beach_access</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ v.first }}</span></div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-for>
+</div>
+
+<div data-noprint="" style="display:flex;flex-direction:column;gap:20px">
+<sc-if value="{{ hasPendBanner }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ goSolic }}" style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:16px;border:1px solid oklch(0.74 0.13 265 / 0.35);background:oklch(0.74 0.13 265 / 0.08);color:var(--t1);cursor:pointer;text-align:left;font-family:inherit;transition:transform .2s" style-hover="transform:translateY(-2px)"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:oklch(var(--tl) 0.12 265)">inbox</span><span style="flex:1;font-size:14px;font-weight:500">{{ pendBanner }}</span><span style="font-family:'Material Symbols Rounded';font-size:18px;color:var(--t3)">arrow_forward</span></button>
+</sc-if>
+<div style="border-radius:20px;padding:20px;background:var(--mini2);border:1px solid rgba(var(--fg),0.09);display:flex;flex-direction:column;gap:16px;animation:epUp .5s .1s both">
+<div style="font-size:12px;font-family:'Geist Mono',monospace;letter-spacing:0.08em;color:var(--t2)">SEMANA SELECIONADA</div>
+<div style="display:flex;align-items:center;gap:12px">
+<div style="width:48px;height:48px;border-radius:15px;display:grid;place-items:center;font-size:16px;font-weight:600;color:#0C0E14;background:linear-gradient(135deg, {{ sel.m.color }}, {{ sel.m.color2 }});position:relative;overflow:hidden">{{ sel.m.ini }}<sc-if value="{{ sel.m.foto }}" hint-placeholder-val="{{ false }}"><img src="{{ sel.m.foto }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if></div>
+<div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:17px;font-weight:600">{{ sel.m.name }}</div><div style="font-size:13px;color:var(--t2)">{{ sel.m.role }}</div></div>
+</div>
+<sc-if value="{{ sel.isSub }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:oklch(0.74 0.13 55 / 0.12);border:1px solid oklch(0.74 0.13 55 / 0.25);font-size:13px;color:oklch(var(--tl) 0.12 55)"><span style="font-family:'Material Symbols Rounded';font-size:17px">{{ sel.subIcon }}</span>{{ sel.subText }}</div>
+</sc-if>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<div style="padding:12px;border-radius:12px;background:rgba(var(--fg),0.04);display:flex;flex-direction:column;gap:4px"><div style="font-size:11px;color:var(--t3)">Semana</div><div style="font-size:14px;font-weight:500">{{ sel.num }}</div></div>
+<div style="padding:12px;border-radius:12px;background:rgba(var(--fg),0.04);display:flex;flex-direction:column;gap:4px"><div style="font-size:11px;color:var(--t3)">Período</div><div style="font-size:14px;font-weight:500;font-family:'Geist Mono',monospace">{{ sel.range }}</div></div>
+<div style="padding:12px;border-radius:12px;background:rgba(var(--fg),0.04);display:flex;flex-direction:column;gap:4px"><div style="font-size:11px;color:var(--t3)">Início</div><div style="font-size:13px;font-weight:500">{{ sel.startStr }}</div></div>
+<div style="padding:12px;border-radius:12px;background:rgba(var(--fg),0.04);display:flex;flex-direction:column;gap:4px"><div style="font-size:11px;color:var(--t3)">Contato</div><div style="font-size:13px;font-weight:500;font-family:'Geist Mono',monospace">{{ sel.m.phone }}</div></div>
+</div>
+<sc-if value="{{ canEdit }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:12px;padding-top:4px;border-top:1px solid rgba(var(--fg),0.08)">
+<div style="display:flex;flex-direction:column;gap:8px;padding-top:12px">
+<div style="display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(var(--fg),0.05);border:1px solid rgba(var(--fg),0.08)">
+<sc-for list="{{ applyOpts }}" as="ap" hint-placeholder-count="2">
+<button onClick="{{ ap.onClick }}" style="flex:1;padding:8px 6px;border-radius:9px;border:none;background:{{ ap.bg }};color:{{ ap.color }};font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap">{{ ap.l }}</button>
+</sc-for>
+</div>
+<div style="font-size:12px;color:var(--t3)">{{ applyHint }}</div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:12px;color:var(--t2);font-weight:500">Quem fica nesta semana</div>
+<sc-if value="{{ sel.hasOverride }}" hint-placeholder-val="{{ false }}"><button onClick="{{ sel.undo }}" style="display:flex;align-items:center;gap:4px;border:none;background:none;padding:0;color:oklch(var(--tl) 0.12 158);font-size:12px;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:15px">undo</span>Voltar ao automático</button></sc-if>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(64px, 1fr));gap:8px">
+<sc-for list="{{ sel.pickers }}" as="pk" hint-placeholder-count="4">
+<button onClick="{{ pk.onClick }}" title="{{ pk.title }}" style="opacity:{{ pk.op }};display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:12px;border:1px solid {{ pk.bd }};background:{{ pk.bg }};color:var(--t1);cursor:pointer;font-size:12px;transition:all .2s" style-hover="transform:translateY(-2px)">
+<div style="width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:600;color:#0C0E14;background:linear-gradient(135deg, {{ pk.color }}, {{ pk.color2 }});position:relative;overflow:hidden">{{ pk.ini }}<sc-if value="{{ pk.foto }}" hint-placeholder-val="{{ false }}"><img src="{{ pk.foto }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if></div>{{ pk.first }}</button>
+</sc-for>
+</div>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--t2);font-weight:500">Trocar com outra semana
+<select value="" onChange="{{ sel.onSwapWith }}" style="padding:10px 12px;border-radius:11px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;outline:none;width:100%">
+<option value="">Escolha a semana…</option>
+<sc-for list="{{ sel.swapOpts }}" as="so" hint-placeholder-count="6"><option value="{{ so.v }}">{{ so.l }}</option></sc-for>
+</select>
+</label>
+</div>
+</sc-if>
+<div style="display:flex;gap:10px">
+<sc-if value="{{ canSwap }}" hint-placeholder-val="{{ true }}">
+<button onClick="{{ requestSwap }}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border-radius:12px;border:none;background:linear-gradient(135deg, oklch(0.6 0.15 158), oklch(0.52 0.12 172));color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:transform .2s" style-hover="transform:translateY(-2px)"><span style="font-family:'Material Symbols Rounded';font-size:18px">swap_horiz</span>Solicitar troca</button>
+</sc-if>
+<sc-if value="{{ isColab }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ callSel }}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border-radius:12px;border:none;background:var(--t1);color:var(--bg);font-size:14px;font-weight:600;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:18px;font-variation-settings:'FILL' 1">call</span>Ligar</button>
+</sc-if>
+</div>
+</div>
+
+<sc-if value="{{ hasReqMine }}" hint-placeholder-val="{{ false }}">
+<div style="border-radius:20px;background:var(--card);border:1px solid rgba(var(--fg),0.07);padding:20px;display:flex;flex-direction:column;gap:10px">
+<div style="font-size:15px;font-weight:600">Minhas solicitações</div>
+<sc-for list="{{ reqMine }}" as="rq" hint-placeholder-count="1">
+<div style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:rgba(var(--fg),0.03)">
+<span style="font-family:'Material Symbols Rounded';font-size:18px;color:var(--t3)">{{ rq.icon }}</span>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><div style="font-size:13px;font-weight:500">{{ rq.title }}</div><div style="font-size:11px;color:var(--t3)">{{ rq.sub }}</div></div>
+<span style="font-size:11px;padding:3px 9px;border-radius:20px;background:{{ rq.st.bg }};color:{{ rq.st.c }};white-space:nowrap">{{ rq.stLabel }}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<div style="border-radius:20px;background:var(--card);border:1px solid rgba(var(--fg),0.07);padding:20px;display:flex;flex-direction:column;gap:12px;animation:epUp .5s .16s both">
+<div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:15px;font-weight:600">Fila do rodízio</div><div style="font-size:12px;color:var(--t3)">As setas mudam a ordem a partir da semana selecionada</div></div>
+<sc-if value="{{ canReset }}" hint-placeholder-val="{{ false }}"><button onClick="{{ resetRot }}" style="align-self:flex-start;display:flex;align-items:center;gap:4px;border:none;background:none;padding:0;color:oklch(var(--tl) 0.12 158);font-size:12px;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:15px">restart_alt</span>Restaurar rodízio original</button></sc-if>
+<sc-for list="{{ queue }}" as="qu" hint-placeholder-count="4">
+<div style="display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;background:{{ qu.bg }};border:1px solid {{ qu.bd }}">
+<div style="width:20px;font-family:'Geist Mono',monospace;font-size:12px;color:var(--t3)">{{ qu.pos }}</div>
+<div style="width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:600;color:#0C0E14;background:linear-gradient(135deg, {{ qu.color }}, {{ qu.color2 }});position:relative;overflow:hidden">{{ qu.ini }}<sc-if value="{{ qu.foto }}" hint-placeholder-val="{{ false }}"><img src="{{ qu.foto }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:1px"><div style="font-size:14px;font-weight:500">{{ qu.name }}</div><div style="font-size:11px;color:{{ qu.tagC }}">{{ qu.tag }}</div></div>
+<sc-if value="{{ canEdit }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:2px">
+<button onClick="{{ qu.up }}" title="Subir" style="width:28px;height:28px;border:none;border-radius:8px;background:transparent;color:var(--t3);cursor:pointer;display:grid;place-items:center" style-hover="background:rgba(var(--fg),0.08);color:var(--t1)"><span style="font-family:'Material Symbols Rounded';font-size:18px">arrow_upward</span></button>
+<button onClick="{{ qu.down }}" title="Descer" style="width:28px;height:28px;border:none;border-radius:8px;background:transparent;color:var(--t3);cursor:pointer;display:grid;place-items:center" style-hover="background:rgba(var(--fg),0.08);color:var(--t1)"><span style="font-family:'Material Symbols Rounded';font-size:18px">arrow_downward</span></button>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+
+<div style="border-radius:20px;background:var(--card);border:1px solid rgba(var(--fg),0.07);padding:20px;display:flex;flex-direction:column;gap:12px;animation:epUp .5s .22s both">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+<div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:15px;font-weight:600">Férias</div><div style="font-size:12px;color:var(--t3)">O plantão passa automaticamente</div></div>
+<sc-if value="{{ isPlant }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ openVacReq }}" style="display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;border:1px solid rgba(var(--fg),0.1);background:rgba(var(--fg),0.04);color:var(--t1);font-size:13px;cursor:pointer" style-hover="background:rgba(var(--fg),0.08)"><span style="font-family:'Material Symbols Rounded';font-size:17px">add</span>Solicitar</button>
+</sc-if>
+<sc-if value="{{ canEdit }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ goFerias }}" style="display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;border:1px solid rgba(var(--fg),0.1);background:rgba(var(--fg),0.04);color:var(--t1);font-size:13px;cursor:pointer" style-hover="background:rgba(var(--fg),0.08)"><span style="font-family:'Material Symbols Rounded';font-size:17px">add</span>Registrar</button>
+</sc-if>
+</div>
+<sc-for list="{{ vacList }}" as="vc" hint-placeholder-count="1">
+<div style="display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:rgba(var(--fg),0.03);border:1px solid rgba(var(--fg),0.06)">
+<div style="width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:600;color:#0C0E14;background:linear-gradient(135deg, {{ vc.m.color }}, {{ vc.m.color2 }});position:relative;overflow:hidden">{{ vc.m.ini }}<sc-if value="{{ vc.m.foto }}" hint-placeholder-val="{{ false }}"><img src="{{ vc.m.foto }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if></div>
+<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><div style="font-size:14px;font-weight:500">{{ vc.m.name }}</div><div style="font-size:12px;color:var(--t3);font-family:'Geist Mono',monospace">{{ vc.range }}</div></div>
+<span style="font-size:11px;padding:3px 9px;border-radius:20px;background:{{ vc.st.bg }};color:{{ vc.st.c }};white-space:nowrap">{{ vc.status }}</span>
+<sc-if value="{{ canEdit }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ vc.remove }}" title="Remover" style="width:28px;height:28px;flex:none;border:none;border-radius:8px;background:transparent;color:var(--t3);cursor:pointer;display:grid;place-items:center" style-hover="background:rgba(var(--fg),0.08);color:var(--t1)"><span style="font-family:'Material Symbols Rounded';font-size:17px">close</span></button>
+</sc-if>
+</div>
+</sc-for>
+<sc-if value="{{ vacEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="font-size:13px;color:var(--t3);padding:6px 0">Nenhuma férias registrada.</div>
+</sc-if>
+</div>
+
+
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isFerias }}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:{{ fer.cols }};gap:20px;align-items:start;animation:epUp .5s cubic-bezier(.2,.8,.2,1) both">
+<div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<sc-for list="{{ fer.stats }}" as="fs" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:rgba(var(--fg),0.03);border:1px solid rgba(var(--fg),0.06);font-size:13px;color:var(--t2)"><span style="width:7px;height:7px;border-radius:50%;background:{{ fs.c }}"></span>{{ fs.label }}<b style="color:var(--t1);font-family:'Geist Mono',monospace">{{ fs.v }}</b></div>
+</sc-for>
+</div>
+
+<sc-if value="{{ fer.temPend }}" hint-placeholder-val="{{ false }}">
+<div style="border-radius:20px;background:var(--card);border:1px solid oklch(0.8 0.14 70 / 0.3);padding:20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:15px;font-weight:600">Pedidos de férias aguardando</div><div style="font-size:12px;color:var(--t3)">Ao aprovar, as férias entram na escala e a cobertura é ajustada sozinha</div></div>
+<sc-for list="{{ fer.pend }}" as="pq" hint-placeholder-count="1">
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px;border-radius:14px;background:rgba(var(--fg),0.03);border:1px solid rgba(var(--fg),0.06)">
+<div style="width:36px;height:36px;flex:none;border-radius:11px;display:grid;place-items:center;font-size:12px;font-weight:600;color:#0C0E14;background:linear-gradient(135deg, {{ pq.by.color }}, {{ pq.by.color2 }})">{{ pq.by.ini }}</div>
+<div style="flex:1;min-width:180px;display:flex;flex-direction:column;gap:2px"><div style="font-size:14px;font-weight:500">{{ pq.title }}</div><div style="font-size:12px;color:var(--t3)">{{ pq.sub }}</div></div>
+<div style="display:flex;gap:8px">
+<button onClick="{{ pq.reject }}" style="padding:8px 12px;border-radius:10px;border:1px solid rgba(var(--fg),0.1);background:transparent;color:var(--t1);font-size:13px;cursor:pointer">Recusar</button>
+<button onClick="{{ pq.approve }}" style="padding:8px 14px;border-radius:10px;border:none;background:linear-gradient(135deg, oklch(0.6 0.15 158), oklch(0.52 0.12 172));color:#fff;font-size:13px;font-weight:600;cursor:pointer">Aprovar</button>
+</div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<div style="border-radius:20px;background:var(--card);border:1px solid rgba(var(--fg),0.07);padding:20px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-direction:column;gap:3px"><div style="font-size:15px;font-weight:600">Em andamento e programadas</div><div style="font-size:12px;color:var(--t3)">Durante as férias, o plantão da pessoa passa automaticamente para o próximo do rodízio</div></div>
+<sc-for list="{{ fer.atuais }}" as="fv" hint-placeholder-count="2">
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px;border-radius:14px;background:rgba(var(--fg),0.03);border:1px solid rgba(var(--fg),0.06)">
+<div style="width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;font-size:13px;font-weight:600;color:#0C0E14;background:linear-gradient(135deg, {{ fv.m.color }}, {{ fv.m.color2 }})">{{ fv.m.ini }}</div>
+<div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:3px">
+<div style="display:flex;align-items:baseline;gap:8px;flex-wrap:wrap"><span style="font-size:14.5px;font-weight:600">{{ fv.m.name }}</span><span style="font-size:12.5px;color:var(--t2);font-family:'Geist Mono',monospace">{{ fv.range }}</span><span style="font-size:12px;color:var(--t3)">· {{ fv.dias }}</span></div>
+<div style="font-size:12px;color:var(--t3)">{{ fv.cobre }}</div>
+</div>
+<span style="font-size:11px;padding:3px 9px;border-radius:20px;background:{{ fv.st.bg }};color:{{ fv.st.c }};white-space:nowrap">{{ fv.status }}</span>
+<sc-if value="{{ fer.isAdmin }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ fv.remove }}" title="Remover" style="width:30px;height:30px;flex:none;border:none;border-radius:9px;background:transparent;color:var(--t3);cursor:pointer;display:grid;place-items:center" style-hover="background:rgba(var(--fg),0.08);color:var(--t1)"><span style="font-family:'Material Symbols Rounded';font-size:18px">delete</span></button>
+</sc-if>
+</div>
+</sc-for>
+<sc-if value="{{ fer.semAtuais }}" hint-placeholder-val="{{ false }}">
+<div style="font-size:13px;color:var(--t3);padding:8px 0">{{ fer.vazioTexto }}</div>
+</sc-if>
+<sc-if value="{{ fer.temAntigas }}" hint-placeholder-val="{{ false }}">
+<div style="font-size:12px;font-family:'Geist Mono',monospace;letter-spacing:0.06em;color:var(--t4);padding-top:8px">ANTERIORES</div>
+<sc-for list="{{ fer.antigas }}" as="fa" hint-placeholder-count="1">
+<div style="display:flex;align-items:center;gap:12px;padding:8px 12px;border-radius:12px;opacity:0.75">
+<div style="width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:600;color:#0C0E14;background:linear-gradient(135deg, {{ fa.m.color }}, {{ fa.m.color2 }})">{{ fa.m.ini }}</div>
+<div style="flex:1;min-width:0;font-size:13px"><b style="font-weight:500">{{ fa.m.name }}</b> <span style="color:var(--t3);font-family:'Geist Mono',monospace">{{ fa.range }} · {{ fa.dias }}</span></div>
+</div>
+</sc-for>
+</sc-if>
+</div>
+</div>
+
+<div style="display:flex;flex-direction:column;gap:18px;min-width:0">
+<sc-if value="{{ fer.isAdmin }}" hint-placeholder-val="{{ false }}">
+<div style="border-radius:20px;background:var(--card);border:1px solid rgba(var(--fg),0.07);padding:20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:10px"><span style="width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:oklch(0.74 0.13 55 / 0.13);color:oklch(var(--tl) 0.12 55);font-family:'Material Symbols Rounded';font-size:20px">beach_access</span><div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:15px;font-weight:600">Registrar férias</div><div style="font-size:12px;color:var(--t3)">A escala se ajusta na hora</div></div></div>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--t3)">Colaborador
+<select value="{{ fer.form.memberId }}" onChange="{{ onVacMember }}" style="padding:11px 12px;border-radius:11px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;outline:none;width:100%">
+<sc-for list="{{ memberOpts }}" as="o" hint-placeholder-count="4"><option value="{{ o.v }}">{{ o.l }}</option></sc-for>
+</select>
+</label>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--t3);min-width:0">Início<input type="date" value="{{ fer.form.start }}" onChange="{{ onVacStart }}" style="padding:10px 12px;border-radius:11px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;outline:none;width:100%;min-width:0;color-scheme:inherit"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--t3);min-width:0">Fim<input type="date" value="{{ fer.form.end }}" onChange="{{ onVacEnd }}" style="padding:10px 12px;border-radius:11px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;outline:none;width:100%;min-width:0;color-scheme:inherit"></label>
+</div>
+<sc-if value="{{ fer.form.temDias }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;color:var(--t2)">Total: <b>{{ fer.form.dias }}</b></div></sc-if>
+<button onClick="{{ saveVac }}" style="padding:12px 14px;border-radius:12px;border:none;background:linear-gradient(135deg, oklch(0.6 0.15 158), oklch(0.52 0.12 172));color:#fff;font-size:14px;font-weight:600;cursor:pointer">Salvar férias</button>
+</div>
+</sc-if>
+<sc-if value="{{ fer.isPlant }}" hint-placeholder-val="{{ false }}">
+<div style="border-radius:20px;background:var(--card);border:1px solid rgba(var(--fg),0.07);padding:20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:10px"><span style="width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:oklch(0.74 0.13 55 / 0.13);color:oklch(var(--tl) 0.12 55);font-family:'Material Symbols Rounded';font-size:20px">beach_access</span><div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:15px;font-weight:600">Pedir férias</div><div style="font-size:12px;color:var(--t3)">A coordenação aprova e a escala se ajusta</div></div></div>
+<button onClick="{{ openVacReq }}" style="padding:12px 14px;border-radius:12px;border:none;background:linear-gradient(135deg, oklch(0.6 0.15 158), oklch(0.52 0.12 172));color:#fff;font-size:14px;font-weight:600;cursor:pointer">Solicitar férias</button>
+<sc-if value="{{ fer.temMeus }}" hint-placeholder-val="{{ false }}">
+<div style="font-size:12px;font-family:'Geist Mono',monospace;letter-spacing:0.06em;color:var(--t4);padding-top:4px">MEUS PEDIDOS</div>
+<sc-for list="{{ fer.meus }}" as="mq" hint-placeholder-count="1">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(var(--fg),0.03);border:1px solid rgba(var(--fg),0.06)"><span style="font-size:13px">{{ mq.title }}</span><span style="font-size:11px;padding:3px 9px;border-radius:20px;background:{{ mq.st.bg }};color:{{ mq.st.c }};white-space:nowrap">{{ mq.stLabel }}</span></div>
+</sc-for>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isSolic }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:18px;max-width:900px;animation:epUp .5s cubic-bezier(.2,.8,.2,1) both">
+<div style="display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(var(--fg),0.03);border:1px solid rgba(var(--fg),0.06);overflow-x:auto;align-self:flex-start;max-width:100%">
+<sc-for list="{{ reqTabs }}" as="rt" hint-placeholder-count="4">
+<button onClick="{{ rt.onClick }}" style="display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;border:none;background:{{ rt.bg }};color:{{ rt.color }};font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;box-shadow:{{ rt.shadow }};transition:all .25s;font-family:inherit">{{ rt.l }}<span style="font-size:11px;font-family:'Geist Mono',monospace;opacity:0.7">{{ rt.n }}</span></button>
+</sc-for>
+</div>
+<sc-for list="{{ reqPage }}" as="rq" hint-placeholder-count="2">
+<div style="border-radius:20px;padding:20px;background:var(--card);border:1px solid rgba(var(--fg),0.07);display:flex;flex-direction:column;gap:16px;animation:epUp .45s {{ rq.delay }} both">
+<div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<div style="width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;font-size:14px;font-weight:600;color:#0C0E14;background:linear-gradient(135deg, {{ rq.by.color }}, {{ rq.by.color2 }});position:relative;overflow:hidden">{{ rq.by.ini }}<sc-if value="{{ rq.by.foto }}" hint-placeholder-val="{{ false }}"><img src="{{ rq.by.foto }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if></div>
+<div style="flex:1;min-width:180px;display:flex;flex-direction:column;gap:3px"><div style="font-size:15px;font-weight:600">{{ rq.by.name }}</div><div style="font-size:12px;color:var(--t3)">{{ rq.when }}</div></div>
+<span style="display:flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:20px;background:{{ rq.kt.bg }};color:{{ rq.kt.c }}"><span style="font-family:'Material Symbols Rounded';font-size:15px">{{ rq.kindIcon }}</span>{{ rq.kindLabel }}</span>
+<span style="font-size:12px;padding:4px 10px;border-radius:20px;background:{{ rq.st.bg }};color:{{ rq.st.c }};border:1px solid {{ rq.st.bd }}">{{ rq.stLabel }}</span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 240px), 1fr));gap:10px">
+<sc-for list="{{ rq.details }}" as="dt" hint-placeholder-count="2">
+<div style="padding:14px;border-radius:14px;background:rgba(var(--fg),0.03);border:1px solid rgba(var(--fg),0.06);display:flex;flex-direction:column;gap:4px"><div style="font-size:14px;font-weight:600">{{ dt.t }}</div><div style="font-size:13px;color:var(--t2);line-height:1.45">{{ dt.d }}</div></div>
+</sc-for>
+</div>
+<sc-if value="{{ rq.hasNote }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:8px;font-size:13px;color:var(--t2a);line-height:1.5"><span style="font-family:'Material Symbols Rounded';font-size:16px">format_quote</span>{{ rq.note }}</div></sc-if>
+<sc-if value="{{ rq.pending }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:10px;flex-wrap:wrap"><button onClick="{{ rq.approve }}" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 18px;border-radius:11px;border:none;background:linear-gradient(135deg, oklch(0.6 0.15 158), oklch(0.52 0.12 172));color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit"><span style="font-family:'Material Symbols Rounded';font-size:17px">check</span>Aprovar</button><button onClick="{{ rq.reject }}" style="display:flex;align-items:center;justify-content:center;gap:6px;padding:9px 14px;border-radius:11px;border:1px solid rgba(var(--fg),0.1);background:rgba(var(--fg),0.04);color:var(--t1);font-size:13px;cursor:pointer;font-family:inherit" style-hover="background:rgba(var(--fg),0.08)"><span style="font-family:'Material Symbols Rounded';font-size:17px">close</span>Recusar</button></div>
+</sc-if>
+<sc-if value="{{ rq.hasDecided }}" hint-placeholder-val="{{ false }}"><div style="font-size:12px;color:var(--t3)">{{ rq.decided }}</div></sc-if>
+</div>
+</sc-for>
+<sc-if value="{{ reqPageEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:48px 20px;text-align:center;color:var(--t3);font-size:14px;border-radius:20px;background:var(--card);border:1px solid rgba(var(--fg),0.07)">{{ reqEmptyText }}</div></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isRegistros }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:18px;animation:epUp .5s cubic-bezier(.2,.8,.2,1) both">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+<div style="display:flex;gap:4px;padding:4px;border-radius:14px;background:rgba(var(--fg),0.03);border:1px solid rgba(var(--fg),0.06);overflow-x:auto;max-width:100%">
+<sc-for list="{{ recTabs }}" as="t" hint-placeholder-count="4">
+<button onClick="{{ t.onClick }}" style="display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:10px;border:none;background:{{ t.bg }};color:{{ t.color }};font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;box-shadow:{{ t.shadow }};transition:all .25s">{{ t.label }}<span style="font-size:11px;font-family:'Geist Mono',monospace;opacity:0.7">{{ t.count }}</span></button>
+</sc-for>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;flex:1;justify-content:flex-end">
+<div style="display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:12px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.03);flex:1;min-width:200px;max-width:320px">
+<span style="font-family:'Material Symbols Rounded';font-size:18px;color:var(--t3)">search</span>
+<input value="{{ recQuery }}" onChange="{{ onRecQuery }}" placeholder="Buscar por título, ID ou responsável" style="flex:1;min-width:0;padding:11px 0;border:none;background:transparent;color:var(--t1);font:inherit;font-size:14px;outline:none">
+</div>
+<select value="{{ recWeek }}" onChange="{{ onRecWeek }}" style="padding:10px 12px;border-radius:12px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.03);color:var(--t1);font:inherit;font-size:13px;outline:none;cursor:pointer;max-width:280px">
+<option value="all">Todas as semanas</option>
+<sc-for list="{{ recWeekOpts }}" as="wo" hint-placeholder-count="6"><option value="{{ wo.v }}">{{ wo.l }}</option></sc-for>
+</select>
+<button onClick="{{ openRecModal }}" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:12px;border:none;background:linear-gradient(135deg, oklch(0.6 0.15 158), oklch(0.52 0.12 172));color:#fff;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 10px 24px -10px oklch(0.55 0.15 158 / 0.7);transition:transform .2s" style-hover="transform:translateY(-2px)"><span style="font-family:'Material Symbols Rounded';font-size:18px">add</span>Novo registro</button>
+</div>
+</div>
+
+<sc-if value="{{ isPass }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:14px">
+<sc-for list="{{ passList }}" as="pv" hint-placeholder-count="2">
+<div style="border-radius:18px;padding:18px 20px;background:var(--card);border:1px solid rgba(var(--fg),0.07);display:flex;flex-direction:column;gap:12px;animation:epUp .4s both">
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+<div style="width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:600;color:#0C0E14;background:linear-gradient(135deg, {{ pv.f.color }}, {{ pv.f.color2 }});position:relative;overflow:hidden">{{ pv.f.ini }}<sc-if value="{{ pv.f.foto }}" hint-placeholder-val="{{ false }}"><img src="{{ pv.f.foto }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if></div>
+<span style="font-size:14px;font-weight:600">{{ pv.f.first }}</span><span style="font-family:'Material Symbols Rounded';font-size:18px">arrow_forward</span>
+<div style="width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:600;color:#0C0E14;background:linear-gradient(135deg, {{ pv.t.color }}, {{ pv.t.color2 }});position:relative;overflow:hidden">{{ pv.t.ini }}<sc-if value="{{ pv.t.foto }}" hint-placeholder-val="{{ false }}"><img src="{{ pv.t.foto }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if></div>
+<span style="font-size:14px;font-weight:600">{{ pv.t.first }}</span>
+<div style="flex:1"></div>
+<span style="font-size:12px;color:var(--t3);font-family:'Geist Mono',monospace">{{ pv.week }} · {{ pv.time }}</span>
+</div>
+<div style="font-size:14px;line-height:1.6;color:var(--t2a);white-space:pre-wrap;text-wrap:pretty">{{ pv.text }}</div>
+</div>
+</sc-for>
+<sc-if value="{{ passEmpty }}" hint-placeholder-val="{{ false }}"><div style="padding:48px 20px;text-align:center;color:var(--t3);font-size:14px;border-radius:20px;background:var(--card);border:1px solid rgba(var(--fg),0.07)">Nenhuma passagem nesta semana.</div></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{ notPass }}" hint-placeholder-val="{{ true }}">
+<div style="border-radius:20px;border:1px solid rgba(var(--fg),0.07);background:var(--card);overflow:visible">
+<sc-for list="{{ recs }}" as="r" hint-placeholder-count="6">
+<div style="position:relative;z-index:{{ r.rowZ }};border-bottom:1px solid rgba(var(--fg),0.05);animation:epUp .45s {{ r.delay }} cubic-bezier(.2,.8,.2,1) both">
+<div onClick="{{ r.onClick }}" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 20px;cursor:pointer;background:{{ r.rowBg }};transition:background .2s" style-hover="background:rgba(var(--fg),0.035)">
+<div style="width:40px;height:40px;flex:none;border-radius:12px;display:grid;place-items:center;background:{{ r.tbg }};color:{{ r.tc }}"><span style="font-family:'Material Symbols Rounded';font-size:19px">{{ r.icon }}</span></div>
+<div style="flex:1;min-width:220px;display:flex;flex-direction:column;gap:4px">
+<div style="font-size:14px;font-weight:500;line-height:1.4">{{ r.title }}</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--t3)"><span style="font-family:'Geist Mono',monospace;color:var(--t2)">{{ r.id }}</span><span>{{ r.type }}</span><span>{{ r.who }}</span><span>{{ r.time }}</span></div>
+</div>
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+<span style="font-size:12px;padding:4px 10px;border-radius:20px;background:{{ r.pbg }};color:{{ r.pc }};border:1px solid {{ r.pbd }}">{{ r.prio }}</span>
+<div style="position:relative">
+<button onClick="{{ r.toggleSt }}" title="{{ r.stTitle }}" style="display:flex;align-items:center;gap:6px;font-size:12px;padding:4px 6px 4px 10px;border-radius:20px;background:rgba(var(--fg),0.04);color:var(--t2a);border:1px solid {{ r.stBd }};cursor:{{ r.stCursor }};font-family:inherit;transition:border-color .2s" style-hover="border-color:rgba(var(--fg),0.25)"><span style="width:6px;height:6px;border-radius:50%;background:{{ r.sc }}"></span>{{ r.status }}<sc-if value="{{ r.canManage }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Material Symbols Rounded';font-size:16px;color:var(--t3)">unfold_more</span></sc-if></button>
+<sc-if value="{{ r.stOpen }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ r.closeSt }}" style="position:fixed;inset:0;z-index:20"></div>
+<div style="position:absolute;right:0;top:{{ r.stTop }};bottom:{{ r.stBottom }};z-index:21;min-width:180px;padding:6px;border-radius:14px;background:var(--pop);backdrop-filter:blur(18px);border:1px solid rgba(var(--fg),0.1);box-shadow:0 20px 40px -14px rgba(var(--sh),calc(0.7 * var(--shk)));animation:epPop .18s ease">
+<div style="padding:6px 10px 4px;font-size:11px;font-family:'Geist Mono',monospace;letter-spacing:0.06em;color:var(--t3)">ALTERAR STATUS</div>
+<sc-for list="{{ r.statusOpts }}" as="so" hint-placeholder-count="4">
+<button onClick="{{ so.onClick }}" style="width:100%;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;border:none;background:{{ so.bg }};color:var(--t1);font-size:13px;cursor:pointer;text-align:left;font-family:inherit" style-hover="background:rgba(var(--fg),0.06)"><span style="width:8px;height:8px;border-radius:50%;background:{{ so.dot }}"></span><span style="flex:1">{{ so.l }}</span><sc-if value="{{ so.on }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Material Symbols Rounded';font-size:16px;color:oklch(var(--tl) 0.12 158)">check</span></sc-if></button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+<span style="font-family:'Material Symbols Rounded';font-size:20px;color:var(--t4);transition:transform .3s;transform:{{ r.chev }}">expand_more</span>
+</div>
+</div>
+<sc-if value="{{ r.open }}" hint-placeholder-val="{{ false }}">
+<div style="padding:0 20px 18px 74px;display:flex;flex-direction:column;gap:12px;animation:epFade .3s ease">
+<sc-if value="{{ r.hasMeta }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<sc-for list="{{ r.meta }}" as="mt" hint-placeholder-count="2">
+<span style="display:flex;align-items:center;gap:6px;font-size:12px;padding:5px 10px;border-radius:9px;background:rgba(var(--fg),0.04);border:1px solid rgba(var(--fg),0.07);color:var(--t2)"><span style="font-family:'Material Symbols Rounded';font-size:15px;color:var(--t3)">{{ mt.icon }}</span>{{ mt.v }}</span>
+</sc-for>
+</div>
+</sc-if>
+<div style="font-size:14px;line-height:1.6;color:var(--t2a);max-width:760px;text-wrap:pretty;white-space:pre-wrap">{{ r.desc }}</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<sc-if value="{{ r.canManage }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ r.edit }}" style="display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;font-size:13px;cursor:pointer;transition:background .2s;border:1px solid rgba(var(--fg),0.1);background:rgba(var(--fg),0.04);color:var(--t1)" style-hover="background:rgba(var(--fg),0.08)"><span style="font-family:'Material Symbols Rounded';font-size:16px">edit</span>Editar</button>
+<button onClick="{{ r.del }}" style="display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;font-size:13px;cursor:pointer;transition:background .2s;border:1px solid oklch(0.7 0.17 25 / 0.3);background:oklch(0.7 0.17 25 / 0.06);color:oklch(var(--tl) 0.13 25)" style-hover="background:oklch(0.7 0.17 25 / 0.14)"><span style="font-family:'Material Symbols Rounded';font-size:16px">delete</span>Excluir</button>
+</sc-if>
+<sc-if value="{{ r.readOnly }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;gap:6px;font-size:12px;color:var(--t3)" data-ro=""><span style="font-family:'Material Symbols Rounded';font-size:15px">lock</span>Somente plantonistas e o admin podem alterar</div>
+</sc-if>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:14px;background:rgba(var(--fg),0.025);border:1px solid rgba(var(--fg),0.06);max-width:760px">
+<div style="font-size:12px;font-family:'Geist Mono',monospace;letter-spacing:0.06em;color:var(--t3)">HISTÓRICO</div>
+<sc-for list="{{ r.logs }}" as="lg" hint-placeholder-count="2">
+<div style="display:flex;gap:10px;align-items:flex-start"><span style="font-family:'Material Symbols Rounded';font-size:16px;color:{{ lg.ic }};margin-top:1px">{{ lg.icon }}</span><div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:2px"><div style="font-size:13px;line-height:1.45;color:{{ lg.tc }};white-space:pre-wrap">{{ lg.text }}</div><div style="font-size:11px;color:var(--t3)">{{ lg.who }} · {{ lg.time }}</div></div></div>
+</sc-for>
+<sc-if value="{{ r.canManage }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:8px;margin-top:4px"><input value="{{ r.draft }}" onChange="{{ r.onDraft }}" onKeyDown="{{ r.onDraftKey }}" placeholder="Adicionar comentário…" style="padding:10px 12px;border-radius:11px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;outline:none;width:100%;min-width:0;flex:1"><button onClick="{{ r.addComment }}" style="display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;border:1px solid rgba(var(--fg),0.1);background:rgba(var(--fg),0.04);color:var(--t1);font-size:13px;cursor:pointer;flex:none" style-hover="background:rgba(var(--fg),0.08)"><span style="font-family:'Material Symbols Rounded';font-size:16px">send</span>Enviar</button></div>
+</sc-if>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-for>
+<sc-if value="{{ recEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="padding:48px 20px;text-align:center;color:var(--t3);font-size:14px">Nenhum registro encontrado.</div>
+</sc-if>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ isRelatorios }}" hint-placeholder-val="{{ false }}">
+<div data-print-area="" style="display:flex;flex-direction:column;gap:20px;animation:epUp .5s cubic-bezier(.2,.8,.2,1) both">
+<div data-noprint="" style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;padding:18px;border-radius:20px;border:1px solid rgba(var(--fg),0.07);background:rgba(var(--fg),0.03);backdrop-filter:blur(10px)">
+<div style="display:flex;flex-direction:column;gap:8px">
+<div style="font-size:12px;color:var(--t3)">Período</div>
+<div style="display:flex;gap:4px;padding:4px;border-radius:12px;background:rgba(var(--fg),0.03);border:1px solid rgba(var(--fg),0.06);flex-wrap:wrap">
+<sc-for list="{{ periods }}" as="p" hint-placeholder-count="4">
+<button onClick="{{ p.onClick }}" style="padding:7px 12px;border-radius:9px;border:none;background:{{ p.bg }};color:{{ p.color }};font-size:13px;cursor:pointer;white-space:nowrap;transition:all .2s">{{ p.label }}</button>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px;min-width:200px;flex:1;max-width:280px">
+<div style="font-size:12px;color:var(--t3)">Colaborador</div>
+<select value="{{ repMember }}" onChange="{{ onRepMember }}" style="padding:10px 12px;border-radius:12px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;outline:none;cursor:pointer">
+<option value="all">Todos os colaboradores</option>
+<sc-for list="{{ memberOpts }}" as="o" hint-placeholder-count="5">
+<option value="{{ o.v }}">{{ o.l }}</option>
+</sc-for>
+</select>
+</div>
+<div style="flex:1"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button onClick="{{ exportCsv }}" style="display:flex;align-items:center;gap:8px;padding:11px 14px;border-radius:12px;border:1px solid rgba(var(--fg),0.1);background:rgba(var(--fg),0.04);color:var(--t1);font-size:14px;cursor:pointer" style-hover="background:rgba(var(--fg),0.08)"><span style="font-family:'Material Symbols Rounded';font-size:18px">download</span>Exportar CSV</button>
+<button onClick="{{ printReport }}" style="display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:12px;border:none;background:linear-gradient(135deg, oklch(0.6 0.15 158), oklch(0.52 0.12 172));color:#fff;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 10px 24px -10px oklch(0.6 0.17 158 / 0.8);transition:transform .2s" style-hover="transform:translateY(-2px)"><span style="font-family:'Material Symbols Rounded';font-size:18px">print</span>Imprimir</button>
+</div>
+</div>
+
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
+<div style="font-size:18px;font-weight:600;letter-spacing:-0.01em">Relatório de plantões · {{ rep.who }}</div>
+<div style="font-size:13px;color:var(--t3);font-family:'Geist Mono',monospace">{{ rep.range }}</div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 180px), 1fr));gap:14px">
+<sc-for list="{{ rep.summary }}" as="k" hint-placeholder-count="4">
+<div style="border-radius:16px;padding:18px;background:var(--card);border:1px solid rgba(var(--fg),0.07);display:flex;flex-direction:column;gap:8px;transition:transform .3s" style-hover="transform:translateY(-3px)">
+<div style="font-size:13px;color:var(--t2)">{{ k.label }}</div>
+<div style="font-size:28px;font-weight:600;letter-spacing:-0.03em;font-variant-numeric:tabular-nums">{{ k.v }}</div>
+</div>
+</sc-for>
+</div>
+
+<div style="border-radius:20px;padding:22px;background:var(--card);border:1px solid rgba(var(--fg),0.07);display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-direction:column;gap:4px"><div style="font-size:16px;font-weight:600">Registros por plantonista</div><div style="font-size:13px;color:var(--t3)">{{ rep.periodLabel }}</div></div>
+<div style="display:flex;align-items:flex-end;gap:14px;height:220px;overflow-x:auto;padding-top:20px">
+<sc-for list="{{ rep.bars }}" as="b" hint-placeholder-count="6">
+<div style="flex:1;min-width:64px;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end;opacity:{{ b.op }};transition:opacity .3s">
+<div style="font-size:13px;font-family:'Geist Mono',monospace;color:var(--t1)">{{ b.v }}</div>
+<div data-bar="" style="width:100%;max-width:56px;height:{{ b.h }};border-radius:10px 10px 4px 4px;background:linear-gradient(180deg, {{ b.color }}, {{ b.color2 }});box-shadow:inset 0 1px 0 rgba(var(--fg),0.3), 0 10px 24px -10px {{ b.color2 }}"></div>
+<div style="font-size:12px;color:var(--t2);white-space:nowrap">{{ b.name }}</div>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="border-radius:20px;padding:22px;background:var(--card);border:1px solid rgba(var(--fg),0.07);display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;flex-direction:column;gap:4px"><div style="font-size:16px;font-weight:600">Ocorrências por sistema afetado</div><div style="font-size:13px;color:var(--t3)">{{ rep.periodLabel }}</div></div>
+<sc-for list="{{ rep.systems }}" as="sy" hint-placeholder-count="4">
+<div style="display:grid;grid-template-columns:minmax(120px,220px) 1fr 32px;align-items:center;gap:12px;font-size:13px"><span style="color:var(--t2a);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ sy.name }}</span><div style="height:8px;border-radius:8px;background:rgba(var(--fg),0.06);overflow:hidden"><div data-bar="" style="height:100%;width:{{ sy.w }};border-radius:8px;background:linear-gradient(90deg, oklch(0.7 0.14 60), oklch(0.78 0.14 75))"></div></div><span style="font-family:'Geist Mono',monospace;text-align:right">{{ sy.v }}</span></div>
+</sc-for>
+<sc-if value="{{ rep.noSystems }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:var(--t3)">Nenhuma ocorrência no período.</div></sc-if>
+</div>
+
+<div style="border-radius:20px;border:1px solid rgba(var(--fg),0.07);background:var(--card);overflow-x:auto">
+<table style="width:100%;min-width:720px;border-collapse:collapse;font-size:14px">
+<thead><tr style="text-align:left;color:var(--t3);font-size:12px;font-family:'Geist Mono',monospace;letter-spacing:0.05em">
+<th style="padding:16px 20px;font-weight:500">PLANTONISTA</th><th style="padding:16px 12px;font-weight:500">SEMANAS</th><th style="padding:16px 12px;font-weight:500">REGISTROS</th><th style="padding:16px 12px;font-weight:500">CHAMADOS</th><th style="padding:16px 12px;font-weight:500">OCORRÊNCIAS</th><th style="padding:16px 20px;font-weight:500">TEMPO MÉDIO P/ RESOLVER</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{ rep.rows }}" as="row" hint-placeholder-count="5">
+<tr style="border-top:1px solid rgba(var(--fg),0.05);transition:background .2s" style-hover="background:rgba(var(--fg),0.03)">
+<td style="padding:14px 20px"><div style="display:flex;align-items:center;gap:10px"><div style="width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:600;color:#0C0E14;background:linear-gradient(135deg, {{ row.m.color }}, {{ row.m.color2 }});position:relative;overflow:hidden">{{ row.m.ini }}<sc-if value="{{ row.m.foto }}" hint-placeholder-val="{{ false }}"><img src="{{ row.m.foto }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if></div><span style="font-weight:500">{{ row.m.name }}</span></div></td>
+<td style="padding:14px 12px;font-family:'Geist Mono',monospace">{{ row.plantoes }}</td>
+<td style="padding:14px 12px;font-family:'Geist Mono',monospace">{{ row.registros }}</td>
+<td style="padding:14px 12px;font-family:'Geist Mono',monospace">{{ row.chamados }}</td>
+<td style="padding:14px 12px;font-family:'Geist Mono',monospace">{{ row.ocorr }}</td>
+<td style="padding:14px 20px;font-family:'Geist Mono',monospace">{{ row.tma }}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isEquipe }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:20px;animation:epUp .5s cubic-bezier(.2,.8,.2,1) both">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<sc-for list="{{ teamStats }}" as="ts" hint-placeholder-count="3">
+<div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:rgba(var(--fg),0.03);border:1px solid rgba(var(--fg),0.06);font-size:13px;color:var(--t2)"><span style="width:7px;height:7px;border-radius:50%;background:{{ ts.c }}"></span>{{ ts.label }}<span style="color:var(--t1);font-family:'Geist Mono',monospace">{{ ts.v }}</span></div>
+</sc-for>
+</div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;flex:1;justify-content:flex-end">
+<div style="display:flex;align-items:center;gap:8px;padding:0 12px;border-radius:12px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.03);flex:1;min-width:180px;max-width:280px">
+<span style="font-family:'Material Symbols Rounded';font-size:18px;color:var(--t3)">search</span>
+<input value="{{ teamQuery }}" onChange="{{ onTeamQuery }}" placeholder="Buscar colaborador" style="flex:1;min-width:0;padding:11px 0;border:none;background:transparent;color:var(--t1);font:inherit;font-size:14px;outline:none">
+</div>
+<button onClick="{{ openAddMember }}" style="display:flex;align-items:center;gap:8px;padding:11px 16px;border-radius:12px;border:none;background:linear-gradient(135deg, oklch(0.6 0.15 158), oklch(0.52 0.12 172));color:#fff;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 10px 24px -10px oklch(0.6 0.17 158 / 0.8);transition:transform .2s" style-hover="transform:translateY(-2px)"><span style="font-family:'Material Symbols Rounded';font-size:18px">person_add</span>Adicionar colaborador</button>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(min(100%, 290px), 1fr));gap:18px">
+<sc-for list="{{ team }}" as="m" hint-placeholder-count="6">
+<div onMouseMove="{{ tilt }}" onMouseLeave="{{ untilt }}" style="position:relative;overflow:hidden;border-radius:20px;padding:20px;background:var(--card);border:1px solid rgba(var(--fg),0.07);box-shadow:inset 0 1px 0 rgba(var(--fg),0.05), 0 24px 48px -28px rgba(var(--sh),calc(0.7 * var(--shk)));display:flex;flex-direction:column;gap:16px;transition:transform .25s ease-out, border-color .3s;animation:epUp .5s {{ m.delay }} cubic-bezier(.2,.8,.2,1) both" style-hover="border-color:rgba(var(--fg),0.14)">
+<div style="position:absolute;inset:0 0 auto 0;height:90px;background:linear-gradient(135deg, {{ m.soft }}, transparent 70%);pointer-events:none"></div>
+<div style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%), rgba(var(--fg),0.07), transparent 45%)"></div>
+<div style="position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
+<div style="width:56px;height:56px;border-radius:18px;display:grid;place-items:center;font-size:18px;font-weight:600;color:#0C0E14;background:linear-gradient(135deg, {{ m.color }}, {{ m.color2 }});box-shadow:0 12px 24px -10px {{ m.color2 }};position:relative;overflow:hidden">{{ m.ini }}<sc-if value="{{ m.foto }}" hint-placeholder-val="{{ false }}"><img src="{{ m.foto }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if></div>
+<span style="display:flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:20px;background:{{ m.st.bg }};color:{{ m.st.c }};border:1px solid {{ m.st.bd }}"><span style="width:6px;height:6px;border-radius:50%;background:{{ m.st.c }}"></span>{{ m.status }}</span>
+</div>
+<div style="position:relative;display:flex;flex-direction:column;gap:4px">
+<div style="font-size:17px;font-weight:600;letter-spacing:-0.01em">{{ m.name }}</div>
+<div style="font-size:13px;color:var(--t2)">{{ m.role }} · {{ m.level }}</div>
+</div>
+<div style="position:relative;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--t2a)">
+<div style="display:flex;align-items:center;gap:8px;min-width:0"><span style="font-family:'Material Symbols Rounded';font-size:16px;color:var(--t3)">mail</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ m.email }}</span></div>
+<div style="display:flex;align-items:center;gap:8px"><span style="font-family:'Material Symbols Rounded';font-size:16px;color:var(--t3)">call</span><span style="font-family:'Geist Mono',monospace">{{ m.phone }}</span></div>
+</div>
+<div style="position:relative;display:flex;flex-direction:column;gap:6px">
+<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--t3)"><span>Semanas de plantão em 2026</span><span style="font-family:'Geist Mono',monospace;color:var(--t1)">{{ m.weeks }}</span></div>
+<div style="height:5px;border-radius:5px;background:rgba(var(--fg),0.06);overflow:hidden"><div style="height:100%;width:{{ m.hw }};border-radius:5px;background:linear-gradient(90deg, {{ m.color2 }}, {{ m.color }})"></div></div>
+</div>
+<div style="position:relative;display:flex;gap:8px">
+<button onClick="{{ m.onEdit }}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px;border-radius:11px;border:1px solid rgba(var(--fg),0.1);background:rgba(var(--fg),0.04);color:var(--t1);font-size:13px;cursor:pointer;transition:background .2s" style-hover="background:rgba(var(--fg),0.09)"><span style="font-family:'Material Symbols Rounded';font-size:16px">edit</span>Editar</button>
+<button onClick="{{ m.onVac }}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px;border-radius:11px;border:1px solid rgba(var(--fg),0.1);background:rgba(var(--fg),0.04);color:var(--t1);font-size:13px;cursor:pointer;transition:background .2s" style-hover="background:rgba(var(--fg),0.09)"><span style="font-family:'Material Symbols Rounded';font-size:16px">beach_access</span>Férias</button>
+</div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ isPerfil }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:20px;animation:epUp .5s cubic-bezier(.2,.8,.2,1) both">
+<div style="position:relative;overflow:hidden;border-radius:22px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.03)">
+<div style="padding:24px;display:flex;align-items:center;gap:20px;flex-wrap:wrap;position:relative">
+<div style="width:96px;height:96px;border-radius:28px;display:grid;place-items:center;font-size:30px;font-weight:600;color:#0C0E14;background:linear-gradient(135deg, {{ me.color }}, {{ me.color2 }});box-shadow:0 14px 30px -14px rgba(var(--sh),calc(0.7 * var(--shk)));position:relative;overflow:hidden">{{ me.ini }}<sc-if value="{{ me.foto }}" hint-placeholder-val="{{ false }}"><img src="{{ me.foto }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if></div>
+<div style="flex:1;min-width:200px;display:flex;flex-direction:column;gap:4px;padding-bottom:4px">
+<div style="font-size:24px;font-weight:600;letter-spacing:-0.02em">{{ me.name }}</div>
+<div style="font-size:14px;color:var(--t2)">{{ me.role }} · {{ me.dept }}</div>
+<sc-if value="{{ isPlant }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><label style="display:flex;align-items:center;gap:6px;padding:9px 13px;border-radius:11px;border:1px solid rgba(var(--fg),0.1);background:rgba(var(--fg),0.04);color:var(--t1);font-size:13px;cursor:pointer;white-space:nowrap"><span style="font-family:'Material Symbols Rounded';font-size:17px">add_a_photo</span>Trocar foto<input type="file" accept="image/png,image/jpeg,image/*" onChange="{{ onMyFoto }}" style="display:none"></label><sc-if value="{{ myFotoHas }}" hint-placeholder-val="{{ false }}"><button onClick="{{ removeMyFoto }}" style="display:flex;align-items:center;gap:6px;padding:9px 13px;border-radius:11px;border:1px solid rgba(var(--fg),0.1);background:rgba(var(--fg),0.04);color:var(--t1);font-size:13px;cursor:pointer;white-space:nowrap">Remover foto</button></sc-if></div></sc-if>
+</div>
+<div style="display:flex;gap:10px;padding-bottom:4px;flex-wrap:wrap">
+<sc-for list="{{ meStats }}" as="ms" hint-placeholder-count="3">
+<div style="padding:10px 14px;border-radius:12px;background:rgba(var(--fg),0.04);border:1px solid rgba(var(--fg),0.07);display:flex;flex-direction:column;gap:2px;min-width:90px"><div style="font-size:18px;font-weight:600;font-family:'Geist Mono',monospace">{{ ms.v }}</div><div style="font-size:11px;color:var(--t3)">{{ ms.l }}</div></div>
+</sc-for>
+</div>
+</div>
+</div>
+
+<div style="display:grid;grid-template-columns:{{ twoCols }};gap:20px;align-items:start">
+<div style="border-radius:20px;padding:22px;background:var(--card);border:1px solid rgba(var(--fg),0.07);display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;flex-direction:column;gap:4px"><div style="font-size:16px;font-weight:600">Informações pessoais</div><div style="font-size:13px;color:var(--t3)">Esses dados aparecem para a equipe na escala.</div></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr));gap:14px">
+<sc-for list="{{ profileFields }}" as="f" hint-placeholder-count="6">
+<label style="display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--t3)">{{ f.label }}
+<input value="{{ f.value }}" onChange="{{ f.onChange }}" style="padding:11px 12px;border-radius:11px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;outline:none;transition:border-color .2s, box-shadow .2s" style-focus="border-color:oklch(0.72 0.15 158);box-shadow:0 0 0 3px oklch(0.72 0.15 158 / 0.2)">
+</label>
+</sc-for>
+</div>
+<div style="display:flex;justify-content:flex-end;gap:10px">
+<button onClick="{{ saveProfile }}" style="display:flex;align-items:center;gap:8px;padding:11px 18px;border-radius:12px;border:none;background:linear-gradient(135deg, oklch(0.6 0.15 158), oklch(0.52 0.12 172));color:#fff;font-size:14px;font-weight:600;cursor:pointer;box-shadow:0 10px 24px -10px oklch(0.6 0.17 158 / 0.8);transition:transform .2s" style-hover="transform:translateY(-2px)"><span style="font-family:'Material Symbols Rounded';font-size:18px">check</span>Salvar alterações</button>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:20px">
+<div style="border-radius:20px;padding:22px;background:var(--card);border:1px solid rgba(var(--fg),0.07);display:flex;flex-direction:column;gap:6px">
+<div style="font-size:16px;font-weight:600;margin-bottom:8px">Notificações</div>
+<sc-for list="{{ prefs }}" as="pf" hint-placeholder-count="5">
+<div onClick="{{ pf.onClick }}" style="display:flex;align-items:center;gap:14px;padding:12px;margin:0 -12px;border-radius:12px;cursor:pointer;transition:background .2s" style-hover="background:rgba(var(--fg),0.03)">
+<div style="flex:1;display:flex;flex-direction:column;gap:3px"><div style="font-size:14px;font-weight:500">{{ pf.l }}</div><div style="font-size:12px;color:var(--t3);line-height:1.4">{{ pf.d }}</div></div>
+<div style="position:relative;width:42px;height:24px;flex:none;border-radius:20px;background:{{ pf.track }};transition:background .3s;box-shadow:inset 0 1px 2px rgba(var(--sh),calc(0.3 * var(--shk)))"><div style="position:absolute;top:3px;left:{{ pf.x }};width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(var(--sh),calc(0.4 * var(--shk)));transition:left .3s cubic-bezier(.3,1.4,.5,1)"></div></div>
+</div>
+</sc-for>
+</div>
+<div style="border-radius:20px;padding:22px;background:var(--card);border:1px solid rgba(var(--fg),0.07);display:flex;flex-direction:column;gap:14px">
+<div style="font-size:16px;font-weight:600">Segurança</div>
+<sc-for list="{{ security }}" as="sc" hint-placeholder-count="1">
+<div onClick="{{ sc.onClick }}" style="display:flex;align-items:center;gap:14px;cursor:pointer">
+<div style="width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:oklch(0.78 0.14 160 / 0.12);color:oklch(var(--tl) 0.12 160)"><span style="font-family:'Material Symbols Rounded';font-size:19px">verified_user</span></div>
+<div style="flex:1;display:flex;flex-direction:column;gap:3px"><div style="font-size:14px;font-weight:500">{{ sc.l }}</div><div style="font-size:12px;color:var(--t3)">{{ sc.d }}</div></div>
+<div style="position:relative;width:42px;height:24px;flex:none;border-radius:20px;background:{{ sc.track }};transition:background .3s"><div style="position:absolute;top:3px;left:{{ sc.x }};width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(var(--sh),calc(0.4 * var(--shk)));transition:left .3s cubic-bezier(.3,1.4,.5,1)"></div></div>
+</div>
+</sc-for>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button onClick="{{ changePwd }}" style="display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:11px;border:1px solid rgba(var(--fg),0.1);background:rgba(var(--fg),0.04);color:var(--t1);font-size:13px;cursor:pointer" style-hover="background:rgba(var(--fg),0.08)"><span style="font-family:'Material Symbols Rounded';font-size:16px">key</span>Alterar senha</button>
+<button onClick="{{ logout }}" style="display:flex;align-items:center;gap:6px;padding:10px 14px;border-radius:11px;border:1px solid oklch(0.7 0.17 25 / 0.35);background:oklch(0.7 0.17 25 / 0.08);color:oklch(var(--tl) 0.12 25);font-size:13px;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:16px">logout</span>Sair da conta</button>
+</div>
+</div>
+<sc-if value="{{ canResetDemo }}" hint-placeholder-val="{{ false }}">
+<div style="border-radius:20px;padding:22px;background:var(--card);border:1px solid rgba(var(--fg),0.07);display:flex;flex-direction:column;gap:12px">
+<div style="font-size:16px;font-weight:600">Dados do portal</div>
+<div style="font-size:13px;color:var(--t3);line-height:1.5">Os dados ficam salvos no servidor. Este botão apaga tudo e volta os dados de exemplo; desative em config/config.php quando for usar com dados reais.</div>
+<button onClick="{{ resetData }}" style="align-self:flex-start;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:10px;border:1px solid rgba(var(--fg),0.1);background:rgba(var(--fg),0.04);color:var(--t1);font-size:13px;cursor:pointer" style-hover="background:rgba(var(--fg),0.08)"><span style="font-family:'Material Symbols Rounded';font-size:16px">restart_alt</span>Restaurar dados de exemplo</button>
+</div>
+</sc-if>
+</div>
+</div>
+</div>
+</sc-if>
+
+</div>
+</main>
+
+<sc-if value="{{ recModal.open }}" hint-placeholder-val="{{ false }}">
+<div data-noprint="" style="position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(5,6,10,0.6);backdrop-filter:blur(6px);animation:epFade .2s ease">
+<div style="width:100%;max-width:520px;max-height:calc(100vh - 32px);overflow-y:auto;border-radius:22px;padding:24px;background:var(--modal);border:1px solid rgba(var(--fg),0.1);box-shadow:0 40px 80px -20px rgba(var(--sh),calc(0.8 * var(--shk)));display:flex;flex-direction:column;gap:18px;animation:epPop .3s cubic-bezier(.2,.8,.2,1)">
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:18px;font-weight:600">{{ recModal.heading }}</div><button onClick="{{ closeRecModal }}" style="width:34px;height:34px;border-radius:10px;border:none;background:rgba(var(--fg),0.06);color:var(--t1);cursor:pointer;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:18px">close</span></button></div>
+<div style="display:flex;gap:6px;padding:4px;border-radius:12px;background:rgba(var(--fg),0.04)">
+<sc-for list="{{ recModal.types }}" as="rt" hint-placeholder-count="3">
+<button onClick="{{ rt.onClick }}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px;border-radius:9px;border:none;background:{{ rt.bg }};color:{{ rt.color }};font-size:13px;cursor:pointer;transition:all .2s"><span style="font-family:'Material Symbols Rounded';font-size:16px">{{ rt.icon }}</span>{{ rt.label }}</button>
+</sc-for>
+</div>
+<div key="{{ recModal.type }}" style="display:flex;flex-direction:column;gap:14px;animation:epFade .25s ease">
+<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--t3);padding:10px 12px;border-radius:10px;background:{{ recModal.hintBg }}"><span style="font-family:'Material Symbols Rounded';font-size:16px;color:{{ recModal.hintC }}">{{ recModal.hintIcon }}</span>{{ recModal.hint }}</div>
+<label style="display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--t3);min-width:0">{{ recModal.titleLabel }}
+<input value="{{ recModal.title }}" onChange="{{ onRecTitle }}" placeholder="{{ recModal.titlePh }}" style="padding:11px 12px;border-radius:11px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;outline:none;width:100%;min-width:0" style-focus="border-color:oklch(0.72 0.15 158);box-shadow:0 0 0 3px oklch(0.72 0.15 158 / 0.2)">
+</label>
+<div style="display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--t3)">Data e hora
+<div style="display:flex;gap:8px">
+<input type="datetime-local" value="{{ recModal.at }}" onChange="{{ onRecAt }}" style="padding:11px 12px;border-radius:11px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;outline:none;width:100%;min-width:0;flex:1;color-scheme:inherit" style-focus="border-color:oklch(0.72 0.15 158);box-shadow:0 0 0 3px oklch(0.72 0.15 158 / 0.2)">
+<button type="button" onClick="{{ recNow }}" style="flex:none;padding:0 14px;border-radius:11px;border:1px solid rgba(var(--fg),0.1);background:rgba(var(--fg),0.04);color:var(--t1);font-size:13px;cursor:pointer" style-hover="background:rgba(var(--fg),0.08)">Agora</button>
+</div>
+</div>
+<sc-if value="{{ recModal.isChamado }}" hint-placeholder-val="{{ true }}">
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 180px), 1fr));gap:12px">
+<label style="display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--t3);min-width:0">Solicitante / setor<input value="{{ recModal.requester }}" onChange="{{ onRecRequester }}" placeholder="Ex.: Ana · Financeiro" style="padding:11px 12px;border-radius:11px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;outline:none;width:100%;min-width:0" style-focus="border-color:oklch(0.72 0.15 158);box-shadow:0 0 0 3px oklch(0.72 0.15 158 / 0.2)"></label>
+<label style="display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--t3);min-width:0">Nº no sistema de chamados<input value="{{ recModal.ticket }}" onChange="{{ onRecTicket }}" placeholder="Ex.: GLPI 48213" style="padding:11px 12px;border-radius:11px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;outline:none;width:100%;min-width:0" style-focus="border-color:oklch(0.72 0.15 158);box-shadow:0 0 0 3px oklch(0.72 0.15 158 / 0.2)"></label>
+</div>
+</sc-if>
+<sc-if value="{{ recModal.isOcorrencia }}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 180px), 1fr));gap:12px">
+<label style="display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--t3);min-width:0">Sistema / equipamento afetado<input value="{{ recModal.system }}" onChange="{{ onRecSystem }}" placeholder="Ex.: Link MPLS Campinas" style="padding:11px 12px;border-radius:11px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;outline:none;width:100%;min-width:0" style-focus="border-color:oklch(0.72 0.15 158);box-shadow:0 0 0 3px oklch(0.72 0.15 158 / 0.2)"></label>
+<label style="display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--t3);min-width:0">Início do problema<input type="datetime-local" value="{{ recModal.startAt }}" onChange="{{ onRecStart }}" style="padding:11px 12px;border-radius:11px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;outline:none;width:100%;min-width:0" style-focus="border-color:oklch(0.72 0.15 158);box-shadow:0 0 0 3px oklch(0.72 0.15 158 / 0.2)"></label>
+</div>
+</sc-if>
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 180px), 1fr));gap:12px">
+<sc-if value="{{ recModal.hasPrio }}" hint-placeholder-val="{{ true }}">
+<label style="display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--t3);min-width:0">{{ recModal.prioLabel }}
+<select value="{{ recModal.prio }}" onChange="{{ onRecPrio }}" style="padding:11px 12px;border-radius:11px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;outline:none;width:100%;min-width:0">
+<sc-for list="{{ prioOpts }}" as="po" hint-placeholder-count="4"><option value="{{ po }}">{{ po }}</option></sc-for>
+</select>
+</label>
+</sc-if>
+<label style="display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--t3);min-width:0">Status
+<select value="{{ recModal.statusSel }}" onChange="{{ onRecStatus }}" style="padding:11px 12px;border-radius:11px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;outline:none;width:100%;min-width:0">
+<sc-for list="{{ recModal.statusOpts }}" as="so" hint-placeholder-count="4"><option value="{{ so }}">{{ so }}</option></sc-for>
+</select>
+</label>
+</div>
+<label style="display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--t3);min-width:0">{{ recModal.descLabel }}
+<textarea value="{{ recModal.desc }}" onChange="{{ onRecDesc }}" rows="{{ recModal.rows }}" placeholder="{{ recModal.descPh }}" style="padding:11px 12px;border-radius:11px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;outline:none;width:100%;min-width:0;resize:vertical" style-focus="border-color:oklch(0.72 0.15 158);box-shadow:0 0 0 3px oklch(0.72 0.15 158 / 0.2)"></textarea>
+</label>
+</div>
+<div style="display:flex;justify-content:flex-end;gap:10px">
+<button onClick="{{ closeRecModal }}" style="padding:11px 16px;border-radius:12px;border:1px solid rgba(var(--fg),0.1);background:transparent;color:var(--t1);font-size:14px;cursor:pointer">Cancelar</button>
+<button onClick="{{ saveRec }}" style="padding:11px 18px;border-radius:12px;border:none;background:linear-gradient(135deg, oklch(0.6 0.15 158), oklch(0.52 0.12 172));color:#fff;font-size:14px;font-weight:600;cursor:pointer">{{ recModal.btn }}</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ memModal.open }}" hint-placeholder-val="{{ false }}">
+<div data-noprint="" style="position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(5,6,10,0.6);backdrop-filter:blur(6px);animation:epFade .2s ease">
+<div style="width:100%;max-width:560px;border-radius:22px;padding:24px;background:var(--modal);border:1px solid rgba(var(--fg),0.1);box-shadow:0 40px 80px -20px rgba(var(--sh),calc(0.8 * var(--shk)));display:flex;flex-direction:column;gap:18px;animation:epPop .3s cubic-bezier(.2,.8,.2,1);max-height:calc(100vh - 32px);overflow-y:auto">
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:18px;font-weight:600">{{ memModal.heading }}</div><button onClick="{{ closeMemModal }}" style="width:34px;height:34px;border-radius:10px;border:none;background:rgba(var(--fg),0.06);color:var(--t1);cursor:pointer;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:18px">close</span></button></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr));gap:14px">
+<sc-for list="{{ memModal.fields }}" as="f" hint-placeholder-count="4">
+<label style="display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--t3)">{{ f.label }}
+<input value="{{ f.value }}" onChange="{{ f.onChange }}" placeholder="{{ f.ph }}" style="padding:11px 12px;border-radius:11px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;outline:none" style-focus="border-color:oklch(0.72 0.15 158);box-shadow:0 0 0 3px oklch(0.72 0.15 158 / 0.2)">
+</label>
+</sc-for>
+<label style="display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--t3)">Nível
+<select value="{{ memModal.level }}" onChange="{{ onMemLevel }}" style="padding:11px 12px;border-radius:11px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;outline:none"><option value="N1">N1</option><option value="N2">N2</option><option value="N3">N3</option></select>
+</label>
+</div>
+<sc-if value="{{ memModal.editing }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:12px 14px;border-radius:14px;background:rgba(var(--fg),0.03);border:1px solid rgba(var(--fg),0.06)">
+<div style="flex:1;min-width:160px;display:flex;flex-direction:column;gap:3px"><div style="font-size:14px;font-weight:500">Foto</div><div style="font-size:12px;color:var(--t3)">{{ memModal.fotoHint }}</div></div>
+<label style="display:flex;align-items:center;gap:6px;padding:9px 13px;border-radius:11px;border:1px solid rgba(var(--fg),0.1);background:rgba(var(--fg),0.04);color:var(--t1);font-size:13px;cursor:pointer;white-space:nowrap"><span style="font-family:'Material Symbols Rounded';font-size:17px">add_a_photo</span>{{ memModal.fotoBtn }}<input type="file" accept="image/png,image/jpeg,image/*" onChange="{{ onMemFoto }}" style="display:none"></label>
+<sc-if value="{{ memModal.foto }}" hint-placeholder-val="{{ false }}"><button onClick="{{ removeMemFoto }}" style="display:flex;align-items:center;gap:6px;padding:9px 13px;border-radius:11px;border:1px solid rgba(var(--fg),0.1);background:rgba(var(--fg),0.04);color:var(--t1);font-size:13px;cursor:pointer;white-space:nowrap"><span style="font-family:'Material Symbols Rounded';font-size:17px">delete</span>Remover</button></sc-if>
+</div>
+</sc-if>
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div style="font-size:12px;color:var(--t3)">Cor na escala</div>
+<div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--t2)"><div style="width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:10px;font-weight:600;color:#0C0E14;background:linear-gradient(135deg, {{ memModal.c }}, {{ memModal.c2 }});position:relative;overflow:hidden">{{ memModal.ini }}<sc-if value="{{ memModal.foto }}" hint-placeholder-val="{{ false }}"><img src="{{ memModal.foto }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></sc-if></div>Prévia</div></div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-for list="{{ memModal.swatches }}" as="sw" hint-placeholder-count="10">
+<button onClick="{{ sw.onClick }}" title="{{ sw.name }}" style="width:34px;height:34px;border-radius:11px;cursor:pointer;background:linear-gradient(135deg, {{ sw.c }}, {{ sw.c2 }});border:2px solid {{ sw.ring }};box-shadow:{{ sw.shadow }};transition:transform .2s" style-hover="transform:scale(1.1)"></button>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;gap:10px;align-items:center">
+<sc-if value="{{ memModal.editing }}" hint-placeholder-val="{{ false }}">
+<button onClick="{{ removeMember }}" style="display:flex;align-items:center;gap:6px;padding:11px 14px;border-radius:12px;border:1px solid oklch(0.7 0.17 25 / 0.35);background:oklch(0.7 0.17 25 / 0.08);color:oklch(var(--tl) 0.12 25);font-size:14px;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:17px">delete</span>Remover</button>
+<button onClick="{{ resetMemberPwd }}" title="Gera uma senha temporária para a pessoa entrar" style="display:flex;align-items:center;gap:6px;padding:11px 14px;border-radius:12px;border:1px solid rgba(var(--fg),0.1);background:rgba(var(--fg),0.04);color:var(--t1);font-size:14px;cursor:pointer"><span style="font-family:'Material Symbols Rounded';font-size:17px">key</span>Nova senha</button>
+</sc-if>
+<div style="flex:1"></div>
+<button onClick="{{ closeMemModal }}" style="padding:11px 16px;border-radius:12px;border:1px solid rgba(var(--fg),0.1);background:transparent;color:var(--t1);font-size:14px;cursor:pointer">Cancelar</button>
+<button onClick="{{ saveMember }}" style="padding:11px 18px;border-radius:12px;border:none;background:linear-gradient(135deg, oklch(0.6 0.15 158), oklch(0.52 0.12 172));color:#fff;font-size:14px;font-weight:600;cursor:pointer">Salvar</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+</sc-if>
+
+<sc-if value="{{ reqModal.open }}" hint-placeholder-val="{{ false }}">
+<div data-noprint="" style="position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:16px;background:rgba(5,6,10,0.6);backdrop-filter:blur(6px);animation:epFade .2s ease">
+<div style="width:100%;max-width:480px;border-radius:22px;padding:24px;background:var(--modal);border:1px solid rgba(var(--fg),0.1);box-shadow:0 40px 80px -20px rgba(var(--sh),calc(0.8 * var(--shk)));display:flex;flex-direction:column;gap:16px;animation:epPop .3s cubic-bezier(.2,.8,.2,1)">
+<div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:18px;font-weight:600">{{ reqModal.heading }}</div><button onClick="{{ closeReq }}" style="width:34px;height:34px;border-radius:10px;border:none;background:rgba(var(--fg),0.06);color:var(--t1);cursor:pointer;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:18px">close</span></button></div>
+<sc-if value="{{ reqModal.isSwap }}" hint-placeholder-val="{{ false }}">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--t3);min-width:0">Minha semana<select value="{{ reqModal.weekA }}" onChange="{{ onRqA }}" style="padding:10px 12px;border-radius:11px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;outline:none;width:100%;min-width:0"><sc-for list="{{ reqModal.myOpts }}" as="o" hint-placeholder-count="3"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--t3);min-width:0">Trocar com a semana<select value="{{ reqModal.weekB }}" onChange="{{ onRqB }}" style="padding:10px 12px;border-radius:11px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;outline:none;width:100%;min-width:0"><sc-for list="{{ reqModal.otherOpts }}" as="o" hint-placeholder-count="6"><option value="{{ o.v }}">{{ o.l }}</option></sc-for></select></label>
+</sc-if>
+<sc-if value="{{ reqModal.isVac }}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--t3);min-width:0">Início<input type="date" value="{{ reqModal.start }}" onChange="{{ onRqStart }}" style="padding:10px 12px;border-radius:11px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;outline:none;width:100%;min-width:0"></label><label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--t3);min-width:0">Fim<input type="date" value="{{ reqModal.end }}" onChange="{{ onRqEnd }}" style="padding:10px 12px;border-radius:11px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;outline:none;width:100%;min-width:0"></label></div>
+</sc-if>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--t3);min-width:0">Observação (opcional)<textarea value="{{ reqModal.note }}" onChange="{{ onRqNote }}" rows="3" placeholder="Motivo ou combinado com o colega" style="padding:10px 12px;border-radius:11px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;outline:none;width:100%;min-width:0;resize:vertical"></textarea></label>
+<div style="font-size:12px;color:var(--t3)">A coordenação recebe o pedido e você é avisado quando for aprovado ou recusado.</div>
+<div style="display:flex;justify-content:flex-end;gap:10px"><button onClick="{{ closeReq }}" style="padding:11px 16px;border-radius:12px;border:1px solid rgba(var(--fg),0.1);background:transparent;color:var(--t1);font-size:14px;cursor:pointer">Cancelar</button><button onClick="{{ submitReq }}" style="display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;border-radius:12px;border:none;background:linear-gradient(135deg, oklch(0.6 0.15 158), oklch(0.52 0.12 172));color:#fff;font-size:14px;font-weight:600;cursor:pointer">Enviar solicitação</button></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ confirm }}" hint-placeholder-val="{{ false }}">
+<div data-noprint="" onClick="{{ confirmBackdrop }}" style="position:fixed;inset:0;z-index:95;display:grid;place-items:center;padding:16px;background:rgba(5,6,10,0.6);backdrop-filter:blur(6px);animation:epFade .2s ease">
+<div style="width:100%;max-width:400px;border-radius:22px;padding:24px;background:var(--modal);border:1px solid rgba(var(--fg),0.1);box-shadow:0 40px 80px -20px rgba(var(--sh),calc(0.8 * var(--shk)));display:flex;flex-direction:column;gap:14px;animation:epPop .25s cubic-bezier(.2,.8,.2,1)">
+<div style="width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:{{ confirm.iconBg }};color:{{ confirm.iconC }}"><span style="font-family:'Material Symbols Rounded';font-size:22px">{{ confirm.icon }}</span></div>
+<div style="font-size:18px;font-weight:600">{{ confirm.title }}</div>
+<div style="font-size:14px;line-height:1.5;color:var(--t2)">{{ confirm.text }}</div>
+<div style="display:flex;justify-content:flex-end;gap:10px;margin-top:4px"><button onClick="{{ confirmNo }}" style="padding:11px 16px;border-radius:12px;border:1px solid rgba(var(--fg),0.1);background:transparent;color:var(--t1);font-size:14px;cursor:pointer">Cancelar</button><button onClick="{{ confirmYes }}" style="padding:11px 18px;border-radius:12px;border:none;background:{{ confirm.btnBg }};color:#fff;font-size:14px;font-weight:600;cursor:pointer">{{ confirm.yesLabel }}</button></div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ pwdModal.open }}" hint-placeholder-val="{{ false }}">
+<div data-noprint="" style="position:fixed;inset:0;z-index:94;display:grid;place-items:center;padding:16px;background:rgba(5,6,10,0.6);backdrop-filter:blur(6px);animation:epFade .2s ease">
+<div style="width:100%;max-width:420px;border-radius:22px;padding:24px;background:var(--modal);border:1px solid rgba(var(--fg),0.1);box-shadow:0 40px 80px -20px rgba(var(--sh),calc(0.8 * var(--shk)));display:flex;flex-direction:column;gap:14px;animation:epPop .25s cubic-bezier(.2,.8,.2,1)">
+<div style="width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:oklch(0.7 0.14 158 / 0.14);color:oklch(var(--tl) 0.13 158)"><span style="font-family:'Material Symbols Rounded';font-size:22px">lock_reset</span></div>
+<div style="font-size:18px;font-weight:600">{{ pwdModal.heading }}</div>
+<div style="font-size:14px;line-height:1.5;color:var(--t2)">{{ pwdModal.text }}</div>
+<sc-for list="{{ pwdModal.fields }}" as="f" hint-placeholder-count="3">
+<label style="display:flex;flex-direction:column;gap:7px;font-size:12px;color:var(--t3)">{{ f.label }}
+<input type="password" autoComplete="{{ f.ac }}" value="{{ f.value }}" onChange="{{ f.onChange }}" style="padding:11px 12px;border-radius:11px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;outline:none" style-focus="border-color:oklch(0.72 0.15 158);box-shadow:0 0 0 3px oklch(0.72 0.15 158 / 0.2)">
+</label>
+</sc-for>
+<sc-if value="{{ pwdModal.error }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;align-items:center;gap:8px;font-size:13px;color:oklch(var(--tl) 0.13 25)"><span style="font-family:'Material Symbols Rounded';font-size:17px">error</span>{{ pwdModal.error }}</div>
+</sc-if>
+<div style="display:flex;justify-content:flex-end;gap:10px;margin-top:4px">
+<sc-if value="{{ pwdModal.canCancel }}" hint-placeholder-val="{{ true }}"><button onClick="{{ closePwd }}" style="padding:11px 16px;border-radius:12px;border:1px solid rgba(var(--fg),0.1);background:transparent;color:var(--t1);font-size:14px;cursor:pointer">Cancelar</button></sc-if>
+<button onClick="{{ savePwd }}" style="padding:11px 18px;border-radius:12px;border:none;background:linear-gradient(135deg, oklch(0.6 0.15 158), oklch(0.52 0.12 172));color:#fff;font-size:14px;font-weight:600;cursor:pointer">{{ pwdModal.btn }}</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ toast }}" hint-placeholder-val="{{ false }}">
+<div data-noprint="" style="position:fixed;right:20px;bottom:20px;z-index:90;display:flex;align-items:center;gap:10px;padding:13px 16px;border-radius:14px;background:var(--pop);backdrop-filter:blur(16px);border:1px solid rgba(var(--fg),0.1);box-shadow:0 20px 40px -12px rgba(var(--sh),calc(0.7 * var(--shk)));font-size:14px;animation:epPop .3s cubic-bezier(.2,.8,.2,1);max-width:calc(100vw - 40px)">
+<span style="font-family:'Material Symbols Rounded';font-size:19px;color:{{ toastColor }};font-variation-settings:'FILL' 1">{{ toastIcon }}</span>{{ toast }}</div>
+</sc-if>
+</div>
+</x-dc>

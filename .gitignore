@@ -1,0 +1,7 @@
+# Dados e sessões ficam só no servidor (nunca no Git)
+/storage/dados/*
+/storage/sessoes/*
+/storage/logs/*
+!/storage/dados/.gitkeep
+!/storage/sessoes/.gitkeep
+!/storage/logs/.gitkeep
