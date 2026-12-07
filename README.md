@@ -25,7 +25,7 @@ escala-de-plantao/
 │   ├── Controllers/       um controller por recurso (Membros, Registros, Ferias...)
 │   ├── Models/            regras e validação de cada tipo de dado
 │   ├── Storage/           JsonStorage, PdoStorage (SQLite/MySQL) e a interface comum
-│   ├── Servicos/          Instalador (1ª execução + dados de exemplo) e MontadorEstado
+│   ├── Servicos/          Instalador (1ª execução) e MontadorEstado
 │   └── Views/
 │       ├── app/layout.php     página única (injeta configuração)
 │       ├── app/template.html  marcação da tela
@@ -39,14 +39,12 @@ escala-de-plantao/
 
 1. A pasta já fica em `C:\laragon\www\escala-de-plantao`.
 2. Abra **http://localhost/escala-de-plantao** (ou `http://escala-de-plantao.test`, se o Laragon criou o host virtual). A primeira tela mostra quem está de plantão; o botão **Entrar** leva para `/login`.
-3. Entre com a conta da coordenação, definida em `config/config.php`:
-   - e-mail: `marina.costa@empresa.com.br`
-   - senha: `trocar123`. O sistema obriga a trocar no primeiro acesso.
-4. Os plantonistas de exemplo entram com o próprio e-mail e a senha `trocar123`, e também trocam no primeiro acesso.
+3. Entre com a conta da coordenação (`plantao` ou `plantao@admin.com`). Os plantonistas entram com `nome.sobrenome` ou o e-mail; a senha de cada um é gerada pela coordenação em **Equipe › Editar › Nova senha**, e o sistema pede uma senha nova no primeiro acesso.
+4. Esqueceu a senha da coordenação? Rode `php bin/redefinir-senha.php plantao@admin.com NovaSenha123` na pasta do projeto.
 
 ## Publicando no servidor (checklist de produção)
 
-1. **Leve o banco junto.** Envie a pasta inteira, incluindo `storage/dados/` (com o `escala.sqlite` do Laragon) e `public/fotos/`. Não precisa enviar `.git/`, `codigo-fonte/`, `escala-de-plantao.html` nem `_to_delete/`.
+1. **Leve o banco junto.** Envie a pasta inteira, incluindo `storage/dados/` (com o `escala.sqlite` do Laragon) e `public/fotos/`. Não precisa enviar `.git/`, `README.md` nem os arquivos de `storage/sessoes/` e `storage/logs/`.
    - Se subir **sem** banco, o sistema cria só a conta `plantao@admin.com` com uma senha sorteada, gravada em `storage/logs/senha-inicial-admin.txt`. Entre, troque a senha e apague esse arquivo.
 2. **HTTPS obrigatório.** Com HTTPS o sistema já marca o cookie como seguro e manda o navegador usar só HTTPS.
 3. Se puder, aponte o domínio para `public/`. Se não puder, o `.htaccess` da raiz faz o desvio.

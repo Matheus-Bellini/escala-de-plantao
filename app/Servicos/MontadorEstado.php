@@ -26,7 +26,7 @@ class MontadorEstado
     }
 
     /** Estado completo para quem está logado. */
-    public function completo(array $usuario, $podeRestaurar)
+    public function completo(array $usuario)
     {
         $escala = new Escala($this->db);
         $estadoPessoal = is_array($usuario['estado']) ? $usuario['estado'] : array();
@@ -54,7 +54,6 @@ class MontadorEstado
                 'handoverText'   => isset($estadoPessoal['handoverText']) ? (string) $estadoPessoal['handoverText'] : '',
                 'handoverSentAt' => isset($estadoPessoal['handoverSentAt']) ? $estadoPessoal['handoverSentAt'] : null,
             ),
-            'config' => array('podeRestaurar' => (bool) $podeRestaurar && $usuario['perfil'] === 'admin'),
         );
     }
 

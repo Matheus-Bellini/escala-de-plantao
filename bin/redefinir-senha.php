@@ -27,7 +27,7 @@ if (strlen($senha) < App\Models\Usuario::SENHA_MINIMA) {
 }
 
 $db = App\Storage\StorageFactory::criar($config['armazenamento']);
-(new App\Servicos\Instalador($db, $config['instalacao'], $config['app']['fuso']))->garantir();
+(new App\Servicos\Instalador($db, $config['instalacao']))->garantir();
 $usuarios = new App\Models\Usuario($db);
 $conta = $usuarios->porEmail($email);
 if (!$conta) {

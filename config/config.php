@@ -52,18 +52,7 @@ return array(
             'departamento' => 'Tecnologia da Informação',
             'ramal' => '',
         ),
-        // Senha inicial dos plantonistas de exemplo (só com equipe_inicial = true).
-        // Vazio = sorteada; a coordenação gera a de cada um em Equipe › Nova senha.
-        'senha_inicial_plantonistas' => '',
-        // true = cria a equipe de exemplo (5 analistas) e o rodízio
-        'equipe_inicial' => false,
-        // true = cria também chamados, passagens, férias e notificações fictícios
-        'dados_exemplo' => false,
     ),
-
-    // Mostra para o admin o botão "Restaurar dados de exemplo" no perfil.
-    // Deixe false quando estiver usando com dados reais.
-    'permitir_restaurar_exemplo' => false,
 
     // true SÓ se o servidor ficar atrás de proxy/Cloudflare: o bloqueio de senha
     // errada passa a usar o IP real de quem acessa (senão todos teriam o mesmo IP).

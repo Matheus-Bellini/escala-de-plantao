@@ -105,7 +105,7 @@ class Aplicacao
     {
         if ($this->db === null) {
             $this->db = StorageFactory::criar($this->config['armazenamento']);
-            $instalador = new Instalador($this->db, $this->config['instalacao'], $this->config['app']['fuso']);
+            $instalador = new Instalador($this->db, $this->config['instalacao']);
             $instalador->garantir();
         }
         return $this->db;

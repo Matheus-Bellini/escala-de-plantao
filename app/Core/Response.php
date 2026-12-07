@@ -35,11 +35,6 @@ class Response
         return new self($html, $status, array('Content-Type' => 'text/html; charset=utf-8'));
     }
 
-    public static function redirecionar($url, $status = 302)
-    {
-        return new self('', $status, array('Location' => $url));
-    }
-
     public function status()
     {
         return $this->status;

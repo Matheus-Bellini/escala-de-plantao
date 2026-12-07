@@ -72,7 +72,7 @@ class Component extends DCLogic {
     repPeriod: '7d', repMember: 'all', teamQuery: '',
     me: { name: '', email: '', phone: '', role: '', dept: '', ramal: '' },
     prefs: { email: true, push: true, friday: true, remind: true, weekly: false }, twofa: false, toast: '',
-    booting: true, landing: false, usuario: null, userMenu: false, checklistItens: [], ckNovo: '', podeRestaurar: false, pwdModal: { open: false },
+    booting: true, landing: false, usuario: null, userMenu: false, checklistItens: [], ckNovo: '', pwdModal: { open: false },
   };
   componentDidMount() {
     this.onResize = () => this.setState({ w: window.innerWidth });
@@ -83,37 +83,12 @@ class Component extends DCLogic {
     this.iniciarBackend();
     this.onKeyG = e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); this.gsEl && this.gsEl.focus(); } if (e.key === 'Escape' && this.state.userMenu) this.setState({ userMenu: false }); if (e.key === 'Escape' && this.state.confirm) this.setState({ confirm: null }); };
     window.addEventListener('keydown', this.onKeyG);
-    this.onMove = e => { this.mouse = { x: e.clientX, y: e.clientY }; };
-    window.addEventListener('mousemove', this.onMove);
-    const N = Math.min(70, Math.round(window.innerWidth * window.innerHeight / 22000));
-    this.pts = Array.from({ length: N }, () => ({ x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight, vx: (Math.random() - 0.5) * 0.25, vy: (Math.random() - 0.5) * 0.25, r: Math.random() * 1.4 + 0.6 }));
-    const loop = () => {
-      this.praf = requestAnimationFrame(loop);
-      const c = this.cv; if (!c || document.hidden) return;
-      const W = window.innerWidth, H = window.innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
-      if (c.width !== W * dpr || c.height !== H * dpr) { c.width = W * dpr; c.height = H * dpr; }
-      const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
-      const rgb = getComputedStyle(document.documentElement).getPropertyValue('--pc').trim() || '150,170,255';
-      const moving = this.motion(), m = this.mouse, P = this.pts;
-      for (const p of P) {
-        if (moving) { p.x += p.vx; p.y += p.vy; if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20; if (p.y < -20) p.y = H + 20; if (p.y > H + 20) p.y = -20; }
-        if (m) { const dx = p.x - m.x, dy = p.y - m.y, d = Math.hypot(dx, dy); if (d < 140 && d > 0) { p.x += dx / d * 0.6; p.y += dy / d * 0.6; } }
-      }
-      for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
-        const a = P[i], b = P[j], d = Math.hypot(a.x - b.x, a.y - b.y);
-        if (d < 150) { g.strokeStyle = `rgba(${rgb},${(1 - d / 150) * 0.32})`; g.lineWidth = 1; g.beginPath(); g.moveTo(a.x, a.y); g.lineTo(b.x, b.y); g.stroke(); }
-      }
-      if (m) for (const p of P) { const d = Math.hypot(p.x - m.x, p.y - m.y); if (d < 200) { g.strokeStyle = `rgba(${rgb},${(1 - d / 200) * 0.35})`; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(m.x, m.y); g.stroke(); } }
-      for (const p of P) { g.fillStyle = `rgba(${rgb},0.9)`; g.beginPath(); g.arc(p.x, p.y, p.r, 0, Math.PI * 2); g.fill(); }
-    };
-    loop();
   }
   componentDidUpdate() {
     this.aposAtualizar();
   }
-  bgRef = el => { this.cv = el; };
   gsRef = el => { this.gsEl = el; };
-  componentWillUnmount() { window.removeEventListener('keydown', this.onKeyG); cancelAnimationFrame(this.praf); window.removeEventListener('mousemove', this.onMove); window.removeEventListener('resize', this.onResize); clearInterval(this.timer); cancelAnimationFrame(this.raf); clearTimeout(this.tt); clearInterval(this.poll); window.removeEventListener('popstate', this.onPop); window.removeEventListener('beforeunload', this.onSair); document.removeEventListener('visibilitychange', this.onVis); }
+  componentWillUnmount() { window.removeEventListener('keydown', this.onKeyG); window.removeEventListener('resize', this.onResize); clearInterval(this.timer); cancelAnimationFrame(this.raf); clearTimeout(this.tt); clearInterval(this.poll); window.removeEventListener('popstate', this.onPop); window.removeEventListener('beforeunload', this.onSair); document.removeEventListener('visibilitychange', this.onVis); }
   motion() { return this.props.motion ?? true; }
   startAnim() {
     cancelAnimationFrame(this.raf);
@@ -210,14 +185,14 @@ class Component extends DCLogic {
     const urlPg = this._destino && this._destino !== 'login' ? this._destino : this.paginaDaUrl();
     this._destino = null;
     const page = urlPg && urlPg !== 'login' ? urlPg : (role === 'admin' ? 'dashboard' : 'inicio');
-    this.aplicarEstado(r, { loggedIn: true, booting: false, role, plantId: u.membroId, usuario: u, podeRestaurar: !!(r.config && r.config.podeRestaurar), page }, true);
+    this.aplicarEstado(r, { loggedIn: true, booting: false, role, plantId: u.membroId, usuario: u, page }, true);
     if (u.deveTrocarSenha) this.abrirSenha(true);
     this.startAnim();
   }
 
   carregarPublico(silencioso, pagina) {
     return window.EscalaAPI.req('GET', '/api/publico').then(r => {
-      const extra = silencioso ? {} : { loggedIn: true, booting: false, role: 'colaborador', page: pagina || 'consulta', usuario: null, podeRestaurar: false };
+      const extra = silencioso ? {} : { loggedIn: true, booting: false, role: 'colaborador', page: pagina || 'consulta', usuario: null };
       this.aplicarEstado(r, extra, false);
       if (!silencioso) this.startAnim();
     }).catch(e => { if (!silencioso) { this.setState({ booting: false, loggedIn: false }); this.showToast(e.message); } });
@@ -233,7 +208,7 @@ class Component extends DCLogic {
     const marca = this.sync.ultimaMudanca;
     window.EscalaAPI.req('GET', '/api/estado').then(r => {
       if (!this.sync.ativo() || !this.sync.ocioso() || this.sync.ultimaMudanca !== marca) return; // usuário mexeu enquanto buscava
-      this.aplicarEstado(r, { usuario: r.usuario, podeRestaurar: !!(r.config && r.config.podeRestaurar) }, true);
+      this.aplicarEstado(r, { usuario: r.usuario }, true);
     }).catch(e => { if (e.status === 401) this.sessaoExpirada(); });
   }
 
@@ -395,7 +370,6 @@ class Component extends DCLogic {
       : [['inicio', 'Meu Plantão', 'home_health'], ['escala', 'Minha Escala', 'calendar_month'], ['ferias', 'Minhas Férias', 'beach_access'], ['registros', 'Registros', 'assignment']];
     const page = (NAV.some(n => n[0] === page0) || (page0 === 'perfil' && !isColab)) ? page0 : NAV[0][0];
     this._pagina = page;
-    const roles = []; // o perfil vem da conta logada
     const openCount = S.records.filter(r => r.status !== 'Resolvido' && r.status !== 'Registrado').length;
     const collapsed = S.collapsed && !isMobile;
     const pendN = S.requests.filter(r => r.status === 'pending').length;
@@ -534,7 +508,6 @@ class Component extends DCLogic {
       this.showToast(ok ? 'Solicitação aprovada. A escala foi atualizada.' : 'Solicitação recusada');
     };
     const reqView = rq => { const by = members.find(m => m.id === rq.byId) || ph, wi = members.find(m => m.id === rq.withId); const st = { pending: ['Pendente', 70], approved: ['Aprovada', 160], rejected: ['Recusada', 25] }[rq.status] || ['—', 230]; return { by, icon: rq.kind === 'swap' ? 'swap_horiz' : 'beach_access', title: rq.kind === 'swap' ? `Troca: sem. ${isoWeek(rq.weekA)} ↔ sem. ${isoWeek(rq.weekB)}${wi ? ' com ' + wi.first : ''}` : `Férias: ${dm(fromAbs(rq.start))} – ${dm(fromAbs(rq.end))}`, sub: `${by.first} · ${fmtAgo(rq.at)}${rq.note ? ' · ' + rq.note : ''}`, stLabel: st[0], st: tone(st[1]), pending: rq.status === 'pending', approve: () => askConfirm('Aprovar solicitação?', rq.kind === 'swap' ? `A troca entre ${by.first} e ${wi ? wi.first : 'o colega'} será aplicada na escala.` : `As férias de ${by.first} serão registradas e a cobertura ajustada.`, () => decide(rq, true), 'Aprovar', 'ok'), reject: () => askConfirm('Recusar solicitação?', `${by.first} será avisado de que o pedido foi recusado.`, () => decide(rq, false), 'Recusar') }; };
-    const reqAdmin = S.requests.filter(r => r.status === 'pending').map(reqView);
     const reqMine = S.requests.filter(r => r.byId === myId0).slice(0, 5).map(reqView);
     const RF = S.reqFilter || 'pending';
     const cnt = st => S.requests.filter(r => st === 'all' || r.status === st).length;
@@ -682,10 +655,9 @@ class Component extends DCLogic {
     const sw = on => ({ track: on ? 'linear-gradient(135deg, oklch(0.6 0.15 158), oklch(0.52 0.12 172))' : 'rgba(var(--fg),0.12)', x: on ? '21px' : '3px' });
     const PREFS = [['email', 'Notificações por e-mail', 'Mudanças na escala, trocas e férias'], ['push', 'Notificações no navegador', 'Alertas em tempo real enquanto o portal está aberto'], ['friday', 'Lembrete de entrega na sexta', 'Avisar 6 horas antes da troca das 17:30'], ['remind', 'Lembrete de início', 'Avisar 24 horas antes da sua semana começar'], ['weekly', 'Resumo semanal', 'Receber o resumo da semana toda sexta após a troca']];
     const prefs = PREFS.map(([k, l, d]) => ({ l, d, ...sw(S.prefs[k]), onClick: () => { const on = !S.prefs[k]; this.setState(s => ({ prefs: { ...s.prefs, [k]: on } })); this.showToast(`${l} ${on ? 'ativado' : 'desativado'}`); } }));
-    const security = []; // autenticação em dois fatores ainda não implementada no servidor
 
     return {
-      ambientGlow: this.props.ambientGlow ?? true, bgRef: this.bgRef,
+      ambientGlow: this.props.ambientGlow ?? true,
       isMobile, isDesktop, overlayOpen: isMobile && S.menuOpen,
       ...(S.w < 600 ? { calGap: '3px', calHeadPad: '0 6px', calWdSize: '10px', calWkPad: '8px 6px', calCellH: '40px', calCellR: '8px', calCellPad: '3px', calNumJust: 'center', calNumSize: '12px', calLblSize: '0px', calChk: '13px' } : { calGap: '6px', calHeadPad: '0 10px', calWdSize: '12px', calWkPad: '10px', calCellH: '54px', calCellR: '10px', calCellPad: '6px', calNumJust: 'space-between', calNumSize: '13px', calLblSize: '10px', calChk: '18px' }),
       sidebarTransform: isMobile && !S.menuOpen ? 'translateX(-105%)' : 'translateX(0)',
@@ -708,13 +680,11 @@ class Component extends DCLogic {
             .catch(e => setL({ loading: false, error: e.message || 'Não foi possível entrar.' }));
         };
         return {
-          showLanding: !loggedIn && !S.booting && !!S.landing, showLogin: !loggedIn && !S.booting && !S.landing, showApp: loggedIn, loginCols: S.w < 980 ? '1fr' : 'minmax(0,1.05fr) minmax(0,1fr)', isWideLogin: S.w >= 980, isNarrowLogin: S.w < 980, loginPad: isMobile ? '64px 20px 32px' : '48px 56px', loginOuterPad: isMobile ? '12px' : '24px',
+          showLanding: !loggedIn && !S.booting && !!S.landing, showLogin: !loggedIn && !S.booting && !S.landing, showApp: loggedIn, isNarrowLogin: S.w < 980, loginOuterPad: isMobile ? '12px' : '24px',
           login: { ...L, error: L.error || false, bd: L.error ? 'oklch(0.65 0.17 25 / 0.6)' : 'rgba(var(--fg),0.1)', pwdType: L.show ? 'text' : 'password', eye: L.show ? 'visibility_off' : 'visibility', btn: L.loading ? 'Entrando…' : 'Entrar', ckBg: L.remember ? 'oklch(0.62 0.17 158)' : 'transparent', ckBd: L.remember ? 'oklch(0.62 0.17 158)' : 'rgba(var(--fg),0.25)', ckOp: L.remember ? 1 : 0 },
           onLoginEmail: e => setL({ email: e.target.value, error: '' }), onLoginPwd: e => setL({ pwd: e.target.value, error: '' }),
           togglePwd: () => setL({ show: !L.show }), toggleRemember: () => setL({ remember: !L.remember }),
-          forgotPwd: () => this.showToast('Peça à coordenação para gerar uma senha nova para você'),
           doLogin: e => { e.preventDefault(); if (!L.loading) attempt(L.email, L.pwd); },
-          demoLogins: [],
           publicView: () => this.carregarPublico(false, 'escala'),
           goLogin: () => { if (this.paginaDaUrl() !== 'login') history.pushState(null, '', window.EscalaAPI.url('login')); this.setState({ landing: false }); },
           goLanding: () => { if (this.paginaDaUrl()) history.pushState(null, '', window.EscalaAPI.url('')); this.setState({ landing: true }); },
@@ -761,7 +731,7 @@ class Component extends DCLogic {
           onKey: ev => { if (ev.key === 'ArrowDown') { ev.preventDefault(); this.setState({ gsIdx: Math.min(idx + 1, flat.length - 1) }); } else if (ev.key === 'ArrowUp') { ev.preventDefault(); this.setState({ gsIdx: Math.max(idx - 1, 0) }); } else if (ev.key === 'Enter' && flat[idx]) { flat[idx].act(); ev.target.blur(); } else if (ev.key === 'Escape') { this.setState({ gsQ: '' }); ev.target.blur(); } },
         };
       })(),
-      roles, isInicio: page === 'inicio', isConsulta: page === 'consulta', isColab, canSwap: role === 'plantonista', consultaPad: isMobile ? '22px' : '34px',
+      isInicio: page === 'inicio', isConsulta: page === 'consulta', isColab, canSwap: role === 'plantonista', consultaPad: isMobile ? '22px' : '34px',
       callSel: () => openLink(telHref(sel.m.phone)), openTicket: () => this.showToast('Abrindo o portal de chamados…'),
       whenCall: [
         { icon: 'cloud_off', c: 'oklch(0.8 0.14 25)', l: 'Sistemas fora do ar', d: 'ERP, e-mail, servidores ou aplicações críticas indisponíveis' },
@@ -773,22 +743,20 @@ class Component extends DCLogic {
       openMenu: () => this.setState({ menuOpen: true }), closeMenu: () => this.setState({ menuOpen: false }),
       notifOpen: S.notifOpen, toggleNotif: () => this.setState(s => ({ notifOpen: !s.notifOpen })),
       notifs, hasUnread: unread > 0, noNotifs: allN.length === 0, notifHead: unread ? `${unread} nova${unread > 1 ? 's' : ''}` : 'Tudo lido', markAllRead: () => this.setState(s => ({ notifs: s.notifs.map(n => audOk(n) ? { ...n, read: true } : n) })),
-      isSolic: page === 'solicitacoes', reqTabs, reqPage, reqPageEmpty: reqPage.length === 0, reqEmptyText, pendN, hasPendBanner: isAdmin && pendN > 0, pendBanner: `${pendN} solicitaç${pendN > 1 ? 'ões' : 'ão'} aguardando aprovação`, goSolic: () => this.go('solicitacoes'),
-      friReminder, reqAdmin, reqMine, hasReqAdmin: isAdmin && reqAdmin.length > 0, hasReqMine: role === 'plantonista' && reqMine.length > 0, isPlant: role === 'plantonista', openSwapReq, openVacReq, reqModal, submitReq, closeReq: () => setRQ({ open: false }),
+      isSolic: page === 'solicitacoes', reqTabs, reqPage, reqPageEmpty: reqPage.length === 0, reqEmptyText, hasPendBanner: isAdmin && pendN > 0, pendBanner: `${pendN} solicitaç${pendN > 1 ? 'ões' : 'ão'} aguardando aprovação`, goSolic: () => this.go('solicitacoes'),
+      friReminder, reqMine,  hasReqMine: role === 'plantonista' && reqMine.length > 0, isPlant: role === 'plantonista', openVacReq, reqModal, submitReq, closeReq: () => setRQ({ open: false }),
       onRqA: e => setRQ({ weekA: e.target.value }), onRqB: e => setRQ({ weekB: e.target.value }), onRqStart: e => setRQ({ start: e.target.value }), onRqEnd: e => setRQ({ end: e.target.value }), onRqNote: e => setRQ({ note: e.target.value }),
       confirm: S.confirm, confirmNo: () => this.setState({ confirm: null }), confirmBackdrop: e => { if (e.target === e.currentTarget) this.setState({ confirm: null }); }, confirmYes: () => { const f = this.confirmYes; this.confirmYes = null; this.setState({ confirm: null }); if (f) f(); },
       isPass, notPass: !isPass, passList, passEmpty: isPass && passList.length === 0, recWeek: S.recWeek, recWeekOpts, onRecWeek: e => this.setState({ recWeek: e.target.value }),
       printEscala: () => window.print(),
-      resetData: () => askConfirm('Restaurar dados de exemplo?', 'Tudo o que foi cadastrado no servidor (equipe, escala, registros, solicitações) será apagado e os dados de exemplo voltam. As contas de acesso continuam.', () => { this.aguardarSync().then(() => window.EscalaAPI.req('POST', '/api/restaurar-exemplo')).then(r => { this.entrarCom(r); this.showToast('Dados de exemplo restaurados'); }).catch(e => this.showToast(e.message)); }, 'Restaurar'),
-      canResetDemo: !!S.podeRestaurar,
-      goPerfil: () => isColab ? this.setState({ loggedIn: false, landing: false }) : this.go('perfil'), goRegistros: () => this.go('registros'), goEscala: () => this.go('escala'),
+      goRegistros: () => this.go('registros'), goEscala: () => this.go('escala'),
       cur: curV, nxt: nxtV, sob, kpis, chart, donut, donutTotal: Math.round(dSum * ae), activities, upcoming,
       dutyPhone: DUTY_PHONE, callOn: () => openLink(telHref(DUTY_PHONE)), msgOn: () => openLink(waHref(DUTY_PHONE), true),
       cal, sel, queue, vacList, vacEmpty: vacList.length === 0, canEdit,
       applyOpts: [['one', 'Só esta semana'], ['all', 'Esta e as próximas']].map(([k, l]) => ({ l, bg: S.applyMode === k ? 'rgba(var(--fg),0.1)' : 'transparent', color: S.applyMode === k ? 'var(--t1)' : 'var(--t3)', onClick: () => this.setState({ applyMode: k }) })),
       applyHint: allMode ? 'A troca muda o rodízio daqui em diante.' : 'Só esta semana muda. As outras continuam iguais.',
       canReset: S.rotations.length > 1 || Object.keys(S.overrides).length > 0, resetRot: () => askConfirm('Restaurar rodízio original?', 'Todas as trocas e mudanças de ordem feitas pela coordenação serão desfeitas.', () => { const b0 = segs[0] || ROT0, ids = b0.order.filter(id => members.some(m => m.id === id)); members.forEach(m => { if (!ids.includes(m.id)) ids.push(m.id); }); this.setState({ rotations: [{ from: -99999, anchor: b0.anchor, order: ids }], overrides: {} }); this.showToast('Rodízio original restaurado'); }, 'Restaurar'),
-      vacForm: VF, openVacForm: () => openVac(), closeVacForm: () => setVF({ open: false }), onVacMember: e => setVF({ memberId: e.target.value }), onVacStart: e => setVF({ start: e.target.value }), onVacEnd: e => setVF({ end: e.target.value }),
+      onVacMember: e => setVF({ memberId: e.target.value }), onVacStart: e => setVF({ start: e.target.value }), onVacEnd: e => setVF({ end: e.target.value }),
       saveVac: () => {
         if (!VF.start || !VF.end) { this.showToast('Informe início e fim das férias'); return; }
         const st = absOf(VF.start), en = absOf(VF.end);
@@ -895,7 +863,6 @@ class Component extends DCLogic {
         };
       })(),
       toggleUserMenu: () => isColab ? this.setState({ loggedIn: false, landing: false }) : this.setState(s => ({ userMenu: !s.userMenu })),
-      closeUserMenu: () => this.setState({ userMenu: false }),
       isConfig: page === 'configuracoes',
       cfgCk: (() => {
         const itens = S.checklistItens || [];
@@ -923,7 +890,7 @@ class Component extends DCLogic {
           })),
         };
       })(),
-      profileFields, prefs, security, saveProfile: () => this.aguardarSync().then(() => this.showToast('Alterações salvas')), changePwd: () => this.abrirSenha(false),
+      profileFields, prefs, saveProfile: () => this.aguardarSync().then(() => this.showToast('Alterações salvas')), changePwd: () => this.abrirSenha(false),
       pwdModal: (() => {
         const PM = S.pwdModal || { open: false };
         const setPM = p => this.setState(s => ({ pwdModal: { ...s.pwdModal, ...p, error: '' } }));

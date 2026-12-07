@@ -152,15 +152,6 @@ class PdoStorage implements StorageInterface
         return $resultado;
     }
 
-    public function limparTudo()
-    {
-        $pdo = $this->pdo;
-        $this->transacao(function () use ($pdo) {
-            $pdo->exec('DELETE FROM documentos');
-            $pdo->exec('DELETE FROM valores');
-        });
-    }
-
     private function iniciar()
     {
         if ($this->driver === 'sqlite') {

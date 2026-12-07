@@ -19,7 +19,6 @@ return function (Router $r) {
     // ---------- API: carga inicial ----------
     $r->get('/api/estado', 'EstadoController@estado', array('auth'));  // tudo que o usuário logado pode ver
     $r->get('/api/publico', 'EstadoController@publico');                // consulta "quem está de plantão" sem login
-    $r->post('/api/restaurar-exemplo', 'EstadoController@restaurar', array('admin'));
 
     // ---------- API: recursos (listar, criar, atualizar, remover) ----------
     $r->recurso('/api/membros', 'MembrosController', array('auth'));

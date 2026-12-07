@@ -34,9 +34,6 @@ interface StorageInterface
      */
     public function transacao($funcao);
 
-    /** Apaga tudo (usado ao restaurar os dados de exemplo). */
-    public function limparTudo();
-
     /** Nome do driver em uso: json, sqlite ou mysql. */
     public function driver();
 }

@@ -104,28 +104,7 @@ class JsonStorage implements StorageInterface
         return $resultado;
     }
 
-    public function limparTudo()
-    {
-        $self = $this;
-        $this->transacao(function () use ($self) {
-            foreach (glob($self->pasta() . '/*.json') as $arquivo) {
-                @unlink($arquivo);
-            }
-            $self->esvaziarCache();
-        });
-    }
-
     // ---- uso interno (públicos só porque closures do PHP 7.0 precisam) ----
-
-    public function pasta()
-    {
-        return $this->pasta;
-    }
-
-    public function esvaziarCache()
-    {
-        $this->cache = array();
-    }
 
     public function lerInterno($colecao)
     {
