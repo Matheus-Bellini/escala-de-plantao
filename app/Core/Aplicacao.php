@@ -148,7 +148,7 @@ class Aplicacao
     private static function detectarBase()
     {
         $script = isset($_SERVER['SCRIPT_NAME']) ? str_replace('\\', '/', $_SERVER['SCRIPT_NAME']) : '/index.php';
-        $dir = rtrim(dirname($script), '/');
+        $dir = rtrim(str_replace('\\', '/', dirname($script)), '/'); // no Windows, dirname('/x.php') devolve '\\'
         $uri = isset($_SERVER['REQUEST_URI']) ? (string) parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH) : '/';
         $uri = rawurldecode($uri);
         if ($dir !== '' && ($uri === $dir || strpos($uri, $dir . '/') === 0)) {

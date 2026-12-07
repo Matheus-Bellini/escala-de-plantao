@@ -29,11 +29,6 @@ class JsonStorage implements StorageInterface
         }
     }
 
-    public function driver()
-    {
-        return 'json';
-    }
-
     public function todos($colecao)
     {
         return array_values($this->ler($colecao));

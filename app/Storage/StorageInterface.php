@@ -3,7 +3,7 @@ namespace App\Storage;
 
 /**
  * Contrato de armazenamento. Os models só conversam com esta interface,
- * então trocar JSON por SQLite ou MySQL é só mudar o 'driver' no config.
+ * então dá para trocar JSON por um banco de dados escrevendo outra classe com estes métodos.
  *
  * Os dados são guardados como "documentos" (arrays) agrupados em coleções
  * (membros, registros, ferias...), cada um com um id único na coleção.
@@ -33,7 +33,4 @@ interface StorageInterface
      * enquanto ela roda. Use para ler-modificar-gravar sem perder alterações.
      */
     public function transacao($funcao);
-
-    /** Nome do driver em uso: json, sqlite ou mysql. */
-    public function driver();
 }

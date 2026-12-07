@@ -21,25 +21,13 @@ return array(
     ),
 
     'armazenamento' => array(
-        // auto   = SQLite se o PHP tiver a extensão pdo_sqlite; senão, arquivos JSON
-        // json   = um arquivo .json por tipo de dado em storage/dados
-        // sqlite = um único arquivo storage/dados/escala.sqlite
-        // mysql  = banco MySQL/MariaDB (preencha os dados abaixo)
-        'driver' => 'auto',
-
-        'json'   => array('pasta' => RAIZ . '/storage/dados'),
-        'sqlite' => array('arquivo' => RAIZ . '/storage/dados/escala.sqlite'),
-        'mysql'  => array(
-            'host'    => 'localhost',
-            'porta'   => 3306,
-            'banco'   => 'escala_plantao',
-            'usuario' => 'root',
-            'senha'   => '',
-        ),
+        // Um arquivo .json por tipo de dado (equipe, registros, férias...).
+        // Funciona em qualquer PHP, sem banco de dados.
+        'pasta' => RAIZ . '/storage/dados',
     ),
 
-    // Usado SÓ quando o sistema sobe sem banco (storage/dados vazio).
-    // Se você levar o banco do Laragon para o servidor, nada disto é usado.
+    // Usado SÓ quando o sistema sobe sem dados (storage/dados vazio).
+    // Se você levar a pasta storage/dados do Laragon para o servidor, nada disto é usado.
     'instalacao' => array(
         'admin' => array(
             'nome'  => 'Administrador',

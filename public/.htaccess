@@ -3,6 +3,9 @@ Options -MultiViews -Indexes
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
+    # web.config é a configuração do IIS (Windows); no Apache não deve ser baixado
+    RewriteRule (^|/)web\.config$ - [F,L]
+
     # Arquivos que existem (js, imagens...) são entregues direto
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d

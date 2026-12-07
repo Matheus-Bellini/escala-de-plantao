@@ -3,28 +3,29 @@
 Portal de escala de plantão da TI: rodízio semanal, férias, trocas, registros do plantão (chamados, ocorrências e anotações), passagem de plantão e relatórios.
 
 - **Backend:** PHP 7.0 a 7.3 (também roda no 8.x), MVC próprio, sem Composer e sem dependências.
-- **Dados:** SQLite, arquivos JSON ou MySQL. A troca é feita em uma linha do `config/config.php`.
+- **Dados:** arquivos JSON dentro de `storage/dados/`. Não precisa de banco de dados.
 - **Tela:** a mesma interface de antes, agora com login de verdade e URLs amigáveis (`/escala`, `/registros`, `/equipe`...).
 
 ## Estrutura
 
 ```
 escala-de-plantao/
-├── .htaccess              desvia tudo para public/ (hospedagem que aponta para a raiz)
+├── .htaccess / web.config desviam tudo para public/ (Apache / IIS)
 ├── public/                ÚNICA pasta acessível pelo navegador
 │   ├── index.php          front controller: toda requisição passa por aqui
-│   ├── .htaccess          URLs amigáveis
+│   ├── .htaccess, web.config  URLs amigáveis (Apache / IIS)
+│   ├── fotos/             fotos dos membros
 │   └── assets/js/
 │       ├── escala-api.js  ponte tela ↔ API (envia só o que mudou)
 │       └── support.js     runtime da interface (não editar)
 ├── config/
-│   ├── config.php         configurações (banco, fuso, conta inicial...)
+│   ├── config.php         configurações (fuso, suporte, conta inicial...)
 │   └── rotas.php          TODAS as rotas do sistema
 ├── app/
 │   ├── Core/              Router, Request, Response, View, Sessao, Auth, Aplicacao
 │   ├── Controllers/       um controller por recurso (Membros, Registros, Ferias...)
 │   ├── Models/            regras e validação de cada tipo de dado
-│   ├── Storage/           JsonStorage, PdoStorage (SQLite/MySQL) e a interface comum
+│   ├── Storage/           JsonStorage (arquivos .json) e a interface comum
 │   ├── Servicos/          Instalador (1ª execução) e MontadorEstado
 │   └── Views/
 │       ├── app/layout.php     página única (injeta configuração)
@@ -44,38 +45,18 @@ escala-de-plantao/
 
 ## Publicando no servidor (checklist de produção)
 
-1. **Leve o banco junto.** Envie a pasta inteira, incluindo `storage/dados/` (com o `escala.sqlite` do Laragon) e `public/fotos/`. Não precisa enviar `.git/`, `README.md` nem os arquivos de `storage/sessoes/` e `storage/logs/`.
-   - Se subir **sem** banco, o sistema cria só a conta `plantao@admin.com` com uma senha sorteada, gravada em `storage/logs/senha-inicial-admin.txt`. Entre, troque a senha e apague esse arquivo.
-2. **HTTPS obrigatório.** Com HTTPS o sistema já marca o cookie como seguro e manda o navegador usar só HTTPS.
-3. Se puder, aponte o domínio para `public/`. Se não puder, o `.htaccess` da raiz faz o desvio.
-4. **Teste se o servidor respeita o `.htaccess`:** abra `seusite/storage/dados/escala.sqlite` e `seusite/config/config.php`. Os dois têm que dar erro 404 ou 403.
-5. Dê permissão de escrita ao PHP em `storage/` (e subpastas) e em `public/fotos/`.
-6. Servidor atrás de proxy ou Cloudflare? Coloque `'proxy' => array('confiar' => true)` no `config/config.php`.
-7. Nos primeiros dias, olhe `storage/logs/erros.log`.
-8. **Backup:** copie `storage/dados/` e `public/fotos/` com frequência.
+O servidor de produção é **Windows (IIS)**, como o do UnimedEventos. O IIS ignora os `.htaccess`: quem faz as URLs amigáveis e protege as pastas são os arquivos `web.config` (raiz, `app/`, `bin/`, `config/`, `storage/`, `public/` e `public/fotos/`). Eles precisam do módulo **URL Rewrite** do IIS. No Apache (Laragon) valem os `.htaccess`.
+
+1. **Envie a pasta inteira**, incluindo `storage/dados/` (seus dados) e `public/fotos/`. Não precisa enviar `.git/`, `README.md` nem os arquivos de `storage/sessoes/` e `storage/logs/`.
+   - Se subir **sem** dados, o sistema cria só a conta `plantao@admin.com` com uma senha sorteada, gravada em `storage/logs/senha-inicial-admin.txt`. Entre, troque a senha e apague esse arquivo.
+2. **Permissão de gravação** para o site (IIS_IUSRS) em `storage/` e `public/fotos/`.
+3. **Teste a proteção:** `seusite/escala-de-plantao/storage/dados/usuarios.json` e `seusite/escala-de-plantao/config/config.php` têm que dar 404 ou 403.
+4. **HTTPS:** com HTTPS o sistema já marca o cookie como seguro e manda o navegador usar só HTTPS.
+5. Servidor atrás de proxy ou Cloudflare? Coloque `'proxy' => array('confiar' => true)` no `config/config.php`.
+6. Nos primeiros dias, olhe `storage/logs/erros.log`.
+7. **Backup:** copie `storage/dados/` e `public/fotos/` com frequência.
 
 O sistema não acessa nada fora do servidor: React e fontes estão em `public/assets/vendor/`.
-
-### Onde os dados ficam (`armazenamento.driver`)
-
-| driver | quando usar |
-|---|---|
-| `auto` (padrão) | usa SQLite se o PHP tiver `pdo_sqlite`; se não tiver, usa JSON |
-| `sqlite` | um arquivo `storage/dados/escala.sqlite`. Recomendado |
-| `json` | um arquivo `.json` por tipo de dado em `storage/dados/`, legível e com trava contra gravações simultâneas |
-| `mysql` | se a hospedagem oferecer MySQL; preencha `armazenamento.mysql` |
-
-**Backup:** basta copiar a pasta `storage/dados/`.
-
-> Se você mudar de driver depois de usar, os dados não migram sozinhos: o sistema começa vazio no driver novo.
-
-### Nginx (se o servidor não for Apache)
-
-```nginx
-root /caminho/escala-de-plantao/public;
-location / { try_files $uri /index.php?$query_string; }
-location ~ \.php$ { include fastcgi_params; fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name; fastcgi_pass unix:/run/php/php7.3-fpm.sock; }
-```
 
 ## Contas e permissões
 
