@@ -36,6 +36,9 @@ return function (Router $r) {
     $r->put('/api/escala/rodizio', 'EscalaController@rodizio', array('admin'));
     $r->put('/api/escala/trocas', 'EscalaController@trocas', array('admin'));
 
+    // ---------- API: configurações (só coordenação) ----------
+    $r->put('/api/config/checklist', 'ConfiguracaoController@checklist', array('admin'));
+
     // ---------- API: perfil do usuário logado ----------
     $r->put('/api/perfil', 'PerfilController@atualizar', array('auth'));
     $r->put('/api/perfil/senha', 'PerfilController@senha', array('auth'));

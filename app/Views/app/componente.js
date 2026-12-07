@@ -72,7 +72,7 @@ class Component extends DCLogic {
     repPeriod: '7d', repMember: 'all', teamQuery: '',
     me: { name: '', email: '', phone: '', role: '', dept: '', ramal: '' },
     prefs: { email: true, push: true, friday: true, remind: true, weekly: false }, twofa: false, toast: '',
-    booting: true, landing: false, usuario: null, podeRestaurar: false, pwdModal: { open: false },
+    booting: true, landing: false, usuario: null, userMenu: false, checklistItens: [], ckNovo: '', podeRestaurar: false, pwdModal: { open: false },
   };
   componentDidMount() {
     this.onResize = () => this.setState({ w: window.innerWidth });
@@ -81,7 +81,7 @@ class Component extends DCLogic {
     this.startAnim();
     try { if (localStorage.getItem('ep-side-collapsed') === '1') this.setState({ collapsed: true }); } catch (e) {}
     this.iniciarBackend();
-    this.onKeyG = e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); this.gsEl && this.gsEl.focus(); } if (e.key === 'Escape' && this.state.confirm) this.setState({ confirm: null }); };
+    this.onKeyG = e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); this.gsEl && this.gsEl.focus(); } if (e.key === 'Escape' && this.state.userMenu) this.setState({ userMenu: false }); if (e.key === 'Escape' && this.state.confirm) this.setState({ confirm: null }); };
     window.addEventListener('keydown', this.onKeyG);
     this.onMove = e => { this.mouse = { x: e.clientX, y: e.clientY }; };
     window.addEventListener('mousemove', this.onMove);
@@ -122,7 +122,7 @@ class Component extends DCLogic {
     const step = t => { const p = Math.min(1, (t - t0) / 1100); this.setState({ animT: p }); if (p < 1) this.raf = requestAnimationFrame(step); };
     this.setState({ animT: 0 }); this.raf = requestAnimationFrame(step);
   }
-  go(p) { if (this.paginaDaUrl() !== p) history.pushState(null, '', window.EscalaAPI.url(p)); this.setState({ page: p, menuOpen: false, notifOpen: false }); this.startAnim(); window.scrollTo({ top: 0 }); }
+  go(p) { if (this.paginaDaUrl() !== p) history.pushState(null, '', window.EscalaAPI.url(p)); this.setState({ page: p, menuOpen: false, notifOpen: false, userMenu: false }); this.startAnim(); window.scrollTo({ top: 0 }); }
   showToast(msg) { clearTimeout(this.tt); this.setState({ toast: msg }); this.tt = setTimeout(() => this.setState({ toast: '' }), 2600); }
 
   // ===================== Backend (PHP) =====================
@@ -149,6 +149,9 @@ class Component extends DCLogic {
     this.onVis = () => { if (!document.hidden) this.atualizarDoServidor(); };
     document.addEventListener('visibilitychange', this.onVis);
     this.poll = setInterval(() => this.atualizarDoServidor(), 30000);
+    // fecha o menu da conta ao clicar fora dele
+    this.onDocDown = e => { if (this.state.userMenu && !(e.target.closest && e.target.closest('[data-usermenu]'))) this.setState({ userMenu: false }); };
+    document.addEventListener('mousedown', this.onDocDown);
 
     API.req('GET', '/api/estado').then(r => this.entrarCom(r)).catch(e => {
       const pg = this.paginaDaUrl();
@@ -388,9 +391,9 @@ class Component extends DCLogic {
     const myId = S.plantId ?? cur.m.id;
     const myM = members.find(m => m.id === myId) || cur.m;
     const me = isColab ? { name: 'Visitante', ini: 'VI', color: 'oklch(0.84 0.1 140)', color2: 'oklch(0.66 0.15 175)', label: 'Consulta pública · Entrar' } : isAdmin ? { ...S.me, ini: initials(S.me.name), color: 'oklch(0.85 0.09 30)', color2: 'oklch(0.7 0.14 40)', label: 'Coordenação · Admin' } : { ...myM, dept: 'Operações de TI', label: `Plantonista · ${myM.level}` };
-    const NAV = isColab ? [['consulta', 'Quem está de plantão', 'support_agent'], ['escala', 'Escala', 'calendar_month']] : isAdmin ? [['dashboard', 'Dashboard', 'space_dashboard'], ['escala', 'Escala de Plantão', 'calendar_month'], ['ferias', 'Férias', 'beach_access'], ['solicitacoes', 'Solicitações', 'inbox'], ['registros', 'Registros', 'assignment'], ['relatorios', 'Relatórios', 'monitoring'], ['equipe', 'Equipe', 'groups'], ['perfil', 'Meu Perfil', 'account_circle']]
-      : [['inicio', 'Meu Plantão', 'home_health'], ['escala', 'Minha Escala', 'calendar_month'], ['ferias', 'Minhas Férias', 'beach_access'], ['registros', 'Registros', 'assignment'], ['perfil', 'Meu Perfil', 'account_circle']];
-    const page = NAV.some(n => n[0] === page0) ? page0 : NAV[0][0];
+    const NAV = isColab ? [['consulta', 'Quem está de plantão', 'support_agent'], ['escala', 'Escala', 'calendar_month']] : isAdmin ? [['dashboard', 'Dashboard', 'space_dashboard'], ['escala', 'Escala de Plantão', 'calendar_month'], ['ferias', 'Férias', 'beach_access'], ['solicitacoes', 'Solicitações', 'inbox'], ['registros', 'Registros', 'assignment'], ['relatorios', 'Relatórios', 'monitoring'], ['equipe', 'Equipe', 'groups'], ['configuracoes', 'Configurações', 'tune']]
+      : [['inicio', 'Meu Plantão', 'home_health'], ['escala', 'Minha Escala', 'calendar_month'], ['ferias', 'Minhas Férias', 'beach_access'], ['registros', 'Registros', 'assignment']];
+    const page = (NAV.some(n => n[0] === page0) || (page0 === 'perfil' && !isColab)) ? page0 : NAV[0][0];
     this._pagina = page;
     const roles = []; // o perfil vem da conta logada
     const openCount = S.records.filter(r => r.status !== 'Resolvido' && r.status !== 'Registrado').length;
@@ -403,8 +406,8 @@ class Component extends DCLogic {
 
     const hour = now.getHours();
     const greet = hour < 12 ? 'Bom dia' : hour < 18 ? 'Boa tarde' : 'Boa noite';
-    const TITLES = { consulta: `${greet}, ${me.name.split(' ')[0]}`, inicio: `${greet}, ${me.name.split(' ')[0]}`, dashboard: `${greet}, ${me.name.split(' ')[0]}`, escala: isAdmin ? 'Escala de Plantão' : isColab ? 'Escala' : 'Minha Escala', registros: 'Registros do Plantão', solicitacoes: 'Solicitações', relatorios: 'Relatórios', equipe: 'Equipe', perfil: 'Meu Perfil', ferias: isAdmin ? 'Férias' : 'Minhas Férias' };
-    const CRUMB = { consulta: 'Quem acionar em caso de problemas de TI', inicio: 'Seu turno em tempo real', dashboard: 'Visão geral do plantão em tempo real', escala: 'Rodízio semanal e férias', registros: 'Chamados, ocorrências e anotações', solicitacoes: 'Pedidos de troca e férias da equipe', relatorios: 'Indicadores por período e colaborador', equipe: 'Cadastro e gestão de colaboradores', perfil: 'Informações e configurações da conta', ferias: isAdmin ? 'Quem sai, quando e quem cobre o plantão' : 'Seus períodos e pedidos de férias' };
+    const TITLES = { consulta: `${greet}, ${me.name.split(' ')[0]}`, inicio: `${greet}, ${me.name.split(' ')[0]}`, dashboard: `${greet}, ${me.name.split(' ')[0]}`, escala: isAdmin ? 'Escala de Plantão' : isColab ? 'Escala' : 'Minha Escala', registros: 'Registros do Plantão', solicitacoes: 'Solicitações', relatorios: 'Relatórios', equipe: 'Equipe', perfil: 'Meu Perfil', configuracoes: 'Configurações', ferias: isAdmin ? 'Férias' : 'Minhas Férias' };
+    const CRUMB = { consulta: 'Quem acionar em caso de problemas de TI', inicio: 'Seu turno em tempo real', dashboard: 'Visão geral do plantão em tempo real', escala: 'Rodízio semanal e férias', registros: 'Chamados, ocorrências e anotações', solicitacoes: 'Pedidos de troca e férias da equipe', relatorios: 'Indicadores por período e colaborador', equipe: 'Cadastro e gestão de colaboradores', perfil: 'Informações e configurações da conta', configuracoes: 'Ajustes do sistema para toda a equipe', ferias: isAdmin ? 'Quem sai, quando e quem cobre o plantão' : 'Seus períodos e pedidos de férias' };
     const clock = `${WDS[now.getDay()]}, ${p2(now.getDate())} ${MON[now.getMonth()]} · ${hm(now)}`;
 
     // dashboard
@@ -587,10 +590,12 @@ class Component extends DCLogic {
     const fmtLeft = ms => { const m = Math.max(0, Math.floor(ms / 60000)), d = Math.floor(m / 1440); return (d ? d + 'd ' : '') + `${Math.floor(m % 1440 / 60)}h ${p2(m % 60)}min`; };
     if (onDuty) duty = { pill: pill(160, 'Em plantão'), title: 'Você está de plantão', sub: `Até ${WDS[cur.e.getDay()].toLowerCase()} ${dm(cur.e)} às 17:30. Depois passa para ${nxt.m.name}.`, bigLabel: 'Tempo até a troca', big: fmtLeft(cur.e - now), btnLabel: '', btnIcon: '', showBar: true, noBtn: true };
     else { const n0 = myUpcoming[0]; duty = { pill: pill(230, 'Fora de turno'), title: n0 ? 'Próximo plantão' : 'Sem plantões previstos', sub: n0 ? `${n0.when} · ${n0.time}` : 'Nenhuma semana prevista', bigLabel: 'Começa em', big: n0 ? fmtDur(n0.s - now) : '—', btnLabel: 'Ver minha escala', btnIcon: 'calendar_month', showBar: false, hasBtn: true, onBtn: () => this.go('escala') }; }
-    const CHECK = ['Receber o celular do plantão carregado', 'Ler a passagem da semana anterior', 'Verificar painel de monitoramento', 'Conferir status dos backups noturnos', 'Revisar chamados pendentes', 'Testar VPN e links das filiais'];
-    const checklist = CHECK.map((l, i) => { const on = !!S.checklist[i]; return { l, icon: on ? 'check_circle' : 'radio_button_unchecked', fill: on ? 1 : 0, c: on ? 'oklch(var(--tl) 0.14 160)' : 'var(--t4)', txt: on ? 'var(--t3)' : 'var(--t1)', deco: on ? 'line-through' : 'none', onClick: () => this.setState(s => ({ checklist: { ...s.checklist, [i]: !s.checklist[i] } })) }; });
-    const ckDone = CHECK.filter((_, i) => S.checklist[i]).length;
-    const ck = { done: ckDone, total: CHECK.length, w: (ckDone / CHECK.length * 100) + '%' };
+    // itens configurados pela coordenação; as marcações valem só para a semana de plantão atual
+    const CHECK = (S.checklistItens || []).filter(it => (it.text || '').trim());
+    const ckKey = it => `${curW}:${it.id}`;
+    const checklist = CHECK.map(it => { const i = ckKey(it), l = it.text; const on = !!S.checklist[i]; return { l, icon: on ? 'check_circle' : 'radio_button_unchecked', fill: on ? 1 : 0, c: on ? 'oklch(var(--tl) 0.14 160)' : 'var(--t4)', txt: on ? 'var(--t3)' : 'var(--t1)', deco: on ? 'line-through' : 'none', onClick: () => this.setState(s => ({ checklist: { ...s.checklist, [i]: !s.checklist[i] } })) }; });
+    const ckDone = CHECK.filter(it => S.checklist[ckKey(it)]).length;
+    const ck = { done: ckDone, total: CHECK.length, w: (CHECK.length ? ckDone / CHECK.length * 100 : 0) + '%', vazio: CHECK.length === 0 };
     const quick = [['Chamado', 'Abrir chamado', 'Solicitação ou incidente'], ['Ocorrência', 'Registrar ocorrência', 'Falhas, quedas e alertas'], ['Anotação', 'Nova anotação', 'Observações do turno']].map(([type, l, d], i) => ({ l, d, icon: TYPE[type].icon, ...tone(TYPE[type].hue), delay: (0.1 + i * 0.05) + 's', onClick: () => setRM({ open: true, editId: null, type, title: '', desc: '', prio: 'Média', status: '', at: toLocalDT(new Date()) }) }));
     const prevHand = S.handovers.filter(x => x.week === curW - 1).sort((a, b) => a.at - b.at).pop();
     const prevP = prevHand ? (members.find(m => m.id === prevHand.fromId) || ph) : assign(curW - 1).m;
@@ -875,6 +880,49 @@ class Component extends DCLogic {
         };
       })(),
       goFerias: () => { openVac(); this.go('ferias'); },
+      userMenu: (() => {
+        const u = S.usuario || {};
+        const itens = [
+          { icon: 'account_circle', l: 'Meu perfil', onClick: () => this.go('perfil') },
+          { icon: 'lock_reset', l: 'Alterar senha', onClick: () => { this.setState({ userMenu: false }); this.abrirSenha(false); } },
+          ...(isAdmin ? [{ icon: 'tune', l: 'Configurações', onClick: () => this.go('configuracoes') }] : []),
+          { icon: S.theme === 'light' ? 'dark_mode' : 'light_mode', l: S.theme === 'light' ? 'Tema escuro' : 'Tema claro', onClick: () => this.setState(s => ({ theme: s.theme === 'light' ? 'dark' : 'light' })) },
+        ].map(it => ({ ...it, c: 'var(--t1)', ic: 'var(--t2)', hover: 'background:rgba(var(--fg),0.06)' }));
+        return {
+          open: !!S.userMenu && !isColab, nome: me.name, sub: u.usuario ? `${u.usuario}` : (u.email || ''), perfil: me.label,
+          itens, sair: () => { this.setState({ userMenu: false }); askConfirm('Sair da conta?', 'Você volta para a tela inicial.', () => { this.sair(); }, 'Sair', 'ok'); },
+          pos: collapsed ? 'left:88px;bottom:16px;width:250px' : 'left:16px;bottom:84px;width:232px', chevron: S.userMenu ? 'expand_more' : 'unfold_more',
+        };
+      })(),
+      toggleUserMenu: () => isColab ? this.setState({ loggedIn: false, landing: false }) : this.setState(s => ({ userMenu: !s.userMenu })),
+      closeUserMenu: () => this.setState({ userMenu: false }),
+      isConfig: page === 'configuracoes',
+      cfgCk: (() => {
+        const itens = S.checklistItens || [];
+        const setItens = fn => this.setState(s => ({ checklistItens: fn((s.checklistItens || []).slice()) }));
+        const novo = S.ckNovo || '';
+        const adicionar = () => {
+          const t = (this.state.ckNovo || '').trim();
+          if (!t) return;
+          if (itens.length >= 30) { this.showToast('O checklist pode ter no máximo 30 itens'); return; }
+          setItens(l => [...l, { id: 'c' + Date.now().toString(36), text: t }]);
+          this.setState({ ckNovo: '' });
+        };
+        return {
+          vazio: itens.length === 0, total: `${itens.length} ${itens.length === 1 ? 'item' : 'itens'}`, novo,
+          onNovo: e => this.setState({ ckNovo: e.target.value }),
+          onNovoKey: e => { if (e.key === 'Enter') { e.preventDefault(); adicionar(); } },
+          adicionar,
+          itens: itens.map((it, i) => ({
+            n: i + 1, text: it.text,
+            onText: e => { const v = e.target.value; setItens(l => l.map(x => x.id === it.id ? { ...x, text: v } : x)); },
+            up: () => i > 0 && setItens(l => { [l[i - 1], l[i]] = [l[i], l[i - 1]]; return l; }),
+            down: () => i < itens.length - 1 && setItens(l => { [l[i + 1], l[i]] = [l[i], l[i + 1]]; return l; }),
+            upOp: i > 0 ? 1 : 0.3, downOp: i < itens.length - 1 ? 1 : 0.3,
+            remove: () => askConfirm('Remover este item do checklist?', `“${it.text || 'Item sem texto'}” deixa de aparecer para os plantonistas.`, () => setItens(l => l.filter(x => x.id !== it.id)), 'Remover'),
+          })),
+        };
+      })(),
       profileFields, prefs, security, saveProfile: () => this.aguardarSync().then(() => this.showToast('Alterações salvas')), changePwd: () => this.abrirSenha(false),
       pwdModal: (() => {
         const PM = S.pwdModal || { open: false };

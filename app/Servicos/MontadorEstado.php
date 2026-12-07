@@ -1,6 +1,7 @@
 <?php
 namespace App\Servicos;
 
+use App\Models\Configuracao;
 use App\Models\Escala;
 use App\Models\Ferias;
 use App\Models\Membro;
@@ -41,6 +42,7 @@ class MontadorEstado
                 'handovers' => (new Passagem($this->db))->todos(),
                 'requests'  => (new Solicitacao($this->db))->todos(),
                 'notifs'    => (new Notificacao($this->db))->todos(),
+                'checklistItens' => (new Configuracao($this->db))->checklist(),
             ),
             'perfil' => array(
                 'me'             => (object) $this->perfilDaCoordenacao($usuario),

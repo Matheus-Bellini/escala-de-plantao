@@ -53,7 +53,7 @@
 
   // chave no estado da tela -> recurso da API
   var COLECOES = { members: 'membros', records: 'registros', vacations: 'ferias', handovers: 'passagens', requests: 'solicitacoes', notifs: 'notificacoes' };
-  var VALORES = { rotations: ['/api/escala/rodizio', 'rodizio'], overrides: ['/api/escala/trocas', 'trocas'] };
+  var VALORES = { rotations: ['/api/escala/rodizio', 'rodizio'], overrides: ['/api/escala/trocas', 'trocas'], checklistItens: ['/api/config/checklist', 'itens'] };
   var PERFIL = ['me', 'prefs', 'twofa', 'checklist', 'checkedIn', 'checkInAt', 'handoverText', 'handoverSentAt'];
   var CHAVES = Object.keys(COLECOES).concat(Object.keys(VALORES), PERFIL);
 

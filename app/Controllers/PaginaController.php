@@ -10,7 +10,7 @@ use App\Core\HttpException;
  */
 class PaginaController extends Controller
 {
-    const PAGINAS = array('login', 'consulta', 'inicio', 'dashboard', 'escala', 'solicitacoes', 'registros', 'relatorios', 'equipe', 'perfil', 'ferias');
+    const PAGINAS = array('login', 'consulta', 'inicio', 'dashboard', 'escala', 'solicitacoes', 'registros', 'relatorios', 'equipe', 'perfil', 'ferias', 'configuracoes');
 
     public function inicio()
     {
