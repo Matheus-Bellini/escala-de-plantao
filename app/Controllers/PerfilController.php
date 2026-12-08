@@ -3,13 +3,14 @@ namespace App\Controllers;
 
 use App\Core\Controller;
 use App\Core\HttpException;
+use App\Models\Configuracao;
 use App\Models\Usuario;
 
 /** Dados e preferências do usuário logado. */
 class PerfilController extends Controller
 {
     /** Estado pessoal do plantonista que fica salvo na conta. */
-    const ESTADO = array('checklist', 'checkedIn', 'checkInAt', 'handoverText', 'handoverSentAt');
+    const ESTADO = array('checklist', 'checklistMeu', 'checkedIn', 'checkInAt', 'handoverText', 'handoverSentAt');
 
     /** PUT /api/perfil {me?, prefs?, twofa?, checklist?, ...} — só as chaves enviadas mudam. */
     public function atualizar()
@@ -107,6 +108,8 @@ class PerfilController extends Controller
         switch ($chave) {
             case 'checklist':
                 return is_array($valor) ? array_map('boolval', $valor) : array();
+            case 'checklistMeu': // itens do checklist que só esta pessoa usa
+                return Configuracao::limparItens($valor);
             case 'checkedIn':
                 return (bool) $valor;
             case 'handoverText':

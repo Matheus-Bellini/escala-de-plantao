@@ -5,3 +5,12 @@
 !/storage/dados/.gitkeep
 !/storage/sessoes/.gitkeep
 !/storage/logs/.gitkeep
+
+# Arquivos enviados pela equipe (anexos e fotos) também ficam só no servidor
+/storage/anexos/
+/public/fotos/membro-*
+# Lixo de sistema e pastas de trabalho
+Thumbs.db
+desktop.ini
+.DS_Store
+/Claude outputs/

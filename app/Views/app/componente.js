@@ -72,7 +72,7 @@ class Component extends DCLogic {
     repPeriod: '7d', repMember: 'all', teamQuery: '',
     me: { name: '', email: '', phone: '', role: '', dept: '', ramal: '' },
     prefs: { email: true, push: true, friday: true, remind: true, weekly: false }, twofa: false, toast: '',
-    booting: true, landing: false, usuario: null, userMenu: false, checklistItens: [], ckNovo: '', pwdModal: { open: false },
+    booting: true, landing: false, usuario: null, userMenu: false, checklistItens: [], ckNovo: '', checklistMeu: [], ckMeuNovo: '', entries: [], lf: null, lfW: null, lfPessoa: '', lfEnviando: false, pwdModal: { open: false },
   };
   componentDidMount() {
     this.onResize = () => this.setState({ w: window.innerWidth });
@@ -298,6 +298,89 @@ class Component extends DCLogic {
       .then(() => this.showToast('Foto removida'))
       .catch(e => this.showToast(e.message));
   }
+
+  // ---- Lançamentos individuais (gravados direto na API; anexos vão um a um) ----
+
+  /** Lê um arquivo como data URL; prints grandes viram JPG menor para caber em 5 MB. */
+  lerAnexo(arquivo) {
+    const LIM = 5 * 1024 * 1024;
+    const ehImagem = /^image\/(png|jpeg|gif|webp)$/.test(arquivo.type);
+    if (!ehImagem && arquivo.type !== 'application/pdf') return Promise.reject(new Error(`“${arquivo.name}”: envie imagem (PNG, JPG, GIF, WEBP) ou PDF.`));
+    const comoDataUrl = blob => new Promise((ok, erro) => { const r = new FileReader(); r.onload = () => ok(r.result); r.onerror = () => erro(new Error(`Não foi possível ler “${arquivo.name}”.`)); r.readAsDataURL(blob); });
+    if (arquivo.size <= LIM) return comoDataUrl(arquivo);
+    if (!ehImagem || arquivo.type === 'image/gif') return Promise.reject(new Error(`“${arquivo.name}” passa de 5 MB.`));
+    return new Promise((ok, erro) => {
+      const url = URL.createObjectURL(arquivo), img = new Image();
+      img.onload = () => {
+        const esc = Math.min(1, 2400 / Math.max(img.naturalWidth, img.naturalHeight));
+        const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * esc); c.height = Math.round(img.naturalHeight * esc);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        ok(c.toDataURL('image/jpeg', 0.85));
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); erro(new Error(`Não foi possível abrir “${arquivo.name}”.`)); };
+      img.src = url;
+    });
+  }
+
+  enviarAnexos(lancId, arquivos) {
+    return arquivos.reduce((p, arq) => p
+      .then(() => this.lerAnexo(arq))
+      .then(dados => window.EscalaAPI.req('POST', `/api/lancamentos/${encodeURIComponent(lancId)}/anexos`, { nome: arq.name, arquivo: dados })), Promise.resolve());
+  }
+
+  salvarLanc() {
+    const F = this.state.lf || {};
+    const ehAdmin = this.state.role === 'admin';
+    if (ehAdmin && !F.membroId) { this.showToast('Escolha de quem é o lançamento'); return; }
+    if (!F.data) { this.showToast('Informe a data'); return; }
+    if (!(F.desc || '').trim()) { this.showToast('Descreva o que foi feito'); return; }
+    if (this.state.lfEnviando) return;
+    const corpo = { data: F.data, inicio: F.inicio || '', fim: F.fim || '', desc: F.desc.trim() };
+    if (ehAdmin) corpo.membroId = Number(F.membroId);
+    const pendentes = (F.arquivos || []).slice();
+    this.setState({ lfEnviando: true });
+    this.aguardarSync()
+      .then(() => F.editId != null
+        ? window.EscalaAPI.req('PUT', `/api/lancamentos/${encodeURIComponent(F.editId)}`, corpo)
+        : window.EscalaAPI.req('POST', '/api/lancamentos', corpo))
+      .then(r => this.enviarAnexos(r.item.id, pendentes))
+      .then(() => this.recarregar())
+      .then(() => {
+        this.showToast(F.editId != null ? 'Lançamento atualizado' : 'Lançamento salvo');
+        this.setState(s => ({ lf: { data: F.data, inicio: '', fim: '', desc: '', arquivos: [], editId: null, membroId: s.lf && s.lf.membroId } }));
+      })
+      .catch(e => { this.showToast(e.message); this.recarregar(); })
+      .then(() => this.setState({ lfEnviando: false }));
+  }
+
+  anexarLanc(lancId, evento) {
+    const arquivos = evento && evento.target && evento.target.files ? Array.from(evento.target.files) : [];
+    if (evento && evento.target) evento.target.value = '';
+    if (!arquivos.length) return;
+    this.setState({ lfEnviando: true });
+    this.enviarAnexos(lancId, arquivos)
+      .then(() => this.showToast(arquivos.length > 1 ? 'Anexos enviados' : 'Anexo enviado'))
+      .catch(e => this.showToast(e.message))
+      .then(() => this.recarregar())
+      .then(() => this.setState({ lfEnviando: false }));
+  }
+
+  removerAnexoLanc(lancId, anexoId) {
+    window.EscalaAPI.req('DELETE', `/api/lancamentos/${encodeURIComponent(lancId)}/anexos/${encodeURIComponent(anexoId)}`)
+      .then(() => this.recarregar())
+      .then(() => this.showToast('Anexo removido'))
+      .catch(e => this.showToast(e.message));
+  }
+
+  removerLanc(lancId) {
+    window.EscalaAPI.req('DELETE', `/api/lancamentos/${encodeURIComponent(lancId)}`)
+      .then(() => this.recarregar())
+      .then(() => {
+        this.showToast('Lançamento removido');
+        if (this.state.lf && this.state.lf.editId === lancId) this.setState(s => ({ lf: { ...s.lf, editId: null, desc: '', inicio: '', fim: '', arquivos: [] } }));
+      })
+      .catch(e => this.showToast(e.message));
+  }
   tilt = e => {
     const el = e.currentTarget, r = el.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
@@ -366,8 +449,8 @@ class Component extends DCLogic {
     const myId = S.plantId ?? cur.m.id;
     const myM = members.find(m => m.id === myId) || cur.m;
     const me = isColab ? { name: 'Visitante', ini: 'VI', color: 'oklch(0.84 0.1 140)', color2: 'oklch(0.66 0.15 175)', label: 'Consulta pública · Entrar' } : isAdmin ? { ...S.me, ini: initials(S.me.name), color: 'oklch(0.85 0.09 30)', color2: 'oklch(0.7 0.14 40)', label: 'Coordenação · Admin' } : { ...myM, dept: 'Operações de TI', label: `Plantonista · ${myM.level}` };
-    const NAV = isColab ? [['consulta', 'Quem está de plantão', 'support_agent'], ['escala', 'Escala', 'calendar_month']] : isAdmin ? [['dashboard', 'Dashboard', 'space_dashboard'], ['escala', 'Escala de Plantão', 'calendar_month'], ['ferias', 'Férias', 'beach_access'], ['solicitacoes', 'Solicitações', 'inbox'], ['registros', 'Registros', 'assignment'], ['relatorios', 'Relatórios', 'monitoring'], ['equipe', 'Equipe', 'groups'], ['configuracoes', 'Configurações', 'tune']]
-      : [['inicio', 'Meu Plantão', 'home_health'], ['escala', 'Minha Escala', 'calendar_month'], ['ferias', 'Minhas Férias', 'beach_access'], ['registros', 'Registros', 'assignment']];
+    const NAV = isColab ? [['consulta', 'Quem está de plantão', 'support_agent'], ['escala', 'Escala', 'calendar_month']] : isAdmin ? [['dashboard', 'Dashboard', 'space_dashboard'], ['escala', 'Escala de Plantão', 'calendar_month'], ['ferias', 'Férias', 'beach_access'], ['lancamentos', 'Lançamentos', 'edit_note'], ['solicitacoes', 'Solicitações', 'inbox'], ['registros', 'Registros', 'assignment'], ['relatorios', 'Relatórios', 'monitoring'], ['equipe', 'Equipe', 'groups'], ['configuracoes', 'Configurações', 'tune']]
+      : [['inicio', 'Meu Plantão', 'home_health'], ['escala', 'Minha Escala', 'calendar_month'], ['ferias', 'Minhas Férias', 'beach_access'], ['lancamentos', 'Meus Lançamentos', 'edit_note'], ['registros', 'Registros', 'assignment']];
     const page = (NAV.some(n => n[0] === page0) || (page0 === 'perfil' && !isColab)) ? page0 : NAV[0][0];
     this._pagina = page;
     const openCount = S.records.filter(r => r.status !== 'Resolvido' && r.status !== 'Registrado').length;
@@ -380,8 +463,8 @@ class Component extends DCLogic {
 
     const hour = now.getHours();
     const greet = hour < 12 ? 'Bom dia' : hour < 18 ? 'Boa tarde' : 'Boa noite';
-    const TITLES = { consulta: `${greet}, ${me.name.split(' ')[0]}`, inicio: `${greet}, ${me.name.split(' ')[0]}`, dashboard: `${greet}, ${me.name.split(' ')[0]}`, escala: isAdmin ? 'Escala de Plantão' : isColab ? 'Escala' : 'Minha Escala', registros: 'Registros do Plantão', solicitacoes: 'Solicitações', relatorios: 'Relatórios', equipe: 'Equipe', perfil: 'Meu Perfil', configuracoes: 'Configurações', ferias: isAdmin ? 'Férias' : 'Minhas Férias' };
-    const CRUMB = { consulta: 'Quem acionar em caso de problemas de TI', inicio: 'Seu turno em tempo real', dashboard: 'Visão geral do plantão em tempo real', escala: 'Rodízio semanal e férias', registros: 'Chamados, ocorrências e anotações', solicitacoes: 'Pedidos de troca e férias da equipe', relatorios: 'Indicadores por período e colaborador', equipe: 'Cadastro e gestão de colaboradores', perfil: 'Informações e configurações da conta', configuracoes: 'Ajustes do sistema para toda a equipe', ferias: isAdmin ? 'Quem sai, quando e quem cobre o plantão' : 'Seus períodos e pedidos de férias' };
+    const TITLES = { consulta: `${greet}, ${me.name.split(' ')[0]}`, inicio: `${greet}, ${me.name.split(' ')[0]}`, dashboard: `${greet}, ${me.name.split(' ')[0]}`, escala: isAdmin ? 'Escala de Plantão' : isColab ? 'Escala' : 'Minha Escala', registros: 'Registros do Plantão', solicitacoes: 'Solicitações', relatorios: 'Relatórios', equipe: 'Equipe', perfil: 'Meu Perfil', configuracoes: 'Configurações', lancamentos: isAdmin ? 'Lançamentos' : 'Meus Lançamentos', ferias: isAdmin ? 'Férias' : 'Minhas Férias' };
+    const CRUMB = { consulta: 'Quem acionar em caso de problemas de TI', inicio: 'Seu turno em tempo real', dashboard: 'Visão geral do plantão em tempo real', escala: 'Rodízio semanal e férias', registros: 'Chamados, ocorrências e anotações', solicitacoes: 'Pedidos de troca e férias da equipe', relatorios: 'Indicadores por período e colaborador', equipe: 'Cadastro e gestão de colaboradores', perfil: 'Informações e configurações da conta', configuracoes: 'Ajustes do sistema para toda a equipe', lancamentos: isAdmin ? 'O que cada pessoa fez no plantão, semana a semana' : 'O que você fez no plantão, semana a semana', ferias: isAdmin ? 'Quem sai, quando e quem cobre o plantão' : 'Seus períodos e pedidos de férias' };
     const clock = `${WDS[now.getDay()]}, ${p2(now.getDate())} ${MON[now.getMonth()]} · ${hm(now)}`;
 
     // dashboard
@@ -564,11 +647,18 @@ class Component extends DCLogic {
     if (onDuty) duty = { pill: pill(160, 'Em plantão'), title: 'Você está de plantão', sub: `Até ${WDS[cur.e.getDay()].toLowerCase()} ${dm(cur.e)} às 17:30. Depois passa para ${nxt.m.name}.`, bigLabel: 'Tempo até a troca', big: fmtLeft(cur.e - now), btnLabel: '', btnIcon: '', showBar: true, noBtn: true };
     else { const n0 = myUpcoming[0]; duty = { pill: pill(230, 'Fora de turno'), title: n0 ? 'Próximo plantão' : 'Sem plantões previstos', sub: n0 ? `${n0.when} · ${n0.time}` : 'Nenhuma semana prevista', bigLabel: 'Começa em', big: n0 ? fmtDur(n0.s - now) : '—', btnLabel: 'Ver minha escala', btnIcon: 'calendar_month', showBar: false, hasBtn: true, onBtn: () => this.go('escala') }; }
     // itens configurados pela coordenação; as marcações valem só para a semana de plantão atual
-    const CHECK = (S.checklistItens || []).filter(it => (it.text || '').trim());
+    const CHECK = [...(S.checklistItens || []), ...(S.checklistMeu || []).map(it => ({ ...it, meu: true }))].filter(it => (it.text || '').trim());
     const ckKey = it => `${curW}:${it.id}`;
-    const checklist = CHECK.map(it => { const i = ckKey(it), l = it.text; const on = !!S.checklist[i]; return { l, icon: on ? 'check_circle' : 'radio_button_unchecked', fill: on ? 1 : 0, c: on ? 'oklch(var(--tl) 0.14 160)' : 'var(--t4)', txt: on ? 'var(--t3)' : 'var(--t1)', deco: on ? 'line-through' : 'none', onClick: () => this.setState(s => ({ checklist: { ...s.checklist, [i]: !s.checklist[i] } })) }; });
+    const checklist = CHECK.map(it => { const i = ckKey(it), l = it.text; const on = !!S.checklist[i]; return { l, meu: !!it.meu, remover: ev => { ev.stopPropagation(); askConfirm('Remover este item do seu checklist?', `“${it.text}” deixa de aparecer para você.`, () => this.setState(s => ({ checklistMeu: (s.checklistMeu || []).filter(x => x.id !== it.id) })), 'Remover'); }, icon: on ? 'check_circle' : 'radio_button_unchecked', fill: on ? 1 : 0, c: on ? 'oklch(var(--tl) 0.14 160)' : 'var(--t4)', txt: on ? 'var(--t3)' : 'var(--t1)', deco: on ? 'line-through' : 'none', onClick: () => this.setState(s => ({ checklist: { ...s.checklist, [i]: !s.checklist[i] } })) }; });
     const ckDone = CHECK.filter(it => S.checklist[ckKey(it)]).length;
-    const ck = { done: ckDone, total: CHECK.length, w: (CHECK.length ? ckDone / CHECK.length * 100 : 0) + '%', vazio: CHECK.length === 0 };
+    const ckAdicionar = () => {
+      const t = (this.state.ckMeuNovo || '').trim();
+      if (!t) return;
+      if ((this.state.checklistMeu || []).length >= 30) { this.showToast('Seu checklist pode ter no máximo 30 itens'); return; }
+      this.setState(s => ({ checklistMeu: [...(s.checklistMeu || []), { id: 'm' + Date.now().toString(36), text: t.slice(0, 200) }], ckMeuNovo: '' }));
+    };
+    const ck = { done: ckDone, total: CHECK.length, w: (CHECK.length ? ckDone / CHECK.length * 100 : 0) + '%', vazio: CHECK.length === 0,
+      novo: S.ckMeuNovo || '', onNovo: e => this.setState({ ckMeuNovo: e.target.value }), onNovoKey: e => { if (e.key === 'Enter') { e.preventDefault(); ckAdicionar(); } }, adicionar: ckAdicionar };
     const quick = [['Chamado', 'Abrir chamado', 'Solicitação ou incidente'], ['Ocorrência', 'Registrar ocorrência', 'Falhas, quedas e alertas'], ['Anotação', 'Nova anotação', 'Observações do turno']].map(([type, l, d], i) => ({ l, d, icon: TYPE[type].icon, ...tone(TYPE[type].hue), delay: (0.1 + i * 0.05) + 's', onClick: () => setRM({ open: true, editId: null, type, title: '', desc: '', prio: 'Média', status: '', at: toLocalDT(new Date()) }) }));
     const prevHand = S.handovers.filter(x => x.week === curW - 1).sort((a, b) => a.at - b.at).pop();
     const prevP = prevHand ? (members.find(m => m.id === prevHand.fromId) || ph) : assign(curW - 1).m;
@@ -666,7 +756,7 @@ class Component extends DCLogic {
       sideOpen: !collapsed, sideClosed: collapsed, canCollapse: !isMobile, navJustify: collapsed ? 'center' : 'flex-start', indLeft: collapsed ? '-14px' : '-16px',
       userPad: collapsed ? '6px 0' : '10px', userBd: collapsed ? 'transparent' : 'rgba(var(--fg),0.06)', userBg: collapsed ? 'transparent' : 'rgba(var(--fg),0.02)',
       sideToggleIcon: collapsed ? 'chevron_right' : 'chevron_left', toggleLeft: collapsed ? '66px' : '250px', sideToggleTitle: collapsed ? 'Expandir menu' : 'Recolher menu',
-      toggleSide: () => { const c = !S.collapsed; this.setState({ collapsed: c }); try { localStorage.setItem('ep-side-collapsed', c ? '1' : '0'); } catch (e) {} }, headerPad: isMobile ? '12px 16px' : '16px 32px', pagePad: isMobile ? '18px 16px 40px' : '28px 32px 48px',
+      toggleSide: () => { const c = !S.collapsed; this.setState({ collapsed: c }); try { localStorage.setItem('ep-side-collapsed', c ? '1' : '0'); } catch (e) {} }, headerPad: isMobile ? '12px 16px' : '16px 32px', pagePad: isMobile ? '18px 16px 16px' : '28px 32px 18px',
       heroCols: S.w < 1100 ? '1fr' : 'minmax(0,1.45fr) minmax(0,1fr)', twoCols: S.w < 1100 ? '1fr' : 'minmax(0,1.55fr) minmax(0,1fr)', escalaCols: S.w < 1280 ? '1fr' : 'minmax(0,1fr) 340px',
       themeIcon: theme === 'dark' ? 'light_mode' : 'dark_mode', toggleTheme: () => this.setState({ theme: theme === 'dark' ? 'light' : 'dark' }),
       ...(() => {
@@ -688,8 +778,8 @@ class Component extends DCLogic {
           publicView: () => this.carregarPublico(false, 'escala'),
           goLogin: () => { if (this.paginaDaUrl() !== 'login') history.pushState(null, '', window.EscalaAPI.url('login')); this.setState({ landing: false }); },
           goLanding: () => { if (this.paginaDaUrl()) history.pushState(null, '', window.EscalaAPI.url('')); this.setState({ landing: true }); },
-          loginGrid: S.w < 900 ? '1fr' : 'minmax(0, 1fr) minmax(0, 1fr)', loginCardPad: S.w < 900 ? '16px 0' : '24px 0 56px',
-          landPad: isMobile ? '16px' : '28px 40px 40px', landCardPad: isMobile ? '24px' : '40px 44px',
+          loginGrid: S.w < 900 ? '1fr' : 'minmax(0, 1fr) minmax(0, 1fr)', loginCardPad: S.w < 900 ? '16px 0' : '8px 0 10px',
+          landPad: isMobile ? '16px' : '20px 40px 14px', landCardPad: isMobile ? '24px' : 'clamp(22px, 3.8vh, 40px) 44px',
           duty0: (() => {
             const has = !!cur.m.id;
             const quando = d => { const diff = Math.round((mid(d) - today) / DAY), hh = hm(d); return diff === 0 ? `hoje às ${hh}` : diff === 1 ? `amanhã às ${hh}` : `${WDS[d.getDay()].toLowerCase()}, ${dm(d)} às ${hh}`; };
@@ -731,6 +821,8 @@ class Component extends DCLogic {
           onKey: ev => { if (ev.key === 'ArrowDown') { ev.preventDefault(); this.setState({ gsIdx: Math.min(idx + 1, flat.length - 1) }); } else if (ev.key === 'ArrowUp') { ev.preventDefault(); this.setState({ gsIdx: Math.max(idx - 1, 0) }); } else if (ev.key === 'Enter' && flat[idx]) { flat[idx].act(); ev.target.blur(); } else if (ev.key === 'Escape') { this.setState({ gsQ: '' }); ev.target.blur(); } },
         };
       })(),
+      rodape: { ano: new Date().getFullYear(), selo: ((window.ESCALA && window.ESCALA.base) || '') + '/assets/images/selo-quanthum.png', alinha: S.w < 720 ? 'center' : 'space-between', pad: isMobile ? '22px 0 0' : '28px 0 0' },
+      logoUnimed: ((window.ESCALA && window.ESCALA.base) || '') + '/assets/images/unimed-simbolo.png',
       isInicio: page === 'inicio', isConsulta: page === 'consulta', isColab, canSwap: role === 'plantonista', consultaPad: isMobile ? '22px' : '34px',
       callSel: () => openLink(telHref(sel.m.phone)), openTicket: () => this.showToast('Abrindo o portal de chamados…'),
       whenCall: [
@@ -808,6 +900,73 @@ class Component extends DCLogic {
       onMyFoto: e => this.enviarFoto(myM.id, e),
       removeMyFoto: () => this.removerFoto(myM.id),
       myFotoHas: !!(role === 'plantonista' && myM.foto),
+      isLanc: page === 'lancamentos',
+      lan: (() => {
+        const hojeIso = (() => { const d = new Date(now); return `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`; })();
+        const LF = { data: hojeIso, inicio: '', fim: '', desc: '', arquivos: [], editId: null, membroId: '', ...(S.lf || {}) };
+        const setLF = p => this.setState(s => ({ lf: { data: hojeIso, inicio: '', fim: '', desc: '', arquivos: [], editId: null, membroId: '', ...(s.lf || {}), ...p } }));
+        const semana = S.lfW == null ? curW : S.lfW;
+        const iniSem = fromAbs(semana * 7 + 4), fimSem = fromAbs(semana * 7 + 11);
+        const minutos = l => {
+          if (!l.inicio || !l.fim) return 0;
+          const [a, b] = l.inicio.split(':').map(Number), [c, d] = l.fim.split(':').map(Number);
+          let m = (c * 60 + d) - (a * 60 + b); if (m < 0) m += 1440; // passou da meia-noite
+          return m;
+        };
+        const horas = m => m ? `${Math.floor(m / 60)}h${m % 60 ? p2(m % 60) : ''}` : '0h';
+        const semanaDe = l => weekOfT(new Date(`${l.data}T${l.inicio || '12:00'}`).getTime());
+        const pessoa = isAdmin ? String(S.lfPessoa || '') : String(myId);
+        const daPessoa = (S.entries || []).filter(l => !pessoa || String(l.membroId) === pessoa);
+        const daSemana = daPessoa.filter(l => semanaDe(l) === semana).sort((x, y) => (x.data + (x.inicio || '')).localeCompare(y.data + (y.inicio || '')));
+        const totalMin = daSemana.reduce((s, l) => s + minutos(l), 0);
+        const base = (window.ESCALA && window.ESCALA.base) || '';
+        const DIAS = ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'];
+        const kb = n => n >= 1048576 ? `${(n / 1048576).toFixed(1).replace('.', ',')} MB` : `${Math.max(1, Math.round(n / 1024))} KB`;
+        const itens = daSemana.map(l => {
+          const m = members.find(x => x.id === l.membroId) || ph, d = new Date(`${l.data}T12:00`), mins = minutos(l);
+          return {
+            id: l.id, m, mostrarPessoa: isAdmin && !pessoa,
+            dia: `${DIAS[d.getDay()]}, ${dm(d)}`,
+            hora: l.inicio ? `${l.inicio}${l.fim ? ' – ' + l.fim : ''}` : 'Sem horário',
+            dur: mins ? horas(mins) : '', temDur: mins > 0,
+            desc: l.desc, editando: LF.editId === l.id,
+            borda: LF.editId === l.id ? 'oklch(0.72 0.15 158 / 0.55)' : 'rgba(var(--fg),0.07)',
+            anexos: (l.anexos || []).map(a => ({
+              nome: a.nome, tam: kb(a.tam || 0), icon: a.tipo === 'application/pdf' ? 'picture_as_pdf' : 'image',
+              url: `${base}/api/lancamentos/${encodeURIComponent(l.id)}/anexos/${encodeURIComponent(a.id)}`,
+              remover: () => askConfirm('Remover este anexo?', `“${a.nome}” será apagado.`, () => this.removerAnexoLanc(l.id, a.id), 'Remover'),
+            })),
+            temAnexos: (l.anexos || []).length > 0,
+            onAnexo: e => this.anexarLanc(l.id, e),
+            editar: () => { setLF({ editId: l.id, data: l.data, inicio: l.inicio || '', fim: l.fim || '', desc: l.desc || '', membroId: String(l.membroId), arquivos: [] }); if (S.w < 1100) window.scrollTo({ top: 0, behavior: 'smooth' }); },
+            remover: () => askConfirm('Remover este lançamento?', `${DIAS[d.getDay()]}, ${dm(d)} · ${(l.desc || '').slice(0, 80)}${(l.anexos || []).length ? ' (os anexos também serão apagados)' : ''}`, () => this.removerLanc(l.id), 'Remover'),
+          };
+        });
+        const prevMin = minutos(LF);
+        const pessoaOpts = [{ v: '', l: 'Todas as pessoas' }, ...members.map(m => ({ v: String(m.id), l: m.name }))];
+        return {
+          cols: S.w < 1100 ? '1fr' : 'minmax(0, 1fr) 380px', isAdmin,
+          semana: `Semana ${isoWeek(semana)}`, periodo: `Sex ${dm(iniSem)} a Sex ${dm(fimSem)}`, ehAtual: semana === curW, naoAtual: semana !== curW,
+          anterior: () => this.setState({ lfW: semana - 1 }), proxima: () => this.setState({ lfW: semana + 1 }), atual: () => this.setState({ lfW: null }),
+          total: horas(totalMin), qtd: `${itens.length} lançamento${itens.length === 1 ? '' : 's'}`,
+          itens, vazio: itens.length === 0,
+          vazioTexto: semana === curW ? 'Nenhum lançamento nesta semana ainda. Use o formulário para registrar o que você fez.' : 'Nenhum lançamento nesta semana.',
+          pessoa, pessoaOpts, onPessoa: e => this.setState({ lfPessoa: e.target.value }),
+          form: {
+            titulo: LF.editId != null ? 'Editar lançamento' : 'Novo lançamento', editando: LF.editId != null,
+            membroId: LF.membroId, data: LF.data, inicio: LF.inicio, fim: LF.fim, desc: LF.desc,
+            dur: prevMin ? `Duração: ${horas(prevMin)}${LF.fim && LF.inicio && LF.fim < LF.inicio ? ' (passou da meia-noite)' : ''}` : '', temDur: prevMin > 0,
+            onMembro: e => setLF({ membroId: e.target.value }), onData: e => setLF({ data: e.target.value }),
+            onInicio: e => setLF({ inicio: e.target.value }), onFim: e => setLF({ fim: e.target.value }), onDesc: e => setLF({ desc: e.target.value }),
+            onArquivos: e => { const novos = Array.from(e.target.files || []); e.target.value = ''; setLF({ arquivos: [...(LF.arquivos || []), ...novos].slice(0, 6) }); },
+            arquivos: (LF.arquivos || []).map((f, i) => ({ nome: f.name, tam: kb(f.size), icon: f.type === 'application/pdf' ? 'picture_as_pdf' : 'image', remover: () => setLF({ arquivos: (LF.arquivos || []).filter((_, j) => j !== i) }) })),
+            temArquivos: (LF.arquivos || []).length > 0,
+            salvar: () => this.salvarLanc(), enviando: !!S.lfEnviando, botao: S.lfEnviando ? 'Salvando…' : (LF.editId != null ? 'Salvar alterações' : 'Salvar lançamento'),
+            cancelar: () => setLF({ editId: null, inicio: '', fim: '', desc: '', arquivos: [] }),
+            pessoaOpts: [{ v: '', l: 'Escolha a pessoa…' }, ...members.map(m => ({ v: String(m.id), l: m.name }))],
+          },
+        };
+      })(),
       isFerias: page === 'ferias',
       fer: (() => {
         const statusV = v => tn > v.end ? 'Concluída' : tn >= v.start ? 'Em andamento' : 'Programada';

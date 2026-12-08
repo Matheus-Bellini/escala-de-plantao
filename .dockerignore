@@ -1,0 +1,15 @@
+# Nunca vão para a imagem: Git, dados do computador e arquivos de trabalho
+.git
+.env
+.gitignore
+.gitattributes
+*.md
+Claude outputs
+Thumbs.db
+desktop.ini
+storage/dados/*
+storage/sessoes/*
+storage/logs/*
+storage/anexos
+storage/fotos
+public/fotos/membro-*

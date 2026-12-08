@@ -4,6 +4,7 @@ namespace App\Servicos;
 use App\Models\Configuracao;
 use App\Models\Escala;
 use App\Models\Ferias;
+use App\Models\Lancamento;
 use App\Models\Membro;
 use App\Models\Notificacao;
 use App\Models\Passagem;
@@ -43,12 +44,14 @@ class MontadorEstado
                 'requests'  => (new Solicitacao($this->db))->todos(),
                 'notifs'    => (new Notificacao($this->db))->todos(),
                 'checklistItens' => (new Configuracao($this->db))->checklist(),
+                'entries'   => $this->lancamentosVisiveis($usuario),
             ),
             'perfil' => array(
                 'me'             => (object) $this->perfilDaCoordenacao($usuario),
                 'prefs'          => (object) array_merge(Instalador::prefsPadrao(), is_array($usuario['prefs']) ? $usuario['prefs'] : array()),
                 'twofa'          => (bool) $usuario['twofa'],
                 'checklist'      => (object) (isset($estadoPessoal['checklist']) && is_array($estadoPessoal['checklist']) ? $estadoPessoal['checklist'] : array()),
+                'checklistMeu'   => isset($estadoPessoal['checklistMeu']) && is_array($estadoPessoal['checklistMeu']) ? array_values($estadoPessoal['checklistMeu']) : array(),
                 'checkedIn'      => !empty($estadoPessoal['checkedIn']),
                 'checkInAt'      => isset($estadoPessoal['checkInAt']) ? $estadoPessoal['checkInAt'] : null,
                 'handoverText'   => isset($estadoPessoal['handoverText']) ? (string) $estadoPessoal['handoverText'] : '',
@@ -73,6 +76,7 @@ class MontadorEstado
             'dados' => array(
                 'members'   => $membros,
                 'records'   => array(),
+                'entries'   => array(),
                 'rotations' => $escala->rodizio(),
                 'overrides' => (object) $escala->trocas(),
                 'vacations' => (new Ferias($this->db))->todos(),
@@ -111,5 +115,16 @@ class MontadorEstado
     {
         $d = $this->dadosAdmin($coord);
         return array('name' => $d['name'], 'phone' => $d['phone'], 'role' => $d['role'], 'dept' => $d['dept'], 'ramal' => $d['ramal'], 'email' => '');
+    }
+
+    /** A coordenação vê os lançamentos de todos; o plantonista, só os dele. */
+    private function lancamentosVisiveis(array $usuario)
+    {
+        $todos = (new Lancamento($this->db))->todos();
+        if ($usuario['perfil'] === 'admin') {
+            return $todos;
+        }
+        $meu = $usuario['membroId'] !== null ? (int) $usuario['membroId'] : -1;
+        return array_values(array_filter($todos, function ($l) use ($meu) { return (int) $l['membroId'] === $meu; }));
     }
 }

@@ -19,6 +19,7 @@ $v = '?v=' . @filemtime(RAIZ . '/public/assets/js/escala-api.js');
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title><?= View::e($nomeApp) ?></title>
+<link rel="icon" href="<?= View::e($base) ?>/assets/images/favicon.ico" sizes="16x16">
 <?php /* React e fontes ficam dentro do projeto (public/assets/vendor): não dependem de unpkg nem do Google */ ?>
 <link rel="stylesheet" href="<?= View::e($base) ?>/assets/vendor/fontes.css">
 <script>window.ESCALA = <?= $configJs ?>;</script>

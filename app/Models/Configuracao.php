@@ -31,6 +31,14 @@ class Configuracao
 
     public function salvarChecklist($itens)
     {
+        $limpo = self::limparItens($itens);
+        $this->db->definirValor(self::CHECKLIST, $limpo);
+        return $limpo;
+    }
+
+    /** Valida uma lista de itens [{id, text}] (da coordenação ou de uma pessoa). */
+    public static function limparItens($itens)
+    {
         if (!is_array($itens)) {
             throw new HttpException(422, 'Checklist inválido.');
         }
@@ -39,7 +47,7 @@ class Configuracao
         }
         $limpo = array();
         $ids = array();
-        foreach (array_values($itens) as $i => $item) {
+        foreach (array_values($itens) as $item) {
             if (!is_array($item)) {
                 throw new HttpException(422, 'Checklist inválido.');
             }
@@ -52,7 +60,6 @@ class Configuracao
             $texto = function_exists('mb_substr') ? mb_substr($texto, 0, 200, 'UTF-8') : substr($texto, 0, 200);
             $limpo[] = array('id' => $id, 'text' => $texto);
         }
-        $this->db->definirValor(self::CHECKLIST, $limpo);
         return $limpo;
     }
 

@@ -7,6 +7,10 @@ use App\Core\Router;
 
 return function (Router $r) {
 
+    // ---------- Saúde: responde 200 quando o sistema está no ar ----------
+    $r->get('/up', 'EstadoController@saude');
+    $r->get('/health', 'EstadoController@saude');
+
     // ---------- Páginas (URLs amigáveis) ----------
     // Todas abrem a mesma tela; o front mostra a página certa pela URL.
     $r->get('/', 'PaginaController@inicio');
@@ -30,6 +34,10 @@ return function (Router $r) {
     $r->recurso('/api/passagens', 'PassagensController', array('auth'));
     $r->recurso('/api/solicitacoes', 'SolicitacoesController', array('auth'));
     $r->recurso('/api/notificacoes', 'NotificacoesController', array('auth'));
+    $r->recurso('/api/lancamentos', 'LancamentosController', array('auth'));
+    $r->post('/api/lancamentos/{id}/anexos', 'LancamentosController@enviarAnexo', array('auth'));
+    $r->get('/api/lancamentos/{id}/anexos/{anexo}', 'LancamentosController@abrirAnexo', array('auth'));
+    $r->delete('/api/lancamentos/{id}/anexos/{anexo}', 'LancamentosController@removerAnexo', array('auth'));
 
     // ---------- API: regras da escala (só coordenação) ----------
     $r->put('/api/escala/rodizio', 'EscalaController@rodizio', array('admin'));

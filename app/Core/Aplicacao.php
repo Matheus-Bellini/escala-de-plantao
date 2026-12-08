@@ -45,7 +45,12 @@ class Aplicacao
 
     private function despachar()
     {
-        $this->sessao->iniciar();
+        // Monitoramento (Docker/Dokploy a cada 30 s) não abre sessão:
+        // senão cada verificação criaria um arquivo novo em storage/sessoes.
+        $semSessao = in_array($this->request->caminho(), array('/health', '/up'), true);
+        if (!$semSessao) {
+            $this->sessao->iniciar();
+        }
 
         $rotas = require RAIZ . '/config/rotas.php';
         $router = new Router();
@@ -136,8 +141,11 @@ class Aplicacao
         if (is_file($arquivoLog) && filesize($arquivoLog) > 5 * 1024 * 1024) {
             @rename($arquivoLog, $arquivoLog . '.1'); // guarda só o log anterior
         }
-        $linha = date('Y-m-d H:i:s') . ' ' . get_class($e) . ': ' . $e->getMessage() . ' em ' . $e->getFile() . ':' . $e->getLine() . "\n" . $e->getTraceAsString() . "\n\n";
+        $linha = date('Y-m-d H:i:s') . ' ' . get_class($e) . ': ' . $e->getMessage() . ' em ' . $e->getFile() . ':' . $e->getLine() . "\n" . self::rastroSemArgumentos($e) . "\n\n";
         @file_put_contents($arquivoLog, $linha, FILE_APPEND);
+        if (!empty($this->config['app']['log_stderr'])) {
+            @file_put_contents('php://stderr', '[escala] ' . $linha); // aparece na aba Logs do Dokploy
+        }
         $mensagem = !empty($this->config['app']['debug'])
             ? $e->getMessage() . ' (' . basename($e->getFile()) . ':' . $e->getLine() . ')'
             : 'Erro interno no servidor. Detalhes em storage/logs/erros.log.';
@@ -158,5 +166,17 @@ class Aplicacao
             return substr($dir, 0, -7);
         }
         return $dir;
+    }
+
+    /** Caminho do erro sem os valores passados às funções: o log nunca guarda senhas. */
+    private static function rastroSemArgumentos($e)
+    {
+        $linhas = array();
+        foreach ($e->getTrace() as $i => $passo) {
+            $onde = isset($passo['file']) ? $passo['file'] . '(' . (isset($passo['line']) ? $passo['line'] : '?') . ')' : '[interno]';
+            $funcao = (isset($passo['class']) ? $passo['class'] . (isset($passo['type']) ? $passo['type'] : '::') : '') . $passo['function'] . '()';
+            $linhas[] = '#' . $i . ' ' . $onde . ': ' . $funcao;
+        }
+        return implode("\n", $linhas);
     }
 }

@@ -38,10 +38,10 @@ select option{background:var(--bg);color:var(--t1)}
 </sc-if>
 
 <sc-if value="{{ showLanding }}" hint-placeholder-val="{{ false }}">
-<div style="position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;padding:{{ landPad }};gap:28px">
+<div style="position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;padding:{{ landPad }};gap:clamp(12px, 2.4vh, 28px)">
 <header style="display:flex;align-items:center;justify-content:space-between;gap:12px">
 <div style="display:flex;align-items:center;gap:12px">
-<div style="width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg, oklch(0.6 0.15 158), oklch(0.52 0.12 172));box-shadow:0 8px 24px -8px oklch(0.6 0.17 158 / 0.7)"><span style="font-family:'Material Symbols Rounded';font-size:20px;color:#0C0E14;font-variation-settings:'FILL' 1">shield_with_heart</span></div>
+<div style="width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg, oklch(0.6 0.15 158), oklch(0.52 0.12 172));box-shadow:0 8px 24px -8px oklch(0.6 0.17 158 / 0.7)"><img src="{{ logoUnimed }}" alt="Unimed" width="38" height="26" style="width:60%;height:auto;display:block"></div>
 <div style="display:flex;flex-direction:column;gap:2px"><div style="font-weight:600;font-size:15px">Escala de Plantão</div><div style="font-size:11px;color:var(--t3);font-family:'Geist Mono',monospace;letter-spacing:0.04em">TI · OPERAÇÕES</div></div>
 </div>
 <div style="display:flex;align-items:center;gap:10px">
@@ -51,9 +51,9 @@ select option{background:var(--bg);color:var(--t1)}
 </header>
 
 <main style="flex:1;display:flex;align-items:center;justify-content:center">
-<div style="width:100%;max-width:980px;display:flex;flex-direction:column;gap:26px;animation:epUp .6s cubic-bezier(.2,.8,.2,1) both">
+<div style="width:100%;max-width:980px;display:flex;flex-direction:column;gap:clamp(14px, 2.6vh, 26px);animation:epUp .6s cubic-bezier(.2,.8,.2,1) both">
 <sc-if value="{{ duty0.has }}" hint-placeholder-val="{{ true }}">
-<div style="border-radius:28px;padding:{{ landCardPad }};background:linear-gradient(160deg, rgba(var(--fg),0.055), rgba(var(--fg),0.015));border:1px solid rgba(var(--fg),0.08);box-shadow:0 40px 90px -40px rgba(var(--sh),calc(0.8 * var(--shk)));display:flex;flex-direction:column;gap:26px">
+<div style="border-radius:28px;padding:{{ landCardPad }};background:linear-gradient(160deg, rgba(var(--fg),0.055), rgba(var(--fg),0.015));border:1px solid rgba(var(--fg),0.08);box-shadow:0 40px 90px -40px rgba(var(--sh),calc(0.8 * var(--shk)));display:flex;flex-direction:column;gap:clamp(16px, 2.8vh, 26px)">
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
 <span style="display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:500;background:oklch(0.74 0.13 160 / 0.13);color:oklch(var(--tl) 0.12 160);border:1px solid oklch(0.74 0.13 160 / 0.28)"><span style="width:7px;height:7px;border-radius:50%;background:oklch(0.78 0.15 160);animation:epPulse 2s infinite"></span>Em plantão agora</span>
 <sc-if value="{{ duty0.isSub }}" hint-placeholder-val="{{ false }}"><span style="padding:6px 12px;border-radius:20px;font-size:13px;background:oklch(0.74 0.13 55 / 0.12);color:oklch(var(--tl) 0.12 55)">{{ duty0.subText }}</span></sc-if>
@@ -69,7 +69,7 @@ select option{background:var(--bg);color:var(--t1)}
 <button onClick="{{ duty0.onWa }}" style="height:50px;padding:0 22px;border-radius:14px;border:1px solid rgba(var(--fg),0.14);background:rgba(var(--fg),0.05);color:var(--t1);font-size:15px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:9px"><span style="font-family:'Material Symbols Rounded';font-size:20px">chat</span>WhatsApp</button>
 </div>
 </div>
-<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:20px;border-top:1px solid rgba(var(--fg),0.08);font-size:14px;color:var(--t3)">
+<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:clamp(12px, 2.2vh, 20px);border-top:1px solid rgba(var(--fg),0.08);font-size:14px;color:var(--t3)">
 <span>Troca <b style="color:var(--t1);font-weight:500">{{ duty0.ate }}</b></span>
 <span>Próximo: <b style="color:var(--t1);font-weight:500">{{ duty0.proximo }}</b></span>
 </div>
@@ -102,6 +102,10 @@ select option{background:var(--bg);color:var(--t1)}
 <sc-if value="{{ duty0.none }}" hint-placeholder-val="{{ false }}"><button onClick="{{ publicView }}" style="align-self:center;border:none;background:none;color:oklch(var(--tl) 0.12 158);font-size:14px;font-weight:500;cursor:pointer">Ver a escala completa</button></sc-if>
 </div>
 </main>
+<footer style="display:flex;align-items:center;justify-content:{{ rodape.alinha }};flex-wrap:wrap;gap:12px 24px;padding-top:18px;border-top:1px solid rgba(var(--fg),0.07);font-size:12.5px;color:var(--t3);text-align:center">
+<span>© {{ rodape.ano }} Unimed Vale Novo Paulista. Todos os direitos reservados.</span>
+<a href="https://quanthum.tec.br/" target="_blank" rel="noopener noreferrer" title="Desenvolvido pela Quanthum" aria-label="Desenvolvido pela Quanthum" style="display:flex;align-items:center;gap:10px;color:var(--t3);text-decoration:none;opacity:0.9" style-hover="opacity:1"><img src="{{ rodape.selo }}" alt="Quanthum Architecture · Powered by QAI" width="133" height="26" style="height:26px;width:auto;display:block"></a>
+</footer>
 </div>
 </sc-if>
 
@@ -113,9 +117,9 @@ select option{background:var(--bg);color:var(--t1)}
 </div>
 <div style="flex:1;display:flex;align-items:center;justify-content:center;padding:{{ loginCardPad }}">
 <div style="width:100%;max-width:1120px;display:grid;grid-template-columns:{{ loginGrid }};border-radius:30px;overflow:hidden;border:1px solid rgba(var(--fg),0.09);box-shadow:0 60px 120px -50px rgba(var(--sh),calc(0.9 * var(--shk)));animation:epUp .6s cubic-bezier(.2,.8,.2,1) both">
-<div data-theme="dark" style="color:var(--t1);padding:clamp(28px, 3.4vw, 48px);background:radial-gradient(520px 380px at 0% 0%, oklch(0.5 0.13 158 / 0.55), transparent 70%), linear-gradient(160deg, oklch(0.28 0.06 160), oklch(0.17 0.02 165));display:flex;flex-direction:column;gap:28px;min-width:0">
+<div data-theme="dark" style="color:var(--t1);padding:clamp(24px, min(3.4vw, 5vh), 48px);background:radial-gradient(520px 380px at 0% 0%, oklch(0.5 0.13 158 / 0.55), transparent 70%), linear-gradient(160deg, oklch(0.28 0.06 160), oklch(0.17 0.02 165));display:flex;flex-direction:column;gap:clamp(16px, 3vh, 28px);min-width:0">
 <button onClick="{{ goLanding }}" title="Voltar para o início" style="align-self:flex-start;display:flex;align-items:center;gap:11px;border:none;background:none;padding:0;color:var(--t1);cursor:pointer;text-align:left">
-<div style="width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg, oklch(0.6 0.15 158), oklch(0.52 0.12 172));box-shadow:0 8px 24px -8px oklch(0.6 0.17 158 / 0.7)"><span style="font-family:'Material Symbols Rounded';font-size:19px;color:#0C0E14;font-variation-settings:'FILL' 1">shield_with_heart</span></div>
+<div style="width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg, oklch(0.6 0.15 158), oklch(0.52 0.12 172));box-shadow:0 8px 24px -8px oklch(0.6 0.17 158 / 0.7)"><img src="{{ logoUnimed }}" alt="Unimed" width="38" height="26" style="width:60%;height:auto;display:block"></div>
 <div style="display:flex;flex-direction:column;gap:2px"><div style="font-weight:600;font-size:15px">Escala de Plantão</div><div style="font-size:11px;color:var(--t3);font-family:'Geist Mono',monospace;letter-spacing:0.04em">TI · OPERAÇÕES</div></div>
 </button>
 <div style="display:flex;flex-direction:column;gap:12px;margin-top:clamp(0px, 2vh, 24px)">
@@ -165,6 +169,10 @@ select option{background:var(--bg);color:var(--t1)}
 </div>
 </div>
 </div>
+<div style="padding-top:4px"><footer style="display:flex;align-items:center;justify-content:{{ rodape.alinha }};flex-wrap:wrap;gap:12px 24px;padding-top:18px;border-top:1px solid rgba(var(--fg),0.07);font-size:12.5px;color:var(--t3);text-align:center">
+<span>© {{ rodape.ano }} Unimed Vale Novo Paulista. Todos os direitos reservados.</span>
+<a href="https://quanthum.tec.br/" target="_blank" rel="noopener noreferrer" title="Desenvolvido pela Quanthum" aria-label="Desenvolvido pela Quanthum" style="display:flex;align-items:center;gap:10px;color:var(--t3);text-decoration:none;opacity:0.9" style-hover="opacity:1"><img src="{{ rodape.selo }}" alt="Quanthum Architecture · Powered by QAI" width="133" height="26" style="height:26px;width:auto;display:block"></a>
+</footer></div>
 </div>
 </sc-if>
 
@@ -176,7 +184,7 @@ select option{background:var(--bg);color:var(--t1)}
 <aside data-noprint="" style="position:fixed;top:0;left:0;bottom:0;width:{{ sideW }};z-index:50;display:flex;flex-direction:column;padding:{{ sidePad }};background:var(--side);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-right:1px solid rgba(var(--fg),0.06);overflow-x:hidden;overflow-y:auto;transition:transform .45s cubic-bezier(.2,.8,.2,1), width .35s cubic-bezier(.2,.8,.2,1), padding .35s cubic-bezier(.2,.8,.2,1);transform:{{ sidebarTransform }}">
 <div style="display:flex;align-items:center;gap:12px;padding:{{ logoPad }};transition:padding .35s">
 <div style="width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg, oklch(0.6 0.15 158), oklch(0.52 0.12 172));box-shadow:0 8px 24px -6px oklch(0.6 0.17 158 / 0.7), inset 0 1px 0 rgba(255,255,255,0.35)">
-<span style="font-family:'Material Symbols Rounded';font-size:21px;color:#0C0E14;font-variation-settings:'FILL' 1,'wght' 500">shield_with_heart</span>
+<img src="{{ logoUnimed }}" alt="Unimed" width="38" height="26" style="width:60%;height:auto;display:block">
 </div>
 <sc-if value="{{ sideOpen }}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-direction:column;gap:2px;white-space:nowrap;animation:epFade .3s ease">
@@ -255,7 +263,7 @@ select option{background:var(--bg);color:var(--t1)}
 <button data-noprint="" onClick="{{ toggleSide }}" title="{{ sideToggleTitle }}" style="position:fixed;top:50%;left:{{ toggleLeft }};z-index:55;width:28px;height:28px;margin-top:-14px;border-radius:50%;border:1px solid rgba(var(--fg),0.14);background:var(--bg);color:var(--t2);cursor:pointer;display:grid;place-items:center;box-shadow:0 6px 16px -6px rgba(var(--sh),calc(0.7 * var(--shk)));transition:left .35s cubic-bezier(.2,.8,.2,1), transform .2s, color .2s, border-color .2s" style-hover="transform:scale(1.12);color:var(--t1);border-color:oklch(0.72 0.14 158 / 0.6)"><span style="font-family:'Material Symbols Rounded';font-size:18px">{{ sideToggleIcon }}</span></button>
 </sc-if>
 
-<main data-main="" style="position:relative;z-index:1;margin-left:{{ mainLeft }};min-height:100vh;transition:margin .4s ease">
+<main data-main="" style="position:relative;z-index:1;margin-left:{{ mainLeft }};min-height:100vh;display:flex;flex-direction:column;transition:margin .4s ease">
 <header data-noprint="" style="position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:14px;padding:{{ headerPad }};background:var(--head);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid rgba(var(--fg),0.05)">
 <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}">
 <button onClick="{{ openMenu }}" style="width:42px;height:42px;flex:none;border-radius:12px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);display:grid;place-items:center;cursor:pointer">
@@ -319,7 +327,7 @@ select option{background:var(--bg);color:var(--t1)}
 </div>
 </header>
 
-<div style="padding:{{ pagePad }};max-width:1480px">
+<div style="padding:{{ pagePad }};max-width:1480px;width:100%;box-sizing:border-box;flex:1;display:flex;flex-direction:column">
 
 <sc-if value="{{ isDashboard }}" hint-placeholder-val="{{ true }}">
 <div style="display:flex;flex-direction:column;gap:20px">
@@ -603,14 +611,20 @@ select option{background:var(--bg);color:var(--t1)}
 <div style="display:flex;justify-content:space-between;align-items:baseline"><div style="font-size:16px;font-weight:600">Checklist do turno</div><div style="font-family:'Geist Mono',monospace;font-size:13px;color:var(--t2)">{{ ck.done }}/{{ ck.total }}</div></div>
 <div style="height:6px;border-radius:6px;background:rgba(var(--fg),0.06);overflow:hidden"><div style="height:100%;width:{{ ck.w }};border-radius:6px;background:linear-gradient(90deg, oklch(0.74 0.14 175), oklch(0.82 0.14 150));transition:width .5s cubic-bezier(.2,.8,.2,1)"></div></div>
 <div style="display:flex;flex-direction:column;gap:2px">
-<sc-if value="{{ ck.vazio }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:var(--t3);padding:4px 0">A coordenação ainda não configurou o checklist.</div></sc-if>
+<sc-if value="{{ ck.vazio }}" hint-placeholder-val="{{ false }}"><div style="font-size:13px;color:var(--t3);padding:4px 0">Nenhum item ainda. Adicione os seus logo abaixo.</div></sc-if>
 <sc-for list="{{ checklist }}" as="ci" hint-placeholder-count="5">
 <div onClick="{{ ci.onClick }}" style="display:flex;align-items:center;gap:12px;padding:10px;margin:0 -10px;border-radius:11px;cursor:pointer;transition:background .2s" style-hover="background:rgba(var(--fg),0.04)">
 <span style="font-family:'Material Symbols Rounded';font-size:21px;color:{{ ci.c }};font-variation-settings:'FILL' {{ ci.fill }};transition:color .2s">{{ ci.icon }}</span>
 <span style="font-size:14px;color:{{ ci.txt }};text-decoration:{{ ci.deco }};transition:color .2s">{{ ci.l }}</span>
+<sc-if value="{{ ci.meu }}" hint-placeholder-val="{{ false }}"><span style="margin-left:auto;font-size:10.5px;padding:2px 8px;border-radius:20px;background:rgba(var(--fg),0.06);color:var(--t3);white-space:nowrap">meu</span><button onClick="{{ ci.remover }}" title="Remover este item" style="width:26px;height:26px;flex:none;border:none;border-radius:8px;background:transparent;color:var(--t3);cursor:pointer;display:grid;place-items:center" style-hover="background:rgba(var(--fg),0.08);color:var(--t1)"><span style="font-family:'Material Symbols Rounded';font-size:17px">close</span></button></sc-if>
 </div>
 </sc-for>
 </div>
+<div style="display:flex;gap:8px;align-items:center;padding-top:6px;border-top:1px solid rgba(var(--fg),0.06)">
+<input value="{{ ck.novo }}" onChange="{{ ck.onNovo }}" onKeyDown="{{ ck.onNovoKey }}" maxLength="200" placeholder="Adicionar um item seu…" style="flex:1;min-width:0;height:38px;padding:0 12px;border-radius:10px;border:1px solid rgba(var(--fg),0.09);background:rgba(var(--fg),0.03);color:var(--t1);font-size:13.5px;outline:none">
+<button onClick="{{ ck.adicionar }}" title="Adicionar ao meu checklist" style="width:38px;height:38px;flex:none;border-radius:10px;border:1px solid rgba(var(--fg),0.09);background:rgba(var(--fg),0.04);color:var(--t1);cursor:pointer;display:grid;place-items:center" style-hover="background:rgba(var(--fg),0.08)"><span style="font-family:'Material Symbols Rounded';font-size:19px">add</span></button>
+</div>
+<div style="font-size:11.5px;color:var(--t3);margin-top:-6px">Os itens marcados como “meu” aparecem só para você.</div>
 </div>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 220px), 1fr));gap:16px">
@@ -883,6 +897,91 @@ select option{background:var(--bg);color:var(--t1)}
 </div>
 </sc-if>
 
+<sc-if value="{{ isLanc }}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:{{ lan.cols }};gap:20px;align-items:start;animation:epUp .5s cubic-bezier(.2,.8,.2,1) both">
+<div style="display:flex;flex-direction:column;gap:16px;min-width:0">
+<div style="border-radius:20px;background:var(--card);border:1px solid rgba(var(--fg),0.07);padding:16px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+<div style="display:flex;align-items:center;gap:6px">
+<button onClick="{{ lan.anterior }}" title="Semana anterior" style="width:36px;height:36px;border-radius:10px;border:1px solid rgba(var(--fg),0.09);background:rgba(var(--fg),0.04);color:var(--t1);cursor:pointer;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:20px">chevron_left</span></button>
+<div style="display:flex;flex-direction:column;gap:1px;min-width:150px;text-align:center"><div style="font-size:15px;font-weight:600">{{ lan.semana }}</div><div style="font-size:12px;color:var(--t3);font-family:'Geist Mono',monospace">{{ lan.periodo }}</div></div>
+<button onClick="{{ lan.proxima }}" title="Próxima semana" style="width:36px;height:36px;border-radius:10px;border:1px solid rgba(var(--fg),0.09);background:rgba(var(--fg),0.04);color:var(--t1);cursor:pointer;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:20px">chevron_right</span></button>
+<sc-if value="{{ lan.naoAtual }}" hint-placeholder-val="{{ false }}"><button onClick="{{ lan.atual }}" style="margin-left:4px;padding:8px 12px;border-radius:10px;border:1px solid rgba(var(--fg),0.09);background:transparent;color:oklch(var(--tl) 0.12 158);font-size:13px;cursor:pointer">Semana atual</button></sc-if>
+</div>
+<div style="flex:1"></div>
+<sc-if value="{{ lan.isAdmin }}" hint-placeholder-val="{{ false }}">
+<select value="{{ lan.pessoa }}" onChange="{{ lan.onPessoa }}" style="padding:9px 12px;border-radius:11px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:13.5px;outline:none;min-width:180px">
+<sc-for list="{{ lan.pessoaOpts }}" as="po" hint-placeholder-count="3"><option value="{{ po.v }}">{{ po.l }}</option></sc-for>
+</select>
+</sc-if>
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<div style="display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:oklch(0.74 0.13 160 / 0.1);border:1px solid oklch(0.74 0.13 160 / 0.22);font-size:13px;color:var(--t2)"><span style="font-family:'Material Symbols Rounded';font-size:17px;color:oklch(var(--tl) 0.12 160)">schedule</span>Total<b style="color:var(--t1);font-family:'Geist Mono',monospace">{{ lan.total }}</b></div>
+<div style="display:flex;align-items:center;padding:8px 12px;border-radius:12px;background:rgba(var(--fg),0.03);border:1px solid rgba(var(--fg),0.06);font-size:13px;color:var(--t2)">{{ lan.qtd }}</div>
+</div>
+</div>
+
+<sc-if value="{{ lan.vazio }}" hint-placeholder-val="{{ false }}">
+<div style="border-radius:20px;border:1px dashed rgba(var(--fg),0.12);padding:36px 20px;text-align:center;font-size:14px;color:var(--t3)">{{ lan.vazioTexto }}</div>
+</sc-if>
+
+<sc-for list="{{ lan.itens }}" as="li" hint-placeholder-count="2">
+<div style="border-radius:18px;background:var(--card);border:1px solid {{ li.borda }};padding:16px 18px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+<sc-if value="{{ li.mostrarPessoa }}" hint-placeholder-val="{{ false }}"><div style="width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;font-size:11px;font-weight:600;color:#0C0E14;background:linear-gradient(135deg, {{ li.m.color }}, {{ li.m.color2 }})">{{ li.m.ini }}</div><span style="font-size:13.5px;font-weight:600">{{ li.m.first }}</span><span style="color:var(--t4)">·</span></sc-if>
+<span style="font-size:14px;font-weight:600">{{ li.dia }}</span>
+<span style="font-size:13px;color:var(--t2);font-family:'Geist Mono',monospace">{{ li.hora }}</span>
+<sc-if value="{{ li.temDur }}" hint-placeholder-val="{{ true }}"><span style="font-size:11.5px;padding:3px 9px;border-radius:20px;background:oklch(0.74 0.13 160 / 0.12);color:oklch(var(--tl) 0.12 160);font-family:'Geist Mono',monospace">{{ li.dur }}</span></sc-if>
+<div style="flex:1"></div>
+<label title="Anexar print ou arquivo" style="width:32px;height:32px;border-radius:9px;display:grid;place-items:center;color:var(--t3);cursor:pointer" style-hover="background:rgba(var(--fg),0.08);color:var(--t1)"><input type="file" multiple accept="image/png,image/jpeg,image/gif,image/webp,application/pdf" onChange="{{ li.onAnexo }}" style="display:none"><span style="font-family:'Material Symbols Rounded';font-size:19px">attach_file</span></label>
+<button onClick="{{ li.editar }}" title="Editar" style="width:32px;height:32px;border:none;border-radius:9px;background:transparent;color:var(--t3);cursor:pointer;display:grid;place-items:center" style-hover="background:rgba(var(--fg),0.08);color:var(--t1)"><span style="font-family:'Material Symbols Rounded';font-size:19px">edit</span></button>
+<button onClick="{{ li.remover }}" title="Remover" style="width:32px;height:32px;border:none;border-radius:9px;background:transparent;color:var(--t3);cursor:pointer;display:grid;place-items:center" style-hover="background:oklch(0.65 0.18 25 / 0.12);color:oklch(var(--tl) 0.16 25)"><span style="font-family:'Material Symbols Rounded';font-size:19px">delete</span></button>
+</div>
+<div style="font-size:14px;line-height:1.55;color:var(--t1);white-space:pre-wrap;word-break:break-word">{{ li.desc }}</div>
+<sc-if value="{{ li.temAnexos }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:8px;flex-wrap:wrap">
+<sc-for list="{{ li.anexos }}" as="ax" hint-placeholder-count="1">
+<div style="display:flex;align-items:center;gap:4px;padding:4px 4px 4px 10px;border-radius:10px;background:rgba(var(--fg),0.04);border:1px solid rgba(var(--fg),0.08);max-width:100%">
+<a href="{{ ax.url }}" target="_blank" rel="noopener" title="Abrir" style="display:flex;align-items:center;gap:7px;color:var(--t1);text-decoration:none;font-size:12.5px;min-width:0"><span style="font-family:'Material Symbols Rounded';font-size:17px;color:var(--t2)">{{ ax.icon }}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px">{{ ax.nome }}</span><span style="color:var(--t4);font-size:11px">{{ ax.tam }}</span></a>
+<button onClick="{{ ax.remover }}" title="Remover anexo" style="width:24px;height:24px;border:none;border-radius:7px;background:transparent;color:var(--t3);cursor:pointer;display:grid;place-items:center" style-hover="background:rgba(var(--fg),0.08);color:var(--t1)"><span style="font-family:'Material Symbols Rounded';font-size:15px">close</span></button>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+
+<div style="border-radius:20px;background:var(--card);border:1px solid rgba(var(--fg),0.07);padding:20px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:10px"><span style="width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:oklch(0.74 0.13 160 / 0.13);color:oklch(var(--tl) 0.12 160);font-family:'Material Symbols Rounded';font-size:20px">edit_note</span><div style="display:flex;flex-direction:column;gap:2px"><div style="font-size:15px;font-weight:600">{{ lan.form.titulo }}</div><div style="font-size:12px;color:var(--t3)">O que você fez no plantão, com dia e horário</div></div></div>
+<sc-if value="{{ lan.isAdmin }}" hint-placeholder-val="{{ false }}">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--t3)">Pessoa
+<select value="{{ lan.form.membroId }}" onChange="{{ lan.form.onMembro }}" style="padding:11px 12px;border-radius:11px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;outline:none;width:100%">
+<sc-for list="{{ lan.form.pessoaOpts }}" as="fo" hint-placeholder-count="3"><option value="{{ fo.v }}">{{ fo.l }}</option></sc-for>
+</select>
+</label>
+</sc-if>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--t3)">Data<input type="date" value="{{ lan.form.data }}" onChange="{{ lan.form.onData }}" style="padding:10px 12px;border-radius:11px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;outline:none;width:100%;min-width:0;color-scheme:inherit"></label>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--t3);min-width:0">Começou<input type="time" value="{{ lan.form.inicio }}" onChange="{{ lan.form.onInicio }}" style="padding:10px 12px;border-radius:11px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;outline:none;width:100%;min-width:0;color-scheme:inherit"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--t3);min-width:0">Terminou<input type="time" value="{{ lan.form.fim }}" onChange="{{ lan.form.onFim }}" style="padding:10px 12px;border-radius:11px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;outline:none;width:100%;min-width:0;color-scheme:inherit"></label>
+</div>
+<sc-if value="{{ lan.form.temDur }}" hint-placeholder-val="{{ false }}"><div style="font-size:12.5px;color:var(--t2);margin-top:-4px">{{ lan.form.dur }}</div></sc-if>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:12px;color:var(--t3)">O que aconteceu e o que foi feito
+<textarea value="{{ lan.form.desc }}" onChange="{{ lan.form.onDesc }}" rows="5" maxLength="5000" placeholder="Ex.: chamado da filial X sem internet; reiniciei o roteador e acompanhei até normalizar" style="padding:12px;border-radius:12px;border:1px solid rgba(var(--fg),0.08);background:rgba(var(--fg),0.04);color:var(--t1);font:inherit;font-size:14px;line-height:1.5;outline:none;resize:vertical" style-focus="border-color:oklch(0.72 0.15 158);box-shadow:0 0 0 3px oklch(0.72 0.15 158 / 0.2)"></textarea>
+</label>
+<label style="display:flex;align-items:center;justify-content:center;gap:8px;padding:11px;border-radius:12px;border:1px dashed rgba(var(--fg),0.16);color:var(--t2);font-size:13.5px;cursor:pointer" style-hover="background:rgba(var(--fg),0.04);color:var(--t1)"><input type="file" multiple accept="image/png,image/jpeg,image/gif,image/webp,application/pdf" onChange="{{ lan.form.onArquivos }}" style="display:none"><span style="font-family:'Material Symbols Rounded';font-size:19px">attach_file</span>Anexar prints ou PDF</label>
+<sc-if value="{{ lan.form.temArquivos }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{ lan.form.arquivos }}" as="fa" hint-placeholder-count="1">
+<div style="display:flex;align-items:center;gap:8px;padding:7px 8px 7px 10px;border-radius:10px;background:rgba(var(--fg),0.04);font-size:12.5px"><span style="font-family:'Material Symbols Rounded';font-size:17px;color:var(--t2)">{{ fa.icon }}</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">{{ fa.nome }}</span><span style="color:var(--t4);font-size:11px">{{ fa.tam }}</span><button onClick="{{ fa.remover }}" title="Tirar" style="width:24px;height:24px;border:none;border-radius:7px;background:transparent;color:var(--t3);cursor:pointer;display:grid;place-items:center"><span style="font-family:'Material Symbols Rounded';font-size:15px">close</span></button></div>
+</sc-for>
+</div>
+</sc-if>
+<button onClick="{{ lan.form.salvar }}" style="padding:12px 14px;border-radius:12px;border:none;background:linear-gradient(135deg, oklch(0.6 0.15 158), oklch(0.52 0.12 172));color:#fff;font-size:14px;font-weight:600;cursor:pointer">{{ lan.form.botao }}</button>
+<sc-if value="{{ lan.form.editando }}" hint-placeholder-val="{{ false }}"><button onClick="{{ lan.form.cancelar }}" style="padding:10px 14px;border-radius:12px;border:1px solid rgba(var(--fg),0.1);background:transparent;color:var(--t2);font-size:13.5px;cursor:pointer;margin-top:-4px">Cancelar edição</button></sc-if>
+<div style="font-size:11.5px;color:var(--t3);line-height:1.5">Anexos: imagens ou PDF, até 5 MB cada (prints grandes são reduzidos automaticamente). Só você e a coordenação veem.</div>
+</div>
+</div>
+</sc-if>
 <sc-if value="{{ isFerias }}" hint-placeholder-val="{{ false }}">
 <div style="display:grid;grid-template-columns:{{ fer.cols }};gap:20px;align-items:start;animation:epUp .5s cubic-bezier(.2,.8,.2,1) both">
 <div style="display:flex;flex-direction:column;gap:18px;min-width:0">
@@ -1293,6 +1392,10 @@ select option{background:var(--bg);color:var(--t1)}
 </div>
 </sc-if>
 
+<div style="margin-top:auto;padding:{{ rodape.pad }}"><footer style="display:flex;align-items:center;justify-content:{{ rodape.alinha }};flex-wrap:wrap;gap:12px 24px;padding-top:18px;border-top:1px solid rgba(var(--fg),0.07);font-size:12.5px;color:var(--t3);text-align:center">
+<span>© {{ rodape.ano }} Unimed Vale Novo Paulista. Todos os direitos reservados.</span>
+<a href="https://quanthum.tec.br/" target="_blank" rel="noopener noreferrer" title="Desenvolvido pela Quanthum" aria-label="Desenvolvido pela Quanthum" style="display:flex;align-items:center;gap:10px;color:var(--t3);text-decoration:none;opacity:0.9" style-hover="opacity:1"><img src="{{ rodape.selo }}" alt="Quanthum Architecture · Powered by QAI" width="133" height="26" style="height:26px;width:auto;display:block"></a>
+</footer></div>
 </div>
 </main>
 

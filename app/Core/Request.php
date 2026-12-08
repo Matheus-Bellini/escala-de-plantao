@@ -127,7 +127,11 @@ class Request
         if (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off') {
             return true;
         }
+        // O cabeçalho do proxy só vale com TRUST_PROXY: senão qualquer um poderia forjá-lo
+        if (!$this->confiarProxy) {
+            return false;
+        }
         $proto = isset($_SERVER['HTTP_X_FORWARDED_PROTO']) ? $_SERVER['HTTP_X_FORWARDED_PROTO'] : '';
-        return strtolower($proto) === 'https';
+        return strtolower(trim(explode(',', $proto)[0])) === 'https';
     }
 }
