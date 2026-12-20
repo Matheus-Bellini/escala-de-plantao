@@ -87,7 +87,7 @@ Os dados desta aplicação são **arquivos** (não há banco de dados): `storage
 
 ### B. Docker no Dokploy: modelo do Unimed Reajuste
 
-Arquivos usados: `Dockerfile`, `.dockerignore` e a pasta `docker/` (Nginx + PHP-FPM + Supervisor, porta 8080, verificação de saúde em `/health`).
+Arquivos usados: `Dockerfile`, `.dockerignore` e a pasta `docker/` (Nginx + PHP-FPM + Supervisor, porta 80, verificação de saúde em `/health`).
 
 1. No Dokploy, crie uma **Application** com fonte Git (branch `main`) e **Build Type: Dockerfile** (caminho `./Dockerfile`).
 2. Em **Environment** (a lista completa, explicada, está no `.env.example`):
@@ -101,7 +101,7 @@ Arquivos usados: `Dockerfile`, `.dockerignore` e a pasta `docker/` (Nginx + PHP-
    | `SUPORTE_TELEFONE` | opcional | Número mostrado na tela pública (padrão: (12) 99708-7243) |
 
 3. Em **Volumes/Mounts**, crie **um volume persistente em `/var/www/html/storage`**. **Obrigatório**: sem ele, equipe, escala, lançamentos e fotos somem a cada deploy. As fotos dos membros também ficam nesse volume (`storage/fotos`).
-4. Em **Domains**, informe o domínio **`plantao.unimedvalenovopaulista.com.br`**, use **Container Port 8080** e ligue HTTPS (Let's Encrypt). O sistema detecta sozinho que está na raiz do domínio (sem subpasta).
+4. Em **Domains**, informe o domínio **`plantao.unimedvalenovopaulista.com.br`**, use **Container Port 80** e ligue HTTPS (Let's Encrypt). O sistema detecta sozinho que está na raiz do domínio (sem subpasta).
 5. Faça o deploy e confira `https://plantao.unimedvalenovopaulista.com.br/health` (tem que responder `{"ok":true,...}`). Na aba **Logs**, o início mostra avisos se `APP_DEBUG` estiver ligado ou `TRUST_PROXY` desligado.
 6. **Levar os dados do Laragon** (equipe, contas, escala, lançamentos):
    - no seu computador: `php bin/exportar-dados.php` (ou `--com-fotos`), que cria `escala-dados-AAAAMMDD-HHMMSS.txt` ao lado do projeto;

@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 #
 # Escala de Plantão — imagem para o Dokploy (mesmo modelo do Unimed Reajuste):
-# Nginx + PHP-FPM + Supervisor, porta 8080, atrás do Traefik.
+# Nginx + PHP-FPM + Supervisor, porta 80, atrás do Traefik.
 #
 # IMPORTANTE: os dados desta aplicação são ARQUIVOS (não há banco de dados).
 # Crie no Dokploy um volume persistente em /var/www/html/storage.
@@ -35,9 +35,9 @@ RUN rm -rf public/fotos \
 # erros da aplicação também na aba Logs do Dokploy
 ENV LOG_STDERR=true
 
-EXPOSE 8080
+EXPOSE 80
 HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
-  CMD wget -qO- http://127.0.0.1:8080/health || exit 1
+  CMD wget -qO- http://127.0.0.1/health || exit 1
 
 ENTRYPOINT ["/usr/local/bin/entrypoint.sh"]
 CMD ["/usr/bin/supervisord", "-c", "/etc/supervisord.conf"]
